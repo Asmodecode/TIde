@@ -37,8 +37,21 @@
   a { color: var(--link); text-underline-offset: 3px; }
   :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
   nav { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 14px 0; border-bottom: 1px solid var(--rule); font-size: .95rem; }
-  h1 { display: flex; align-items: center; gap: 12px; margin: 32px 0 8px; font-size: 2rem; }
-  h1 img { width: 40px; height: 40px; }
+  /* The top is TIde's own navy in either mode, closed off by the three waves of its icon. */
+  header { background: #0f1f3f; color: #e3e9f3; }
+  header a { color: #7dd3fc; }
+  header nav { border-bottom-color: #2a406c; }
+  h1 { display: flex; align-items: center; gap: 14px; margin: 36px 0 10px; font-size: 2.5rem; letter-spacing: -.01em; }
+  h1 img { width: 52px; height: 52px; }
+  header .lede { max-width: 34em; font-size: 1.1rem; color: #c3d0e8; }
+  .go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 20px; }
+  .button { background: #38bdf8; color: #061528; font-weight: 600; text-decoration: none; padding: 10px 20px; border-radius: 6px; }
+  header a.button { color: #061528; }
+  .button:hover { background: #7dd3fc; }
+  header figure { padding-bottom: 4px; }
+  header figure img { border-color: #2a406c; border-radius: 8px; }
+  header figcaption { color: #9aaac7; }
+  .waves { display: block; width: 100%; height: 48px; }
   h2 { margin: 36px 0 8px; font-size: 1.25rem; }
   p { margin: 8px 0; }
   figure { margin: 24px 0 0; }
@@ -62,6 +75,7 @@
 </style>
 </head>
 <body>
+<header>
 <div class="wrap">
   <nav aria-label="Site">
     <a href="web/">Web version</a>
@@ -69,17 +83,25 @@
     <a href="docs/">Docs</a>
     <a href="https://github.com/XSamuraiCoder/TIde">Source code</a>
   </nav>
-
-  <main>
   <h1><img src="web/pwa/icon-192.png" alt="" />TIde</h1>
-  <p>A free, open-source IDE for TI graphing calculators. Write TI-BASIC, C, assembly, Python or Lua, and run it on an emulated calculator or a real one over a cable.</p>
-  <p><a href="#downloads">Download it</a>, or <a href="web/">use it in your browser</a> without installing anything.</p>
-
+  <p class="lede">A free, open-source IDE for TI graphing calculators. Write TI-BASIC, C, assembly, Python or Lua, and run it on an emulated calculator or a real one over a cable.</p>
+  <p class="go"><a class="button" id="get" href="#downloads">Download TIde</a> <a href="web/">Use it in your browser</a></p>
   <figure>
     <img src="screenshot.png" width="1770" height="1050" alt="TIde with a TI-BASIC program that solves quadratic equations open in the editor" />
     <figcaption>A TI-BASIC program open in the web version.</figcaption>
   </figure>
+</div>
+<!-- The icon's three waves, ending in the page's own color. -->
+<svg class="waves" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke-width="5">
+  <path stroke="#38b6ff" d="M0 8 q75 -10 150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0" />
+  <path stroke="#1d7fe0" d="M0 20 q75 -10 150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0" />
+  <path style="fill:var(--bg)" d="M0 32 q75 -10 150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 V60 H0 Z" />
+  <path stroke="#2447c9" d="M0 32 q75 -10 150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0" />
+</svg>
+</header>
 
+<div class="wrap">
+  <main>
   <section id="downloads" aria-labelledby="dl-title">
     <h2 id="dl-title">Downloads</h2>
     <fieldset class="pick" style="border:0;padding:0;margin:0">
@@ -149,6 +171,12 @@
     const rows = PLATFORMS.map((p) => ({ p, found: p.files.map(([label, re]) => [label, find(rel, re)]).filter(([, a]) => a) }))
       .filter((r) => r.found.length || r.p.phone)
       .sort((a, b) => (b.p.key === mine) - (a.p.key === mine));
+    // The button gives this system's first file, once the release is known.
+    const main = rows.find((r) => r.p.key === mine && r.found.length);
+    if (main && showing === "stable") {
+      $("get").href = main.found[0][1].browser_download_url;
+      $("get").textContent = `Download for ${main.p.name}`;
+    }
     list.replaceChildren(...rows.map(({ p, found }) => {
       const name = el("th", { scope: "rowgroup", rowSpan: (found.length || 1) + (p.note && found.length ? 1 : 0) }, p.name);
       if (p.key === mine) name.append(el("small", {}, "your system"));
