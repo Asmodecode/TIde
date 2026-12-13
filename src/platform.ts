@@ -16,6 +16,9 @@ export const IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/
 /** True only in the desktop app: Tauri, with its Rust commands (a phone's has just the page). */
 export const DESKTOP_APP = "__TAURI_INTERNALS__" in window && !ANDROID && !IOS;
 
+/** What an extension's "platforms" names: "web" is a browser; "android" and "ios" are the phone apps. */
+export const PLATFORM: "web" | "desktop" | "android" | "ios" = !("__TAURI_INTERNALS__" in window) ? "web" : ANDROID ? "android" : IOS ? "ios" : "desktop";
+
 /** A touch-first device, as opposed to a mouse and keyboard one. */
 export const TOUCH = matchMedia("(pointer: coarse)").matches;
 

@@ -17,6 +17,9 @@ import { builtInLanguage } from "./language-support";
 import { registerTheme, SYNTAX_KEYS, THEME_TOKENS, type Theme } from "./theme";
 import { confirmBox, input, notify, pick, type PickItem } from "./ext-ui";
 import { isMac } from "./keys";
+import { PLATFORM } from "./platform";
+import { downloadExtension, fetchIndex } from "./extension-index";
+import CLI from "./extension-cli.mjs?raw";
 
 const BUILT_IN_NAMES: Record<string, string> = {
   tibasic: "TI-BASIC",
@@ -62,6 +65,8 @@ export interface ExtensionManifest {
   version?: string;
   description?: string;
   author?: string;
+  /** Where it runs: "web", "desktop", "android", "ios". Everywhere when left out. */
+  platforms?: string[];
   /** A JavaScript module in the extension's folder. It exports activate(tide), and may export deactivate(). */
   main?: string;
   contributes?: {
@@ -871,11 +876,18 @@ async function runMain(ext: Extension, undo: (() => void)[]) {
     ext.added.unshift(`IntelliSense for ${usesBuiltIn.join(", ")}`);
 }
 
+/** Whether an extension with these "platforms" runs where TIde is running. */
+export const runsHere = (platforms?: string[]) => !Array.isArray(platforms) || !platforms.length || platforms.includes(PLATFORM);
+
 async function start(entry: Loaded) {
   const { ext, undo } = entry;
   ext.error = undefined;
   ext.added = [];
   if (!ext.enabled) return;
+  if (!runsHere(ext.manifest.platforms)) {
+    ext.error = `Doesn't run here: it's only for ${ext.manifest.platforms!.join(", ")}.`;
+    return;
+  }
   try {
     contribute(ext, undo);
     if (ext.manifest.main && (ext.dir || ext.sources)) await runMain(ext, undo);
@@ -1058,6 +1070,30 @@ export async function loadExtensions(
   bundled = withTide;
   bindShortcuts();
   await reloadExtensions();
+  // Not waited for: TIde starts at once, and offline the installed ones keep working.
+  void updateDefaults().catch((err) => console.warn("Couldn't update the default extensions", err));
+}
+
+/** Published extensions the web version installs by itself. Their ids start "tide.", which only the registry's admins can publish. */
+const WEB_DEFAULTS = ["tide.webtools"];
+
+/** Installs the web version's default extensions and updates them, unless they've been uninstalled. */
+async function updateDefaults() {
+  if (PLATFORM !== "web" || !folder) return;
+  const published = await fetchIndex();
+  const ids = seen();
+  for (const id of WEB_DEFAULTS) {
+    const latest = published.find((e) => e.id === id);
+    if (!latest) continue;
+    const installed = loaded.get(id)?.ext;
+    if (!installed && ids.has(id)) continue; // uninstalled: leave it that way
+    if (installed && !newer(latest.version, installed.manifest.version)) continue;
+    const pkg = await readPackage(await downloadExtension(latest));
+    if (pkg.id !== id) throw new Error(`${latest.file} holds "${pkg.id}", not "${id}".`);
+    await installPackage(pkg, latest.verified);
+    ids.add(id);
+    remember(ids);
+  }
 }
 
 /** Loads every extension again, picking up new and changed ones. */
@@ -1114,6 +1150,29 @@ export interface TideexPackage {
   replaces: Extension | null;
 }
 
+// Which installed versions came from the registry from a verified publisher. Kept here rather than read
+// from the extension's own files, which anyone can write; installing a file by hand forgets it.
+const VERIFIED = "tide-pref-verified-extensions";
+function verifiedInstalls(): Record<string, string> {
+  try {
+    return JSON.parse(localStorage.getItem(VERIFIED) ?? "{}") ?? {};
+  } catch {
+    return {};
+  }
+}
+function rememberVerified(id: string, version: string | null) {
+  const all = verifiedInstalls();
+  if (version === null) delete all[id];
+  else all[id] = version;
+  try {
+    localStorage.setItem(VERIFIED, JSON.stringify(all));
+  } catch {
+    /* storage unavailable */
+  }
+}
+/** Whether an installed extension is one TIde downloaded from a verified publisher. */
+export const isVerified = (ext: Extension) => verifiedInstalls()[ext.id] === (ext.manifest.version ?? "");
+
 /** Reads a .TIdeex and checks it, without installing it. */
 export async function readPackage(bytes: Uint8Array): Promise<TideexPackage> {
   const files = await unpackTideex(bytes);
@@ -1145,7 +1204,7 @@ export async function readPackage(bytes: Uint8Array): Promise<TideexPackage> {
 }
 
 /** Installs a read .TIdeex into the extensions folder, replacing an extension with the same id. */
-export async function installPackage(pkg: TideexPackage): Promise<Extension> {
+export async function installPackage(pkg: TideexPackage, verified = false): Promise<Extension> {
   if (!folder) throw new Error("Extensions install in the desktop app.");
   const dir = join(folder, pkg.id);
   if (pkg.replaces) {
@@ -1160,6 +1219,7 @@ export async function installPackage(pkg: TideexPackage): Promise<Extension> {
       join(dir, file.path.replace(/\//g, folder.includes("\\") ? "\\" : "/")),
       file.bytes,
     );
+  rememberVerified(pkg.id, verified ? (pkg.manifest.version ?? "") : null);
   await reloadExtensions();
   const ext = loaded.get(pkg.id)?.ext;
   if (!ext) throw new Error("It installed, but didn't load.");
@@ -1186,7 +1246,7 @@ export async function packageExtension(ext: Extension): Promise<Uint8Array> {
 }
 
 /** Makes a new extension from the template, and returns its folder. */
-export async function createExtension(name: string): Promise<string> {
+export async function createExtension(name: string, author = ""): Promise<string> {
   if (!folder) throw new Error("Extensions need the desktop app.");
   const id = slug(name) || "extension";
   const dir = join(folder, id);
@@ -1194,8 +1254,11 @@ export async function createExtension(name: string): Promise<string> {
     throw new Error(`There's already an extension folder called ${id}.`);
   await host.writeFile(
     join(dir, "extension.json"),
-    EXTENSION_TEMPLATE.replace("$NAME", name.trim().replace(/"/g, "'")),
+    EXTENSION_TEMPLATE.replace("$NAME", () => name.trim().replace(/["\\]/g, "'"))
+      .replace("$AUTHOR", () => author.trim().replace(/["\\]/g, "'"))
+      .replace("$ID", () => id),
   );
+  await host.writeFile(join(dir, "cli.mjs"), CLI);
   await host.writeFile(join(dir, "main.js"), MAIN_TEMPLATE);
   await reloadExtensions();
   return dir;
@@ -1210,6 +1273,11 @@ export const EXTENSION_SCHEMA = {
   additionalProperties: false,
   properties: {
     $schema: { type: "string" },
+    platforms: {
+      type: "array",
+      items: { enum: ["web", "desktop", "android", "ios"] },
+      description: "Where it runs. Everywhere when left out.",
+    },
     name: {
       type: "string",
       description: "The extension's name, shown in the Extensions view.",
@@ -1652,6 +1720,8 @@ interface Tide {
 const EXTENSION_TEMPLATE = `{
   // Hover a name for help, or press Ctrl+Space for options.
   "name": "$NAME",
+  "id": "$ID",
+  "author": "$AUTHOR",
   "version": "1.0.0",
   "description": "What it does.",
   "main": "main.js",

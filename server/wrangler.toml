@@ -3,7 +3,8 @@ main = "src/worker.ts"
 compatibility_date = "2026-06-01"
 
 [vars]
-ADMIN = "XSamuraiCoder" # the GitHub username that approves uploads
+ADMIN = "XSamuraiCoder,Voblit" # the admins' GitHub usernames
+VERIFIED = "" # more publishers to show a tick for, with commas (admins always have one)
 
 [[r2_buckets]]
 binding = "BUCKET"

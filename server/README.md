@@ -22,6 +22,30 @@ gives it to the Worker:
 
 To change it, do the same again.
 
+## Another admin
+
+They can approve, reject and remove anything, including what you published, so give a key only to someone
+you trust completely. Make theirs, give it to the Worker, and send them the file privately:
+
+    (umask 077; openssl rand -hex 32 > ~/.config/tide-admin/<name>.key)
+    npx wrangler secret put ADMIN_KEY_<NAME> < ~/.config/tide-admin/<name>.key
+
+To take it away: `npx wrangler secret delete ADMIN_KEY_<NAME>`.
+
+Admins (their GitHub names are in `ADMIN` in `wrangler.toml`) can publish any id, including each other's
+updates. An extension the web version installs by itself (`DEFAULTS` in `src/worker.ts`) is approved or removed
+only with the main key, `ADMIN_KEY`.
+
+Extensions from a verified publisher have a tick. Admins are verified; add others' GitHub names to `VERIFIED`
+in `wrangler.toml` and deploy.
+
+## Web Tools' downloads
+
+    npx wrangler r2 object put tide-extensions/public/assets/webtools/<name> --file <file> --remote
+
+The names are `bzImage`, `seabios.bin`, `vgabios.bin`, `cedev.cpio.xz` and `SOURCE.txt`. They come from the
+`web` branch of XSamuraiCoder/timeos-kernel. Raise the extension's version when they change.
+
 ## Publish and approve
 
     export TIDE_REGISTRY=<the address> TIDE_TOKEN=<fine-grained GitHub token with no permissions>
@@ -37,4 +61,4 @@ To change it, do the same again.
 
 ## TIde's own extensions
 
-They are in `../extensions/`. Raise a `version`, then `node server/publish-own.mjs` (uses wrangler's login).
+Their sources are in `../extensions/`, which is not in git. Raise a `version`, then `node server/publish-own.mjs` (uses wrangler's login).

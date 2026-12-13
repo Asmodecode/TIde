@@ -101,3 +101,68 @@ test("two files by one name, and local ids, are refused", async () => {
   assert.equal((await call(e, "POST", "/publish", "ada", await pack({}, [{ path: "Main.js", bytes: empty }, { path: "main.js", bytes: empty }]))).status, 400);
   assert.equal((await call(e, "POST", "/publish", "ada", await pack({ id: "local.admin" }))).status, 400);
 });
+test("another admin has a key of their own, which can be taken away", async () => {
+  const e = { ...env(), ADMIN_KEY_SAM: "s".repeat(64), ADMIN_KEY_SHORT: "abc" };
+  assert.equal((await call(e, "GET", "/pending", `Admin ${"s".repeat(64)}`)).status, 200);
+  assert.equal((await call(e, "GET", "/pending", "key")).status, 200);
+  assert.equal((await call(e, "GET", "/pending", "Admin abc")).status, 403);
+  delete e.ADMIN_KEY_SAM;
+  assert.equal((await call(e, "GET", "/pending", `Admin ${"s".repeat(64)}`)).status, 403);
+});
+test("platforms is listed, and has to name real ones", async () => {
+  const e = env();
+  assert.equal((await call(e, "POST", "/publish", "ada", await pack({ platforms: ["phone"] }))).status, 400);
+  assert.equal((await call(e, "POST", "/publish", "ada", await pack({ platforms: "web" }))).status, 400);
+  await call(e, "POST", "/publish", "ada", await pack({ platforms: ["web"] }));
+  await approve(e, "ada.mine-1.0.0.TIdeex");
+  assert.deepEqual((await call(e, "GET", "/index.json")).body.extensions[0].platforms, ["web"]);
+});
+test("either admin can publish any id, but a default extension needs the main key", async () => {
+  const e = { ...env(), ADMIN: "boss, Sam", ADMIN_KEY_SAM: "s".repeat(64) };
+  const sam = `Admin ${"s".repeat(64)}`;
+  const web = () => pack({ id: "tide.webtools", author: "TIde" });
+  assert.equal((await call(e, "POST", "/publish", "eve", await web())).status, 403);
+  assert.equal((await call(e, "POST", "/publish", "sam", await pack({ id: "tide.other" }))).status, 202);
+  assert.equal((await call(e, "POST", "/publish", "sam", await web())).status, 202);
+  const seen = await worker.fetch(new Request("https://r.test/pending/tide.webtools-1.0.0.TIdeex", { headers: { authorization: sam } }), e);
+  const hash = createHash("sha256").update(new Uint8Array(await seen.arrayBuffer())).digest("hex");
+  assert.equal((await call(e, "POST", `/approve/tide.webtools-1.0.0.TIdeex?sha256=${hash}`, sam)).status, 403);
+  assert.equal((await approve(e, "tide.webtools-1.0.0.TIdeex")).status, 200);
+  assert.equal((await call(e, "DELETE", "/extensions/tide.webtools", sam)).status, 403);
+  assert.equal((await call(e, "DELETE", "/extensions/tide.webtools", "key")).status, 200);
+});
+test("assets are served, and only from their own folder", async () => {
+  const e = env();
+  await e.BUCKET.put("public/assets/webtools/bzImage", "kernel");
+  await e.BUCKET.put("pending/secret", "no");
+  assert.equal((await call(e, "GET", "/assets/webtools/bzImage")).body, "kernel");
+  assert.equal((await call(e, "HEAD", "/assets/webtools/bzImage")).status, 200);
+  assert.equal((await call(e, "HEAD", "/assets/webtools/none")).status, 404);
+  assert.equal((await call(e, "GET", "/assets/webtools/..%2F..%2Fpending%2Fsecret")).status, 404);
+});
+test("the tick comes from the publisher's account, not from anything uploaded", async () => {
+  const e = { ...env(), VERIFIED: "Ada" };
+  for (const [who, id] of [["ada", "ada.mine"], ["eve", "eve.mine"]]) {
+    await call(e, "POST", "/publish", who, await pack({ id, author: "XSamurai", verified: true }));
+    await approve(e, `${id}-1.0.0.TIdeex`);
+  }
+  const list = (await call(e, "GET", "/index.json")).body.extensions;
+  assert.deepEqual(Object.fromEntries(list.map((x) => [x.id, x.verified])), { "ada.mine": true, "eve.mine": false });
+});
+test("the cli.mjs packed in new extensions makes a package the registry accepts", async () => {
+  const { mkdtempSync, copyFileSync, writeFileSync, readFileSync, rmSync } = await import("node:fs");
+  const { execFileSync } = await import("node:child_process");
+  const { tmpdir } = await import("node:os");
+  const { describe } = await import("../src/worker.ts");
+  const dir = mkdtempSync(`${tmpdir()}/tide-cli-`);
+  copyFileSync(new URL("../../src/extension-cli.mjs", import.meta.url), `${dir}/cli.mjs`);
+  writeFileSync(`${dir}/extension.json`, JSON.stringify({ name: "Mine", id: "ada.mine", version: "1.0.0", author: "Ada", description: "A thing.", main: "main.js" }));
+  writeFileSync(`${dir}/main.js`, "export function activate() {}\n".repeat(20));
+  writeFileSync(`${dir}/.secret`, "no");
+  execFileSync(process.execPath, [`${dir}/cli.mjs`, "pack"]);
+  const bytes = new Uint8Array(readFileSync(`${dir}/ada.mine-1.0.0.TIdeex`));
+  const { unpackTideex } = await import("../../src/tideex.ts");
+  assert.deepEqual((await unpackTideex(bytes)).map((f) => f.path).sort(), ["cli.mjs", "extension.json", "main.js"]);
+  assert.equal((await describe(bytes, "ada", false)).id, "ada.mine");
+  rmSync(dir, { recursive: true, force: true });
+});

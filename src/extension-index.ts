@@ -25,6 +25,10 @@ export interface IndexedExtension {
   icon?: string;
   runsCode: boolean;
   adds: string[];
+  /** Where it runs; everywhere when left out. */
+  platforms?: string[];
+  /** Its publisher's account is one the registry's admins vouch for. */
+  verified?: boolean;
 }
 
 let cached: Promise<IndexedExtension[]> | null = null;

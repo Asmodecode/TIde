@@ -5986,7 +5986,7 @@ async function handleLink(raw: string) {
       showPane("ext");
       const found = (await fetchIndex()).find((e) => e.id === rest[0]);
       if (!found) return setMessage(`No published extension has the id ${rest[0]}.`);
-      await extensionsView.install({ name: found.file, bytes: await downloadExtension(found) });
+      await extensionsView.install({ name: found.file, bytes: await downloadExtension(found) }, found.verified);
     } else if (what === "open") {
       const path = url.searchParams.get("path");
       if (!path) return;

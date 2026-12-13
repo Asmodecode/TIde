@@ -262,6 +262,7 @@ cargo test --lib
 
 - [grovylestand](https://github.com/grovylestand): TI-Nspire CX support, with the Firebird emulator in the calculator panel and the Nspire extension (Nspire Lua and Ndless completions, Ndless projects, Luna packing).
 - [Voblit](https://github.com/voblit): with the power of claude, reconstructed the old 2011 tiDE, check the `retro` branch to see it!
+- [Asmodecode](https://github.com/Asmodecode): the calculator images explanation and the targets table's TI-84 Evo and TI-Nspire CX rows.
 
 ### Built into TIde
 
@@ -273,6 +274,7 @@ cargo test --lib
 - The [CE C/C++ toolchain](https://github.com/CE-Programming/toolchain) by the CE Programming team, with [convbin](https://github.com/mateoconlechuga/convbin) and [spasm-ng](https://github.com/alberthdev/spasm-ng): TIde's toolchain for building C, C++ and assembly.
 - [Monaco Editor](https://github.com/microsoft/monaco-editor) by Microsoft and [xterm.js](https://github.com/xtermjs/xterm.js): the editor and the terminal.
 - [Tauri](https://tauri.app/): the desktop app.
+- The web version's timeOS terminal (the Web Tools extension): [Linux](https://kernel.org) with timeOS's time machine, [BusyBox](https://busybox.net), [v86](https://github.com/copy/v86) by copy and others, and [SeaBIOS](https://www.seabios.org).
 
 ### Also
 

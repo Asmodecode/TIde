@@ -27,3 +27,6 @@ dist-ssr
 
 # Sphinx docs build (docs/)
 docs/_build/
+
+# Extension sources stay on this computer; the registry has the published ones.
+/extensions/

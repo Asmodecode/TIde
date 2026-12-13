@@ -16,20 +16,27 @@ export interface Bucket {
   delete(key: string): Promise<void>;
   list(options: { prefix: string; cursor?: string; include?: string[] }): Promise<{ objects: { key: string; customMetadata?: Record<string, string> }[]; truncated: boolean; cursor?: string }>;
 }
-export interface Env { BUCKET: Bucket; ADMIN: string; ADMIN_KEY?: string }
+export interface Env { BUCKET: Bucket; ADMIN: string; VERIFIED?: string; ADMIN_KEY?: string; [name: string]: unknown }
 
 const MAX_ICON = 64 * 1024;
 const PNG = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
 const MAX_UPLOAD = 2 * 1024 * 1024, MAX_UNPACKED = 4 * 1024 * 1024, MAX_FILES = 200, MAX_WAITING = 5;
 
-interface Entry { id: string; name: string; version: string; author: string; publisher: string; description: string; file: string; size: number; runsCode: boolean; adds: string[]; icon?: string }
+interface Entry { id: string; name: string; version: string; author: string; publisher: string; description: string; file: string; size: number; runsCode: boolean; adds: string[]; icon?: string; platforms?: string[] }
+
+/** Extensions the web version installs by itself (extensions.ts): approving or removing one takes the main key,
+ * ADMIN_KEY, since an update reaches everyone without asking. */
+const DEFAULTS = ["tide.webtools"];
 
 class Refused extends Error {
   status: number;
   constructor(status: number, message: string) { super(message); this.status = status; }
 }
 
-const cors = { "access-control-allow-origin": "*", "access-control-allow-methods": "GET, POST, DELETE", "access-control-allow-headers": "authorization, content-type" };
+const cors = { "access-control-allow-origin": "*", "access-control-allow-methods": "GET, HEAD, POST, DELETE", "access-control-allow-headers": "authorization, content-type" };
+/** Whether a GitHub name is in a comma-separated list of them. */
+const named = (list: string | undefined, login: string) => (list ?? "").split(",").some((name) => name.trim().toLowerCase() === login.toLowerCase());
+
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, "content-type": "application/json", "cache-control": "no-cache" } });
 
 /** The GitHub username a token belongs to. */
@@ -73,13 +80,16 @@ export async function describe(bytes: Uint8Array, publisher: string, admin: bool
   if (m.name.length > 50 || m.author.length > 50 || m.description.length > 300) throw new Refused(400, "The name and author are at most 50 characters, the description 300.");
   if (m.id.startsWith("local.")) throw new Refused(400, 'Ids starting "local." are for extensions that stay on your computer.');
   if (!admin && (m.id.startsWith("tide.") || /^\s*tide\s*$/i.test(m.author))) throw new Refused(403, 'Ids starting "tide." and the author "TIde" are TIde\'s own.');
+  const PLATFORMS = ["web", "desktop", "android", "ios"];
+  if (m.platforms !== undefined && !(Array.isArray(m.platforms) && m.platforms.length && m.platforms.every((p: unknown) => PLATFORMS.includes(p as string))))
+    throw new Refused(400, `"platforms" lists some of ${PLATFORMS.join(", ")}.`);
   if (m.main !== undefined && !files.some((f) => f.path === String(m.main).replace(/^\.\//, ""))) throw new Refused(400, `"main" is ${m.main}, which isn't there.`);
   const adds = Object.entries(m.contributes ?? {}).filter(([, v]) => Array.isArray(v) && v.length)
     .map(([k, v]) => `${(v as unknown[]).length} ${(v as unknown[]).length === 1 ? k.replace(/s$/, "") : k}`);
   const picture = files.find((f) => f.path === "icon.png");
   if (picture && (picture.bytes.length > MAX_ICON || !PNG.every((b, i) => picture.bytes[i] === b))) throw new Refused(400, "icon.png is a PNG image of at most 64 KB.");
   const icon = picture ? `icons/${m.id}.png` : undefined;
-  return { id: m.id, name: m.name, version: m.version, author: m.author, publisher, description: m.description, file: `${m.id}-${m.version}.TIdeex`, size: bytes.length, runsCode: !!m.main, adds, icon };
+  return { id: m.id, name: m.name, version: m.version, author: m.author, publisher, description: m.description, file: `${m.id}-${m.version}.TIdeex`, size: bytes.length, runsCode: !!m.main, adds, icon, platforms: m.platforms };
 }
 
 const newer = (a: string, b: string) => { const x = a.split(".").map(Number), y = b.split(".").map(Number); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i]; return false; };
@@ -93,7 +103,8 @@ const writeIndex = (bucket: Bucket, extensions: Entry[]) =>
 
 async function publish(request: Request, env: Env): Promise<Response> {
   const login = await whoIs(request);
-  const admin = login === env.ADMIN;
+  // ADMIN lists their GitHub names, with commas: they may publish any id, "tide." ones and each other's too.
+  const admin = named(env.ADMIN, login);
   if (Number(request.headers.get("content-length") ?? 0) > MAX_UPLOAD) throw new Refused(413, "A package is at most 2 MB.");
   const bytes = new Uint8Array(await request.arrayBuffer());
   if (bytes.length > MAX_UPLOAD) throw new Refused(413, "A package is at most 2 MB.");
@@ -116,14 +127,28 @@ async function publish(request: Request, env: Env): Promise<Response> {
 const sha256 = async (data: ArrayBuffer | Uint8Array) =>
   [...new Uint8Array(await crypto.subtle.digest("SHA-256", data as BufferSource))].map((b) => b.toString(16).padStart(2, "0")).join("");
 
-/** Whether the request carries the admin's key: "Authorization: Admin <key>". */
+/** Whether the request carries an admin's key: "Authorization: Admin <key>". Each admin has their own secret,
+ * ADMIN_KEY or ADMIN_KEY_<name>, so one can be taken away without changing the others. */
 async function isAdmin(request: Request, env: Env): Promise<boolean> {
   const sent = /^Admin (\S+)$/.exec(request.headers.get("authorization") ?? "")?.[1];
-  const key = env.ADMIN_KEY?.trim() ?? "";
-  if (!sent || key.length < 32) return false;
-  // Comparing digests, so the time taken says nothing about the key.
+  if (!sent) return false;
+  // Comparing digests, so the time taken says nothing about a key.
   const enc = new TextEncoder();
-  return (await sha256(enc.encode(sent))) === (await sha256(enc.encode(key)));
+  const given = await sha256(enc.encode(sent));
+  for (const [name, value] of Object.entries(env)) {
+    if (!/^ADMIN_KEY(_[A-Z0-9_]+)?$/.test(name) || typeof value !== "string") continue;
+    if (value.trim().length >= 32 && (await sha256(enc.encode(value.trim()))) === given) return true;
+  }
+  return false;
+}
+/** For a default extension, only the main key will do. */
+async function mayChange(id: string, request: Request, env: Env) {
+  if (!DEFAULTS.includes(id)) return;
+  const sent = /^Admin (\S+)$/.exec(request.headers.get("authorization") ?? "")?.[1] ?? "";
+  const key = env.ADMIN_KEY?.trim() ?? "";
+  const enc = new TextEncoder();
+  if (key.length < 32 || (await sha256(enc.encode(sent))) !== (await sha256(enc.encode(key))))
+    throw new Refused(403, `${id} installs by itself, so only the registry's owner can approve or remove it.`);
 }
 async function asAdmin(request: Request, env: Env) {
   if (!(await isAdmin(request, env))) throw new Refused(403, "Only the admin can do that.");
@@ -134,7 +159,9 @@ async function route(request: Request, env: Env): Promise<Response> {
   const [first = "", second] = pathname.slice(1).split("/").map(decodeURIComponent);
   const get = request.method === "GET", post = request.method === "POST";
 
-  if (get && first === "index.json") return json({ format: 1, extensions: await readIndex(env.BUCKET) });
+  // "verified" is worked out as it's read, from who the publisher's GitHub account is, never from the upload.
+  if (get && first === "index.json")
+    return json({ format: 1, extensions: (await readIndex(env.BUCKET)).map((e) => ({ ...e, verified: named(env.ADMIN, e.publisher) || named(env.VERIFIED, e.publisher) })) });
   if (post && first === "publish") return publish(request, env);
   if (get && first === "pending" && !second) {
     await asAdmin(request, env);
@@ -150,6 +177,7 @@ async function route(request: Request, env: Env): Promise<Response> {
     if (!object) throw new Refused(404, "Nothing by that name is waiting.");
     if (first === "approve") {
       const entry = JSON.parse(object.customMetadata!.entry) as Entry;
+      await mayChange(entry.id, request, env);
       const bytes = await object.arrayBuffer();
       // The publisher can send the same version again: only what the admin looked at gets published.
       if (new URL(request.url).searchParams.get("sha256") !== (await sha256(bytes))) throw new Refused(409, "It changed since you looked at it, or no sha256 was given. Review it again.");
@@ -172,10 +200,19 @@ async function route(request: Request, env: Env): Promise<Response> {
     const entry = entries.find((e) => e.id === second);
     if (!entry) throw new Refused(404, "No such extension.");
     if (login !== null && login !== entry.publisher) throw new Refused(403, "Only its publisher or the admin can remove it.");
+    await mayChange(entry.id, request, env);
     await writeIndex(env.BUCKET, entries.filter((e) => e !== entry));
     await env.BUCKET.delete(`public/${entry.file}`);
     if (entry.icon) await env.BUCKET.delete(`public/${entry.icon}`);
     return json({ status: "removed", id: entry.id });
+  }
+  // Files an extension downloads when it runs (put there with wrangler: see README.md).
+  const asset = /^\/assets\/webtools\/([A-Za-z0-9][A-Za-z0-9._-]*)$/.exec(pathname)?.[1];
+  if (asset && (get || request.method === "HEAD")) {
+    const object = await env.BUCKET.get(`public/assets/webtools/${asset}`);
+    if (!object) throw new Refused(404, "Not found.");
+    const bytes = await object.arrayBuffer();
+    return new Response(get ? bytes : null, { headers: { ...cors, "content-type": "application/octet-stream", "content-length": String(bytes.byteLength), "x-content-type-options": "nosniff", "cache-control": "no-cache" } });
   }
   const picture = first === "icons" && get && /^[a-z0-9][a-z0-9.-]*\.png$/.test(second ?? "");
   if (picture) {

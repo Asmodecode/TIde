@@ -2266,6 +2266,18 @@ body {
 .ext.open .ext-desc {
     white-space: normal;
 }
+.ext-verified {
+    display: inline-block;
+    margin-left: 4px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #2f81f7;
+    color: #fff;
+    font-size: 9px;
+    line-height: 13px;
+    text-align: center;
+}
 .ext-pub {
     font-size: 12px;
     font-weight: 600;

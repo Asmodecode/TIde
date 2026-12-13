@@ -2,7 +2,7 @@ import { confirmBox, input } from "./ext-ui";
 // The Extensions view in the side bar: every extension with its switch, what it adds and any error,
 // plus New extension, the extensions folder and Reload in its menu.
 import { createExtension, extensions, extensionsFolder, installPackage, onExtensionsChange, packageExtension, readPackage, reloadExtensions,
-  setExtensionEnabled, uninstallExtension, type Extension } from "./extensions";
+  isVerified, runsHere, setExtensionEnabled, uninstallExtension, type Extension } from "./extensions";
 import { showMenu } from "./menu";
 import { downloadExtension, fetchIndex, uploadExtension, EXTENSIONS_SITE, type IndexedExtension } from "./extension-index";
 
@@ -87,13 +87,46 @@ export function createExtensionsView(opts: {
   }
 
   /** The gear's menu for an installed extension, as in VS Code: switch it off or on, uninstall, its files. */
+  const askText = input; // the name box has a variable called input
+  const AUTHOR = "tide-pref-extension-author"; // the last author name given, offered again
+  /** extension.json's text with these keys set, keeping its comments: an empty one is filled, a missing one added first. */
+  function withValues(text: string, values: Record<string, string>) {
+    for (const [key, value] of Object.entries(values)) {
+      const empty = new RegExp(`("${key}"\\s*:\\s*)"\\s*"`);
+      const json = JSON.stringify(value);
+      text = empty.test(text) ? text.replace(empty, (_, start) => start + json) : text.replace("{", () => `{\n  "${key}": ${json},`);
+    }
+    return text;
+  }
+
   /** Packs the extension and sends it to the registry, where it waits to be approved. */
   async function publish(ext: Extension) {
-    const m = ext.manifest;
-    const missing = (["id", "version", "author", "description"] as const).filter((k) => !m[k]?.trim());
-    if (missing.length) {
-      await confirmBox(`Add ${missing.map((k) => `"${k}"`).join(", ")} to ${m.name}'s extension.json first.`, { title: "Not ready to publish" });
-      return;
+    const m = { ...ext.manifest };
+    // What the registry needs and extension.json doesn't say yet is asked for, and added to it.
+    const wanted = [
+      ["author", "Author (shown with your extension)", localStorage.getItem(AUTHOR) ?? ""],
+      ["description", "What does it do, in a sentence?", ""],
+      ["id", "Id (lower case; it never changes)", ext.id],
+      ["version", "Version", "1.0.0"],
+    ] as const;
+    const added: Record<string, string> = {};
+    for (const [key, title, suggested] of wanted) {
+      if (m[key]?.trim()) continue;
+      const answer = await input({ title, value: suggested, validate: (t) => (t.trim() ? undefined : "This is needed.") });
+      if (!answer) return;
+      added[key] = m[key] = answer.trim();
+      if (key === "author") localStorage.setItem(AUTHOR, answer.trim());
+    }
+    if (Object.keys(added).length) {
+      try {
+        const file = `${ext.dir}${ext.dir!.includes("\\") ? "\\" : "/"}extension.json`;
+        const text = new TextDecoder().decode(await opts.readBinary(file));
+        await opts.writeBinary(file, new TextEncoder().encode(withValues(text, added)));
+        await reloadExtensions();
+      } catch (err) {
+        await confirmBox(`Couldn't add it to extension.json: ${err instanceof Error ? err.message : err}`, { title: "Couldn't publish" });
+        return;
+      }
     }
     const token = await input({
       title: `Publish ${m.name} ${m.version}`,
@@ -132,7 +165,7 @@ export function createExtensionsView(opts: {
 
   /** One row, as in VS Code: icon, name and version, one line of description, the publisher; a gear or Install on the right. Click to see more. */
   function row(opts2: {
-    id: string; name: string; version?: string; author?: string; description?: string; off?: boolean;
+    id: string; name: string; version?: string; author?: string; description?: string; off?: boolean; verified?: boolean;
     details: string[]; error?: string; action: HTMLElement; menu?: (e: MouseEvent) => void;
   }): HTMLElement {
     const open = expanded.has(opts2.id);
@@ -143,7 +176,8 @@ export function createExtensionsView(opts: {
           el("span", { className: "ext-name" }, opts2.name, ...(opts2.version ? [el("small", {}, opts2.version)] : [])),
           opts2.action),
         ...(opts2.description ? [el("div", { className: "ext-desc" }, opts2.description)] : []),
-        el("div", { className: "ext-pub" }, opts2.author ?? ""),
+        el("div", { className: "ext-pub" }, opts2.author ?? "",
+          ...(opts2.verified ? [el("span", { className: "ext-verified", title: "Verified publisher", role: "img", ariaLabel: "Verified publisher" }, "✓")] : [])),
         ...(opts2.error ? [el("div", { className: "ext-error" }, opts2.error)] : []),
         ...(open ? [el("div", { className: "ext-more" }, ...opts2.details.map(d => el("div", {}, d)), el("div", { className: "ext-id" }, opts2.id))] : [])));
     const toggle = () => { if (expanded.has(opts2.id)) expanded.delete(opts2.id); else expanded.add(opts2.id); render(); };
@@ -160,7 +194,7 @@ export function createExtensionsView(opts: {
     const upgrade = Array.isArray(online) ? online.find(e => e.id === ext.id && newer(e.version, m.version)) : undefined;
     const action = upgrade ? el("span", { className: "ext-actions" }, updateButton(upgrade), gear) : gear;
     const card = row({
-      id: ext.id, name: m.name, version: m.version, author: m.author, description: m.description, off: !ext.enabled,
+      id: ext.id, name: m.name, version: m.version, author: m.author, description: m.description, off: !ext.enabled, verified: isVerified(ext),
       details: [...(ext.enabled && ext.added.length ? [`Adds ${ext.added.join(", ")}.`] : []), ...(ext.enabled ? [] : ["Disabled."]), ...(!ext.dir ? ["Runs from TIde itself."] : opts.desktop ? [ext.dir] : [])],
       error: ext.error, action,
       menu: e => gearMenu(ext, new DOMRect(e.clientX, e.clientY, 0, 0)),
@@ -190,14 +224,14 @@ export function createExtensionsView(opts: {
   };
   function loadOnline() {
     if (!opts.available || online) return;
-    void fetchIndex().then(list => { online = list; render(); }, () => { online = "failed"; render(); });
+    void fetchIndex().then(list => { online = list.filter(e => runsHere(e.platforms)); render(); }, () => { online = "failed"; render(); });
   }
 
   function updateButton(e: IndexedExtension): HTMLElement {
     const button = el("button", { type: "button", className: "ext-install" }, installedLabel(e));
     button.addEventListener("click", () => {
       button.disabled = true;
-      void downloadExtension(e).then(bytes => install({ name: e.file, bytes }))
+      void downloadExtension(e).then(bytes => install({ name: e.file, bytes }, e.verified))
         .catch(err => opts.say(`Could not get ${e.name}: ${err instanceof Error ? err.message : err}`))
         .finally(() => { button.disabled = false; });
     });
@@ -208,7 +242,7 @@ export function createExtensionsView(opts: {
   /** A published extension that isn't installed, with an Install button. */
   function onlineCard(e: IndexedExtension): HTMLElement {
     return row({
-      id: e.id, name: e.name, version: e.version, author: e.author, description: e.description,
+      id: e.id, name: e.name, version: e.version, author: e.author, description: e.description, verified: e.verified,
       details: [...(e.adds.length ? [`Adds ${e.adds.join(", ")}.`] : []), ...(e.runsCode ? ["Runs its own code in TIde."] : [])],
       action: updateButton(e),
     });
@@ -227,7 +261,10 @@ export function createExtensionsView(opts: {
       render();
       if (!make || !name) return;
       try {
-        const dir = await createExtension(name);
+        const author = await askText({ title: "Author (shown if you publish it; can be left empty)", value: localStorage.getItem(AUTHOR) ?? "" });
+        if (author === undefined) return;
+        localStorage.setItem(AUTHOR, author.trim());
+        const dir = await createExtension(name, author);
         const sep = dir.includes("\\") ? "\\" : "/";
         opts.say(`Made ${name}. Edit it, save, and it reloads.`);
         await opts.openFile(`${dir}${sep}main.js`);
@@ -247,7 +284,7 @@ export function createExtensionsView(opts: {
   }
 
   /** Installs a .TIdeex file, after showing what it is and asking. */
-  async function install(from: string | { name: string; bytes: Uint8Array }) {
+  async function install(from: string | { name: string; bytes: Uint8Array }, verified = false) {
     const path = typeof from === "string" ? from : from.name;
     opts.show();
     try {
@@ -260,7 +297,7 @@ export function createExtensionsView(opts: {
         ...(m.main ? ["", "It runs its own code in TIde, with TIde's access to your files. Only install extensions you trust."] : []),
       ];
       if (!await confirmBox(lines.join("\n"))) return;
-      const ext = await installPackage(pkg);
+      const ext = await installPackage(pkg, verified);
       opts.say(ext.error ? `Installed ${m.name}, but it has a problem: ${ext.error}` : `Installed ${m.name}.`);
     } catch (err) {
       opts.say(`Could not install ${fileName(path)}: ${err instanceof Error ? err.message : err}`);

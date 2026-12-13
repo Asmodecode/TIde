@@ -33,6 +33,7 @@
   .actions { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; font-size: 13px; }
   .install { background: var(--key); color: var(--navy); text-decoration: none; font-weight: 600; padding: 6px 16px; border-radius: 4px; }
   @media (max-width: 560px) { li { grid-template-columns: 48px minmax(0, 1fr); } .actions { grid-column: 2; flex-direction: row; align-items: center; gap: 16px; } }
+  .verified { color: #2f81f7; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -51,7 +52,9 @@
   let all = [];
   function row(e) {
     const picture = e.icon ? el("img", { src: REGISTRY + e.icon, alt: "" }) : el("span", { className: "letter", ariaHidden: "true" }, e.name[0].toUpperCase());
-    const meta = el("p", { className: "meta" }, [e.author, "version " + e.version, ...e.adds].join(", "));
+    const meta = el("p", { className: "meta" }, e.author);
+    if (e.verified) meta.append(el("span", { className: "verified", title: "Verified publisher", role: "img", ariaLabel: "Verified publisher" }, " ✓"));
+    meta.append(", " + ["version " + e.version, ...e.adds].join(", "));
     if (e.runsCode) meta.append(el("span", { className: "code" }, ", runs its own code"));
     return el("li", {}, picture,
       el("div", {}, el("h2", {}, e.name), el("p", {}, e.description), meta),
