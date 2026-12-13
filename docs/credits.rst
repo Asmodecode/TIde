@@ -32,7 +32,9 @@ Built into TIde
 - `Tauri <https://tauri.app/>`_: the desktop app.
 - The web version's timeOS terminal (the Web Tools extension): `Linux <https://kernel.org>`_ with timeOS's
   time machine, `BusyBox <https://busybox.net>`_, `v86 <https://github.com/copy/v86>`_ by copy and others,
-  and `SeaBIOS <https://www.seabios.org>`_.
+  and `SeaBIOS <https://www.seabios.org>`_. Its 64-bit machine is `QEMU <https://www.qemu.org>`_, compiled
+  to WebAssembly by `qemu-wasm <https://github.com/ktock/qemu-wasm>`_, with
+  `xterm-pty <https://github.com/mame/xterm-pty>`_; tosh (GNU Bash with graphics) is its shell.
 
 Also
 ----

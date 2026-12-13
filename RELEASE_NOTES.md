@@ -1,4 +1,3 @@
-## TIde 2.7.0
+## TIde 2.8.0
 
-- **Terminal in the web version:** timeOS Linux now opens in the Terminal tab, as your shell does on desktop: Ctrl+`, New terminal and Clear work, and it starts as it opens.
-- **Simpler download page:** a picture of TIde, and every download with its size.
+- **Your folder in the web terminal:** the files of the folder you have open are in the terminal's `~/project`, and what you change or build there shows up in TIde.

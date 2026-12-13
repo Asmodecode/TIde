@@ -1705,7 +1705,7 @@ interface Tide {
   /** Your extension's own tabs, side bar views and status bar items, and windows that ask things. */
   readonly ui: {
     /** Web version only: fill the bottom panel's Terminal tab. */
-    terminal(shell: { render(el: HTMLElement): unknown; focus?(): void; clear?(): void; restart?(): void }): Disposable;
+    terminal(shell: { render(el: HTMLElement, folder: () => import("./panel").PanelFolder | null): unknown; focus?(): void; clear?(): void; restart?(): void }): Disposable;
     /**
      * Opens a tab of your own, or brings it back if it's open: render fills tab.el (any HTML) when it
      * opens. Use it for editors and tools: a sprite editor, a memory viewer, a preview.

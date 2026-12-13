@@ -96,7 +96,7 @@ import {
   type SideViewHandle,
 } from "./extensions";
 import { createExtensionsView } from "./extensions-view";
-import { createPanel } from "./panel";
+import { createPanel, type PanelFolder } from "./panel";
 import { assemble, programName } from "./spasm";
 import { runWebMake } from "./webmake";
 import { ANDROID_NATIVE_PREF, NATIVE_ANDROID, fs, gitTop, normalizeName, store, type Entry, type GitStatus, type ToolchainKind, type ToolchainStatus } from "./store";
@@ -450,6 +450,44 @@ async function projectFiles(dir = ""): Promise<Map<string, Uint8Array>> {
   };
   await walk(dir ? joinPath(project!.root, dir) : project!.root, "");
   return out;
+}
+
+/** The open folder for an extension's terminal (the web version): unlike projectFiles, with what builds make. */
+function panelFolder(): PanelFolder | null {
+  if (!project) return null;
+  const { root, name } = project;
+  const at = (rel: string) => {
+    if (rel.split("/").some((part) => part === ".." || part === "")) throw new Error(`Not a path in the folder: ${rel}`);
+    return joinPath(root, rel);
+  };
+  return {
+    root,
+    name,
+    async files() {
+      const out = new Map<string, Uint8Array>();
+      const walk = async (dir: string, rel: string) => {
+        for (const e of await fs.readDir(dir)) {
+          if (e.isDir ? [".git", "node_modules", "target"].includes(e.name) : false) continue;
+          if (e.isDir) await walk(e.path, `${rel}${e.name}/`);
+          else {
+            const bytes = await fs.readBinary(e.path);
+            if (bytes.length <= 8 << 20) out.set(`${rel}${e.name}`, bytes);
+          }
+          if (out.size > 2000) throw new Error("Too many files to share with the terminal (over 2000).");
+        }
+      };
+      await walk(root, "");
+      return out;
+    },
+    async write(rel, bytes) {
+      const parts = rel.split("/");
+      for (let i = 1; i < parts.length; i++) await fs.createDir(at(parts.slice(0, i).join("/"))).catch(() => { /* already there */ });
+      await fs.writeBinary(at(rel), bytes);
+    },
+    async remove(rel) {
+      await fs.deletePath(at(rel), false);
+    },
+  };
 }
 
 /** Assembles the open file with spasm-ng: its log in Output, and the program on success. */
@@ -1113,6 +1151,7 @@ const panel = createPanel({
   available: fs.desktop,
   homeDir: () => fs.homeDir(),
   projectRoot: () => project?.root ?? null,
+  folder: () => panelFolder(),
   say: setMessage,
   layout: () => editor.layout(),
 });

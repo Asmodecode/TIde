@@ -100,10 +100,20 @@ export interface OutputRun {
   end(ok: boolean, code: number | null): void;
 }
 
+/** The open folder, as an extension's terminal sees it. */
+export interface PanelFolder {
+  root: string;
+  name: string;
+  /** Its files by path from its root, leaving out .git, node_modules and target, and files over 8 MB. */
+  files(): Promise<Map<string, Uint8Array>>;
+  write(path: string, bytes: Uint8Array): Promise<void>;
+  remove(path: string): Promise<void>;
+}
+
 /** A terminal an extension puts in the Terminal tab where TIde has no shell of its own (the web version). */
 export interface PanelShell {
   /** Fills the tab, the first time it's shown. */
-  render(el: HTMLElement): unknown;
+  render(el: HTMLElement, folder: () => PanelFolder | null): unknown;
   focus?(): void;
   clear?(): void;
   /** The "New terminal" button. */
@@ -113,6 +123,7 @@ export interface PanelShell {
 export function createPanel(opts: {
   available: boolean;
   homeDir: () => Promise<string>;
+  folder: () => PanelFolder | null;
   /** The open folder, where the terminal starts. */
   projectRoot: () => string | null;
   say: (text: string) => void;
@@ -143,7 +154,7 @@ export function createPanel(opts: {
     shell.rendered = true;
     const { el: into } = shell;
     void Promise.resolve()
-      .then(() => shell?.render(into))
+      .then(() => shell?.render(into, opts.folder))
       .catch((err) => into.replaceChildren(el("p", { className: "hint" }, `Couldn't show this: ${err}`)));
   };
   /** Where there's no shell of TIde's own, the Terminal buttons show only while an extension provides one. */

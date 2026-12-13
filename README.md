@@ -36,7 +36,7 @@ The `.app.zip` files (`TIde_<version>_aarch64.app.zip`, `TIde_<version>_x64.app.
 
 ### In the browser
 
-The web version needs nothing installed: open [xsamuraicoder.github.io/TIde/web](https://xsamuraicoder.github.io/TIde/web/). To keep it as an app of its own, which opens from your apps and works offline, use your browser's menu: Chrome and Edge install it, Safari adds it to the Dock (or, on iPhone and iPad, Share → Add to Home Screen). Firefox can't install sites as apps. The web version leaves out what only the desktop app does: source control, the CEmu app and updates. Its Terminal tab is a timeOS Linux running in the browser, from the Web Tools extension, which installs itself.
+The web version needs nothing installed: open [xsamuraicoder.github.io/TIde/web](https://xsamuraicoder.github.io/TIde/web/). To keep it as an app of its own, which opens from your apps and works offline, use your browser's menu: Chrome and Edge install it, Safari adds it to the Dock (or, on iPhone and iPad, Share → Add to Home Screen). Firefox can't install sites as apps. The web version leaves out what only the desktop app does: source control, the CEmu app and updates. Its Terminal tab is a timeOS Linux running in the browser, from the Web Tools extension, which installs itself. It shares your open folder, and where the browser can run it (not Safari or phones) it is a 64-bit machine with the CE and Ndless toolchains.
 
 ### tide:// links
 
@@ -274,7 +274,7 @@ cargo test --lib
 - The [CE C/C++ toolchain](https://github.com/CE-Programming/toolchain) by the CE Programming team, with [convbin](https://github.com/mateoconlechuga/convbin) and [spasm-ng](https://github.com/alberthdev/spasm-ng): TIde's toolchain for building C, C++ and assembly.
 - [Monaco Editor](https://github.com/microsoft/monaco-editor) by Microsoft and [xterm.js](https://github.com/xtermjs/xterm.js): the editor and the terminal.
 - [Tauri](https://tauri.app/): the desktop app.
-- The web version's timeOS terminal (the Web Tools extension): [Linux](https://kernel.org) with timeOS's time machine, [BusyBox](https://busybox.net), [v86](https://github.com/copy/v86) by copy and others, and [SeaBIOS](https://www.seabios.org).
+- The web version's timeOS terminal (the Web Tools extension): [Linux](https://kernel.org) with timeOS's time machine, [BusyBox](https://busybox.net), [v86](https://github.com/copy/v86) by copy and others, and [SeaBIOS](https://www.seabios.org). Its 64-bit machine is [QEMU](https://www.qemu.org), compiled to WebAssembly by [qemu-wasm](https://github.com/ktock/qemu-wasm), with [xterm-pty](https://github.com/mame/xterm-pty); tosh (GNU Bash with graphics) is its shell.
 
 ### Also
 
