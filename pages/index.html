@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>TIde: an IDE for TI calculators</title>
 <meta name="description" content="Download TIde, a free IDE for TI calculators: TI-BASIC, C, assembly, Python and Lua, with built-in emulators. For Windows, macOS, Linux, Android and iOS, or use it in your browser." />
-<meta name="theme-color" content="#08122a" />
+<meta name="theme-color" content="#0f1f3f" />
 <link rel="canonical" href="https://xsamuraicoder.github.io/TIde/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="TIde" />
@@ -28,243 +28,78 @@
 }
 </script>
 <link rel="icon" href="web/pwa/icon-192.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=VT323&display=swap" />
 <style>
-  :root {
-    --ink: #08122a; --panel: #0e1c3b; --line: #213766; --text: #e8eefc; --dim: #93a8d2;
-    --wave: #38b6ff; --lcd: #c8d6b4; --lcd-ink: #1b2a18;
-  }
+  :root { color-scheme: light dark; --bg: #fff; --ink: #1a2436; --muted: #5a6780; --rule: #d5dce8; --link: #075ea8; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0f1f3f; --ink: #e3e9f3; --muted: #9aaac7; --rule: #2a406c; --link: #7dd3fc; } }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--ink); color: var(--text); font: .9375rem/1.5 "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif; }
-  a { color: inherit; }
-  :focus-visible { outline: 2px solid var(--wave); outline-offset: 3px; border-radius: 4px; }
-  .tree .file:focus-visible, .tabs button:focus-visible, .code:focus-visible { outline-offset: -3px; }
-  .skip { position: absolute; left: 12px; top: -60px; z-index: 10; background: var(--wave); color: #03152b; padding: 8px 14px; border-radius: 8px; font-weight: 600; text-decoration: none; }
-  .skip:focus { top: 10px; }
-  .skipanim { margin-left: auto; font: inherit; font-size: .8rem; color: var(--dim); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; cursor: pointer; }
-  .skipanim:hover { color: var(--text); border-color: var(--wave); }
-  .skipanim[hidden] { display: none; }
-  .titlebar .skipanim + .run { margin-left: 8px; }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
-
-  nav { display: flex; align-items: center; gap: 18px; padding: 14px 0; }
-  nav .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.1rem; text-decoration: none; margin-right: auto; }
-  nav .brand img { width: 24px; height: 24px; border-radius: 6px; }
-  nav a.link { color: var(--dim); text-decoration: none; font-size: .9rem; }
-  nav a.link:hover { color: var(--text); }
-
-  .hero { padding: 18px 0 20px; }
-  h1 { max-width: 14em; font-size: clamp(1.9rem, 4.2vw, 2.9rem); line-height: 1.05; letter-spacing: -.025em; font-weight: 800; margin: 0 0 10px; }
-  .lede { color: var(--dim); max-width: 34em; margin: 0 0 16px; }
-  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
-  .btn { display: inline-flex; flex-direction: column; padding: 9px 18px; border-radius: 10px; background: var(--wave); color: #03152b; text-decoration: none; font-weight: 600; line-height: 1.2; min-width: 13em; transition: transform .15s, background .15s; }
-  .btn small { font-weight: 400; opacity: .72; font-size: .74rem; }
-  .btn:hover { background: #6bcaff; transform: translateY(-1px); }
-  .cta a.plain { color: var(--dim); text-underline-offset: 4px; }
-  .cta a.plain:hover { color: var(--text); }
-  .fine { color: var(--dim); font-size: .85rem; margin: 14px 0 0; max-width: 34em; }
-
-  /* The hero's picture: TIde with a program open, and the calculator running it. */
-  .shot { position: relative; margin: 0 0 36px; }
-  .win { background: #0c1730; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 40px 80px -40px #000; }
-  .titlebar { display: flex; align-items: center; gap: 6px; padding: 6px 12px; background: #0a1328; border-bottom: 1px solid var(--line); font-size: .82rem; color: var(--dim); }
-  .titlebar i { width: 11px; height: 11px; border-radius: 50%; background: #2a3c68; }
-  .titlebar span { margin-left: 12px; margin-right: auto; }
-  .titlebar span:has(+ .skipanim) { margin-right: 0; }
-  .run { font: 600 .78rem "Bricolage Grotesque", system-ui, sans-serif; color: #03152b; background: var(--wave); border: 0; border-radius: 6px; padding: 4px 11px; cursor: pointer; transition: transform .1s, background .15s; }
-  .run:hover { background: #6bcaff; }
-  .run.press { transform: scale(.93); background: #6bcaff; }
-  .run:disabled { cursor: progress; opacity: .8; }
-  .code .l { display: block; min-height: 1.55em; }
-  .code .l.hide { visibility: hidden; }
-  .out .wait::after { content: ""; display: inline-block; width: 1.2em; text-align: left; animation: dots 1.2s steps(4) infinite; }
-  .out #sent { transition: opacity .3s; }
-  .out #sent.off { opacity: 0; }
-  .bezel canvas { transition: filter .4s; }
-  .bezel canvas.off { filter: brightness(.25); }
-  @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
-  @keyframes blink { 50% { opacity: 0; } }
-  .wbody { display: grid; grid-template-columns: 140px 1fr; }
-  .tree { border-right: 1px solid var(--line); padding: 8px 0; font-size: .85rem; background: #0a1328; }
-  .tree p { margin: 0; padding: 2px 12px; color: var(--dim); }
-  .tree .dir { font-size: .78rem; color: #8aa0cf; padding-bottom: 6px; }
-  .tree .sub { padding-left: 24px; }
-  .tree .file { display: block; width: 100%; text-align: left; font: inherit; border: 0; background: none; cursor: pointer; padding: 4px 12px; min-height: 26px; color: var(--dim); }
-  .tree .file.sub { padding-left: 24px; }
-  .tree .file[aria-current="true"] { color: var(--text); }
-  .tree .file:hover { color: var(--text); background: #101f40; }
-  .tree .on { background: #15264b; color: var(--text); }
-  .tabs { display: flex; font-size: .8rem; background: #0a1328; border-bottom: 1px solid var(--line); }
-  .tabs button { font: inherit; border: 0; border-right: 1px solid var(--line); background: none; padding: 6px 14px; min-height: 28px; color: var(--dim); cursor: pointer; display: flex; gap: 8px; align-items: center; }
-  .tabs button:hover { color: var(--text); }
-  .tabs button .x { opacity: 0; font-size: .9em; }
-  .tabs button:hover .x, .tabs button.on .x { opacity: .6; }
-  .tabs .on { background: #0c1730; color: var(--text); box-shadow: inset 0 2px 0 var(--wave); }
-  .code { margin: 0; padding: 8px 0; font: 13px/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: #cfdcf6; overflow: hidden; white-space: pre; min-height: 0; }
-  .code .ln { display: inline-block; width: 38px; padding-right: 14px; text-align: right; color: #7f95c3; user-select: none; }
-  .code .pp { color: #c58af9; } .code .st { color: #8bd2a1; } .code .ty { color: #5fc2ff; }
-  .code .fn { color: #f2c97d; } .code .nu { color: #ff9d73; } .code .kw { color: #e0759a; }
-  .out { display: flex; justify-content: space-between; gap: 16px; padding: 6px 14px; border-top: 1px solid var(--line); background: #0a1328; font: 13px ui-monospace, Menlo, Consolas, monospace; color: var(--dim); }
-  .out .ok { color: #7ee0a1; }
-  .view { display: grid; place-items: center; gap: 10px; align-content: center; min-height: 250px; color: var(--dim); font-size: .8rem; }
-  .view canvas { width: 192px; height: 192px; image-rendering: pixelated; border-radius: 6px; background: #0b1733; }
-  /* The calculator the program runs on, standing over the window's top right corner. */
-  .device { position: absolute; right: 20px; bottom: calc(100% + 4px); width: 210px; background: linear-gradient(165deg, #1d3262, #0b1733 75%); border: 1px solid var(--line); border-radius: 26px 26px 34px 34px; padding: 12px 14px 16px; box-shadow: 0 30px 60px -20px #000, inset 0 1px 0 #ffffff18; transform: rotate(2deg); }
-  .device .model { font-size: .82rem; color: var(--text); padding: 0 4px 7px; }
-  .bezel { background: #050c1c; border-radius: 9px; padding: 8px; box-shadow: inset 0 0 0 1px #223a6e; }
-  .bezel canvas { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 2px; }
-  .dots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 12px; }
-  .dots i { height: 9px; border-radius: 5px; background: #2f4577; }
-  .dots i.hot { background: var(--wave); }
-
-  h2 { font-size: 1.3rem; letter-spacing: -.015em; margin: 0; }
-  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding-top: 18px; }
-  .seg { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
-  .seg button { font: inherit; font-size: .88rem; color: var(--dim); background: none; border: 0; padding: 6px 14px; min-height: 28px; border-radius: 8px; cursor: pointer; }
-  .seg button[aria-pressed="true"] { background: var(--wave); color: #03152b; font-weight: 600; }
-  .which { color: var(--dim); font-size: .85rem; margin: 6px 0 0; min-height: 1.5em; }
-  .which a { color: var(--wave); }
-
-  .list { margin: 8px 0 0; }
-  .item { display: grid; grid-template-columns: 9em 1fr; gap: 4px 18px; padding: 10px 0; border-bottom: 1px solid var(--line); }
-  .item h3 { margin: 0; font-size: .95rem; }
-  .item.mine h3::after { content: "your system"; margin-left: 10px; font-size: .72rem; font-weight: 400; color: #03152b; background: var(--wave); padding: 2px 8px; border-radius: 99px; vertical-align: .12em; }
-  .item > * { min-width: 0; }
-  .files { display: flex; flex-wrap: wrap; gap: 8px 10px; }
-  .files a.primary { background: var(--wave); border-color: var(--wave); color: #03152b; font-weight: 600; }
-  .files a.primary:hover { background: #6bcaff; }
-  .files button { font: inherit; font-size: .85rem; color: var(--wave); background: none; border: 1px solid var(--wave); border-radius: 99px; padding: 5px 12px; cursor: pointer; }
-  .files button:hover { background: #38b6ff22; }
-  .files a { text-decoration: none; padding: 5px 12px; border: 1px solid var(--line); border-radius: 99px; font-size: .85rem; transition: background .15s, border-color .15s; }
-  .files a:hover { background: var(--panel); border-color: var(--wave); }
-  .item p { grid-column: 2; margin: 0; color: var(--dim); font-size: .85rem; }
-
-  .web { display: grid; grid-template-columns: 1fr auto; gap: 12px 24px; align-items: center; margin: 24px 0 0; padding: 14px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; }
-  .web h2 { font-size: 1.05rem; }
-  .web p { margin: 4px 0 0; color: var(--dim); }
-  .web a.btn { min-width: 0; background: transparent; color: var(--text); border: 1px solid var(--wave); }
-  .web a.btn:hover { background: #38b6ff22; }
-
-  footer { display: flex; flex-wrap: wrap; gap: 6px 20px; color: var(--dim); font-size: .82rem; padding: 26px 0 24px; }
-  footer a { text-underline-offset: 3px; }
-  nav a.link:hover, nav a.link:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
-  @media (forced-colors: active) { .btn, .run, .seg button[aria-pressed="true"], .skip { border: 2px solid ButtonText; forced-color-adjust: none; background: ButtonFace; color: ButtonText; } .files a, .tabs .on { border: 1px solid CanvasText; } }
-  footer a:hover { color: var(--text); }
-
-  @media (max-width: 800px) {
-    .hero { padding-top: 16px; }
-    .wbody { grid-template-columns: 1fr; }
-    .tree { display: none; }
-    .code { font-size: 11.5px; min-height: 0; }
-    .shot { margin-bottom: 40px; }
-    .device { position: relative; right: auto; bottom: auto; margin: 20px auto 0; transform: rotate(0); width: min(250px, 80%); }
-    .item { grid-template-columns: 1fr; }
-    .item p { grid-column: 1; }
-    .files a.primary, .files button { flex: 1 1 100%; text-align: center; padding: 12px 14px; font-size: .95rem; }
-    .head { align-items: center; }
-    .seg { margin-left: auto; }
-    .web { grid-template-columns: 1fr; }
-    nav a.link.hide { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+  a { color: var(--link); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 14px 0; border-bottom: 1px solid var(--rule); font-size: .95rem; }
+  h1 { display: flex; align-items: center; gap: 12px; margin: 32px 0 8px; font-size: 2rem; }
+  h1 img { width: 40px; height: 40px; }
+  h2 { margin: 36px 0 8px; font-size: 1.25rem; }
+  p { margin: 8px 0; }
+  figure { margin: 24px 0 0; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+  figcaption, .muted, td.size { color: var(--muted); font-size: .875rem; }
+  figcaption { margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+  th, td { text-align: left; vertical-align: top; padding: 4px 16px 4px 0; }
+  th { width: 10em; font-weight: 600; }
+  tbody tr:first-child > * { padding-top: 10px; }
+  tbody tr:last-child > * { padding-bottom: 10px; }
+  tbody { border-top: 1px solid var(--rule); }
+  tbody:last-child { border-bottom: 1px solid var(--rule); }
+  th small { display: block; font-weight: 400; color: var(--muted); }
+  td.size { width: 6em; text-align: right; padding-right: 0; white-space: nowrap; }
+  td.note { color: var(--muted); font-size: .875rem; }
+  .pick label { margin-right: 18px; }
+  code { font-size: .9em; }
+  footer { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 40px; padding: 14px 0 28px; border-top: 1px solid var(--rule); font-size: .9rem; }
+  @media (max-width: 560px) { th { width: 7.5em; } h1 { margin-top: 20px; } }
 </style>
 </head>
 <body>
-<a class="skip" href="#all">Skip to downloads</a>
 <div class="wrap">
   <nav aria-label="Site">
-    <a class="brand" href="./"><img src="web/pwa/icon-192.png" alt="" />TIde</a>
-    <a class="link" href="web/">Web version</a>
-    <a class="link" href="extensions/">Extensions</a>
-    <a class="link" href="docs/">Docs</a>
-    <a class="link hide" href="https://github.com/XSamuraiCoder/TIde">Source</a>
+    <a href="web/">Web version</a>
+    <a href="extensions/">Extensions</a>
+    <a href="docs/">Docs</a>
+    <a href="https://github.com/XSamuraiCoder/TIde">Source code</a>
   </nav>
 
-  <main id="top">
-  <header class="hero">
-    <div>
-      <h1>Program your calculator on a real computer.</h1>
-      <p class="lede">TIde is a free editor for TI-BASIC, C, assembly, Python and Lua, with the calculators emulated right next to your code.</p>
-      <div class="cta">
-        <a class="btn" id="main" href="#all">Download TIde<small id="main-note">Choose your system below</small></a>
-        <a class="plain" href="web/">or run it in your browser</a>
-      </div>
-      <p class="fine" id="fine"></p>
-    </div>
-  </header>
+  <main>
+  <h1><img src="web/pwa/icon-192.png" alt="" />TIde</h1>
+  <p>A free, open-source IDE for TI graphing calculators. Write TI-BASIC, C, assembly, Python or Lua, and run it on an emulated calculator or a real one over a cable.</p>
+  <p><a href="#downloads">Download it</a>, or <a href="web/">use it in your browser</a> without installing anything.</p>
 
-  <div class="shot" role="group" aria-label="A demonstration: TIde with a CE C program open, and the calculator running it">
-    <div class="win">
-      <div class="titlebar"><i></i><i></i><i></i><span>waves.c: TIde</span><button class="skipanim" id="skipanim" type="button">Skip animation</button><button class="run" id="run" type="button">▶ Run in calculator</button></div>
-      <div class="wbody">
-        <div class="tree" role="group" aria-label="Project files">
-          <p class="dir">WAVES</p>
-          <button type="button" class="file on" data-file="waves.c">waves.c</button>
-          <button type="button" class="file" data-file="Makefile">Makefile</button>
-          <button type="button" class="file" data-file="tide.json">tide.json</button>
-          <p class="dir sub">src</p>
-          <button type="button" class="file sub" data-file="icon.png">icon.png</button>
-        </div>
-        <div class="editor">
-          <div class="tabs" id="tabs" role="tablist" aria-label="Open files"></div>
-<pre class="code" id="code" role="tabpanel" tabindex="0" aria-label="File contents"><span class="ln">1</span><span class="pp">#include</span> <span class="st">&lt;graphx.h&gt;</span>
-<span class="ln">2</span><span class="pp">#include</span> <span class="st">&lt;math.h&gt;</span>
-<span class="ln">3</span>
-<span class="ln">4</span><span class="ty">int</span> <span class="fn">main</span>(<span class="ty">void</span>) {
-<span class="ln">5</span>    <span class="fn">gfx_Begin</span>();
-<span class="ln">6</span>    <span class="fn">gfx_FillScreen</span>(<span class="nu">0</span>);
-<span class="ln">7</span>
-<span class="ln">8</span>    <span class="kw">for</span> (<span class="ty">int</span> row = <span class="nu">0</span>; row &lt; <span class="nu">3</span>; row++) {
-<span class="ln">9</span>        <span class="fn">gfx_SetColor</span>(<span class="nu">4</span> + row);
-<span class="ln">10</span>        <span class="kw">for</span> (<span class="ty">int</span> x = <span class="nu">22</span>; x &lt; <span class="nu">298</span>; x++)
-<span class="ln">11</span>            <span class="fn">gfx_FillCircle</span>(x, <span class="nu">78</span> + row * <span class="nu">42</span> + <span class="fn">sin</span>(x / <span class="nu">38.0</span>) * <span class="nu">16</span>, <span class="nu">7</span>);
-<span class="ln">12</span>    }
-<span class="ln">13</span>
-<span class="ln">14</span>    <span class="kw">while</span> (!<span class="fn">os_GetCSC</span>());
-<span class="ln">15</span>    <span class="fn">gfx_End</span>();
-<span class="ln">16</span>    <span class="kw">return</span> <span class="nu">0</span>;
-<span class="ln">17</span>}</pre>
-          <div class="out" role="status"><span id="build">Built waves.8xp: 2.1 KB</span><span class="ok" id="sent">Sent to the calculator</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="device">
-      <div class="model"><b>TIde CE</b></div>
-      <div class="bezel"><canvas id="screen" width="320" height="240" role="img" aria-label="The calculator's screen: three blue waves, drawn by the program"></canvas></div>
-      <div class="dots"><i></i><i></i><i></i><i></i><i></i><i class="hot"></i><i></i><i></i><i></i><i></i></div>
-    </div>
-  </div>
+  <figure>
+    <img src="screenshot.png" width="1770" height="1050" alt="TIde with a TI-BASIC program that solves quadratic equations open in the editor" />
+    <figcaption>A TI-BASIC program open in the web version.</figcaption>
+  </figure>
 
-  <section id="all" aria-labelledby="dl-title">
-    <div class="head">
-      <h2 id="dl-title">Downloads</h2>
-      <div class="seg" role="group" aria-label="Which build">
-        <button type="button" id="b-stable" aria-pressed="true">Release</button>
-        <button type="button" id="b-nightly" aria-pressed="false">Nightly</button>
-      </div>
-    </div>
+  <section id="downloads" aria-labelledby="dl-title">
+    <h2 id="dl-title">Downloads</h2>
+    <fieldset class="pick" style="border:0;padding:0;margin:0">
+      <legend class="muted">Which build</legend>
+      <label><input type="radio" name="build" value="stable" checked /> Release</label>
+      <label><input type="radio" name="build" value="nightly" /> Nightly (newer, less tested)</label>
+    </fieldset>
     <!-- What shows without JavaScript, or if GitHub can't be asked; the script below replaces it with direct links. -->
-    <p class="which" id="which" aria-live="polite">Get the latest TIde from <a href="https://github.com/XSamuraiCoder/TIde/releases/latest">its release on GitHub</a>.</p>
-    <div class="list" id="list">
-      <div class="item"><h3>Windows</h3><div class="files"><a href="https://github.com/XSamuraiCoder/TIde/releases/latest">Installer or portable .exe, .msi</a></div></div>
-      <div class="item"><h3>macOS</h3><div class="files"><a href="https://github.com/XSamuraiCoder/TIde/releases/latest">.dmg for Apple Silicon or Intel</a></div></div>
-      <div class="item"><h3>Linux</h3><div class="files"><a href="https://github.com/XSamuraiCoder/TIde/releases/latest">AppImage, .deb, .rpm or .tar.gz</a></div></div>
-      <div class="item"><h3>Android</h3><div class="files"><a href="https://github.com/XSamuraiCoder/TIde/releases/latest">APK</a></div></div>
-      <div class="item"><h3>iPhone and iPad</h3><div class="files"><a href="https://github.com/XSamuraiCoder/TIde/releases/latest">IPA</a></div></div>
-    </div>
+    <p class="muted" id="which" aria-live="polite">Get the latest TIde from <a href="https://github.com/XSamuraiCoder/TIde/releases/latest">its release on GitHub</a>.</p>
+    <table id="list">
+      <tbody><tr><th scope="rowgroup">Windows</th><td><a href="https://github.com/XSamuraiCoder/TIde/releases/latest">Installer or portable .exe, .msi</a></td><td></td></tr></tbody>
+      <tbody><tr><th scope="rowgroup">macOS</th><td><a href="https://github.com/XSamuraiCoder/TIde/releases/latest">.dmg for Apple Silicon or Intel</a></td><td></td></tr></tbody>
+      <tbody><tr><th scope="rowgroup">Linux</th><td><a href="https://github.com/XSamuraiCoder/TIde/releases/latest">AppImage, .deb, .rpm or .tar.gz</a></td><td></td></tr></tbody>
+      <tbody><tr><th scope="rowgroup">Android</th><td><a href="https://github.com/XSamuraiCoder/TIde/releases/latest">APK</a></td><td></td></tr></tbody>
+      <tbody><tr><th scope="rowgroup">iPhone and iPad</th><td><a href="https://github.com/XSamuraiCoder/TIde/releases/latest">IPA</a></td><td></td></tr></tbody>
+    </table>
   </section>
 
-  <section class="web" aria-label="In the browser">
-    <div>
-      <h2>No install needed</h2>
-      <p>The web version runs in any current browser, and works offline once opened. There is also the <a href="nightly/">nightly web version</a>.</p>
-    </div>
-    <a class="btn" href="web/">Open TIde</a>
-  </section>
-
+  <h2>Web version</h2>
+  <p><a href="web/">Open TIde in your browser.</a> It works offline once it has loaded. A <a href="nightly/">nightly web version</a> is built from every change.</p>
   </main>
 
   <footer>
@@ -282,239 +117,56 @@
   const mine = /Android/i.test(ua) ? "android" : /iPhone|iPad|iPod/i.test(ua) ? "ios"
     : /Windows/i.test(ua) ? "windows" : /Mac/i.test(ua) ? "macos" : /Linux|X11/i.test(ua) ? "linux" : "";
   const API = "https://api.github.com/repos/XSamuraiCoder/TIde/releases/";
-  // Per platform: its files (label, file name pattern), the one the big button offers, and a note.
+  // Per platform: its files (label, file name pattern) and what to know before installing.
   const PLATFORMS = [
-    { key: "windows", name: "Windows", main: 0, files: [["Installer (.exe)", /_x64-setup\.exe$/], ["Installer (.msi)", /_x64_en-US\.msi$/], ["Portable (.exe)", /_x64-portable\.exe$/]] },
-    { key: "macos", name: "macOS", main: 0, files: [["Apple Silicon (.dmg)", /_aarch64\.dmg$/], ["Intel (.dmg)", /_x64\.dmg$/]],
-      note: "Not sure which? Apple menu → About This Mac: “Chip: Apple M…” is Apple Silicon." },
-    { key: "linux", name: "Linux", main: 0, files: [["AppImage", /\.AppImage$/], ["Debian, Ubuntu (.deb)", /\.deb$/], ["Fedora (.rpm)", /\.rpm$/], ["Archive (.tar.gz)", /_amd64\.tar\.gz$/]] },
-    { key: "android", name: "Android", main: 0, phone: true, files: [["APK", /_android\.apk$/]],
-      note: "Open the file and allow installs from your browser when asked. The app updates itself." },
-    { key: "ios", name: "iPhone and iPad", main: 0, phone: true, files: [["IPA", /_ios(_unsigned)?\.ipa$/]],
-      note: "Not signed by Apple: install it with AltStore or Sideloadly, which sign it with your own Apple ID." },
+    { key: "windows", name: "Windows", files: [["Installer (.exe)", /_x64-setup\.exe$/], ["Installer (.msi)", /_x64_en-US\.msi$/], ["Portable (.exe)", /_x64-portable\.exe$/]],
+      note: "Not code-signed: if Windows says it protected your PC, choose More info, then Run anyway." },
+    { key: "macos", name: "macOS", files: [["Apple Silicon (.dmg)", /_aarch64\.dmg$/], ["Intel (.dmg)", /_x64\.dmg$/]],
+      note: "Not signed by Apple: before opening it, run xattr -cr /Applications/TIde.app in Terminal." },
+    { key: "linux", name: "Linux", files: [["AppImage", /\.AppImage$/], ["Debian, Ubuntu (.deb)", /\.deb$/], ["Fedora, openSUSE (.rpm)", /\.rpm$/], ["Archive (.tar.gz)", /_amd64\.tar\.gz$/]] },
+    { key: "android", name: "Android", phone: true, files: [["APK", /_android\.apk$/]],
+      note: "Allow installs from your browser when asked. The app updates itself." },
+    { key: "ios", name: "iPhone and iPad", phone: true, files: [["IPA", /_ios(_unsigned)?\.ipa$/]],
+      note: "Not signed by Apple: install it with AltStore or Sideloadly, using your own Apple ID." },
   ];
   const data = {};
   let showing = "stable";
 
+  const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
   const find = (rel, re) => (rel.assets || []).find((a) => re.test(a.name));
   // The rolling nightly release keeps its first date: its newest file says when it was last built.
   const when = (rel) => new Date((rel.tag_name === "latest" && (rel.assets || []).map((a) => a.updated_at).sort().pop()) || rel.published_at || rel.created_at).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
 
-  function renderDownloads() {
-    const rel = data[showing];
-    $("b-stable").setAttribute("aria-pressed", String(showing === "stable"));
-    $("b-nightly").setAttribute("aria-pressed", String(showing === "nightly"));
-    const list = $("list"), which = $("which");
+  function render() {
+    const rel = data[showing], which = $("which"), list = $("list");
     // Still asking GitHub: what's there stays. If it couldn't be asked, so does the page's own list.
     if (rel === undefined) return;
     if (!rel) {
-      which.textContent = "";
-      which.append("Couldn't load the downloads. They're on ");
-      const a = document.createElement("a"); a.href = "https://github.com/XSamuraiCoder/TIde/releases"; a.textContent = "GitHub";
-      which.append(a, ".");
+      which.replaceChildren("Couldn't load the downloads. They're on ", el("a", { href: "https://github.com/XSamuraiCoder/TIde/releases" }, "GitHub"), ".");
       return;
     }
-    list.textContent = "";
-    which.textContent = showing === "stable"
-      ? `${rel.name || rel.tag_name}, ${when(rel)}.`
-      : `${rel.name || rel.tag_name}, ${when(rel)}. Built from every change to main: newer, and less tested.`;
-    const other = data[showing === "stable" ? "nightly" : "stable"];
+    which.textContent = `${rel.name || rel.tag_name}, ${when(rel)}`;
     const rows = PLATFORMS.map((p) => ({ p, found: p.files.map(([label, re]) => [label, find(rel, re)]).filter(([, a]) => a) }))
-      // A phone app the other build has but this one doesn't yet still gets its row, pointing there.
-      .filter((r) => r.found.length || (r.p.phone && other && r.p.files.some(([, re]) => find(other, re))))
+      .filter((r) => r.found.length || r.p.phone)
       .sort((a, b) => (b.p.key === mine) - (a.p.key === mine));
-    for (const { p, found } of rows) {
-      const item = document.createElement("div");
-      item.className = "item" + (p.key === mine ? " mine" : "");
-      const h = document.createElement("h3"); h.textContent = p.name;
-      const files = document.createElement("div"); files.className = "files";
-      found.forEach(([label, asset], i) => {
-        const a = document.createElement("a"); a.href = asset.browser_download_url; a.textContent = label;
-        if (i === 0 && (p.phone || p.key === mine)) a.className = "primary";
-        files.append(a);
-      });
-      item.append(h, files);
-      const note = document.createElement("p");
-      if (!found.length) {
-        const where = showing === "stable" ? "Nightly" : "Release";
-        note.textContent = `Not in this ${showing === "stable" ? "release" : "build"} yet. `;
-        const go = document.createElement("button"); go.type = "button"; go.textContent = `Get it from ${where}`;
-        go.onclick = () => { showing = showing === "stable" ? "nightly" : "stable"; renderDownloads(); };
-        files.append(go);
-      }
-      if (p.note && found.length) note.append(p.note);
-      if (note.textContent || note.childNodes.length) item.append(note);
-      list.append(item);
-    }
-    if (!rows.length) which.textContent += " No downloads in it yet.";
+    list.replaceChildren(...rows.map(({ p, found }) => {
+      const name = el("th", { scope: "rowgroup", rowSpan: (found.length || 1) + (p.note && found.length ? 1 : 0) }, p.name);
+      if (p.key === mine) name.append(el("small", {}, "your system"));
+      const files = found.length
+        ? found.map(([label, a]) => [el("a", { href: a.browser_download_url }, label), `${(a.size / 1e6).toFixed(0)} MB`])
+        // A phone app this build doesn't have (yet) is in the other one.
+        : [[`Not in this build. Try ${showing === "stable" ? "Nightly" : "Release"}.`, ""]];
+      const trs = files.map(([link, size]) => el("tr", {}, el("td", {}, link), el("td", { className: "size" }, size)));
+      if (p.note && found.length) trs.push(el("tr", {}, el("td", { className: "note", colSpan: 2 }, p.note)));
+      trs[0].prepend(name);
+      return el("tbody", {}, ...trs);
+    }));
   }
 
-  function mainButton() {
-    const p = PLATFORMS.find((x) => x.key === mine);
-    const btn = $("main");
-    if (!p) return;
-    const [label, re] = p.files[p.main];
-    // The release has it, or else the nightly build does (the phone apps start there).
-    const from = [["stable", data.stable], ["nightly", data.nightly]].find(([, rel]) => rel && find(rel, re));
-    if (!from) return;
-    const [channel, rel] = from, asset = find(rel, re);
-    btn.href = asset.browser_download_url;
-    btn.firstChild.textContent = `Download for ${p.name}`;
-    $("main-note").textContent = channel === "stable" ? `${rel.name || rel.tag_name} · ${label}` : `Nightly ${(rel.name || rel.tag_name).replace(/^TIde /, "").replace(/ \(.*$/, "")} · ${label}`;
-    if (p.note) $("fine").textContent = p.note;
-  }
-
-  $("b-stable").onclick = () => { showing = "stable"; renderDownloads(); };
-  $("b-nightly").onclick = () => { showing = "nightly"; renderDownloads(); };
+  for (const input of document.querySelectorAll('input[name="build"]')) input.onchange = () => { showing = input.value; render(); };
   for (const [key, path] of [["stable", "latest"], ["nightly", "tags/latest"]]) {
-    fetch(API + path).then((r) => (r.ok ? r.json() : null)).catch(() => null)
-      .then((rel) => { data[key] = rel; mainButton(); renderDownloads(); });
+    fetch(API + path).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((rel) => { data[key] = rel; render(); });
   }
-
-  // The screen of the calculator the program runs on: three waves, drawn once, left to right.
-  const cv = $("screen"), g = cv.getContext("2d");
-  const WAVES = [["#38b6ff", "#0ea5e9", 78, 0], ["#1d7fe0", "#2f6bf0", 120, 1.1], ["#2447c9", "#1f3fae", 162, 2.2]];
-  const y = (row, x) => WAVES[row][2] + Math.sin(x / 38 + WAVES[row][3]) * 16 + Math.sin(x / 14 + row) * 3;
-  function paint(upTo) {
-    g.fillStyle = "#0b1733"; g.fillRect(0, 0, 320, 240);
-    g.lineCap = "round"; g.lineWidth = 15;
-    WAVES.forEach(([c1, c2], row) => {
-      const grad = g.createLinearGradient(20, 0, 300, 0); grad.addColorStop(0, c1); grad.addColorStop(1, c2);
-      g.strokeStyle = grad; g.beginPath();
-      for (let x = 22; x <= Math.min(upTo, 298); x += 2) x === 22 ? g.moveTo(x, y(row, x)) : g.lineTo(x, y(row, x));
-      g.stroke();
-    });
-  }
-  // The picture plays once on load, and again from "Run in calculator": the code is typed, it builds,
-  // sends, and the calculator's screen comes on and draws the waves.
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const wait = (ms) => new Promise((r) => setTimeout(r, reduced ? 0 : ms));
-  const code = $("code"), run = $("run"), build = $("build"), sent = $("sent");
-  // The project's files. waves.c is the markup above; the others are written here.
-  const FILES = {
-    "waves.c": code.innerHTML.replace(/<span class="ln"[^>]*>\d+<\/span>/g, "").split("\n"),
-    Makefile: [
-      '<span class="kw">NAME</span> = WAVES', '<span class="kw">ICON</span> = src/icon.png', '<span class="kw">DESCRIPTION</span> = <span class="st">"Three waves"</span>',
-      '<span class="kw">COMPRESSED</span> = YES', "", '<span class="kw">CFLAGS</span> = -Oz -W -Wall -Wextra', '<span class="kw">CXXFLAGS</span> = -Oz -W -Wall -Wextra', "",
-      '<span class="pp">include</span> $(<span class="fn">shell</span> cedev-config --makefile)',
-    ],
-    "tide.json": [
-      "{", '  <span class="ty">"calculator"</span>: <span class="st">"ce"</span>,', '  <span class="ty">"language"</span>: <span class="st">"c"</span>,', '  <span class="ty">"build"</span>: <span class="st">"make"</span>', "}",
-    ],
-  };
-  const OPEN = ["waves.c", "Makefile"];
-  let current = "waves.c", lines = [];
-  const tabs = $("tabs");
-
-  function renderTabs() {
-    tabs.textContent = "";
-    for (const name of OPEN) {
-      const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab");
-      b.className = name === current ? "on" : ""; b.setAttribute("aria-selected", String(name === current));
-      b.tabIndex = name === current ? 0 : -1; b.setAttribute("aria-controls", "code"); b.textContent = name;
-      b.onclick = () => open(name);
-      b.onkeydown = (e) => {
-        const i = OPEN.indexOf(name), to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: OPEN.length - 1 }[e.key];
-        if (to === undefined) return;
-        e.preventDefault(); open(OPEN[(to + OPEN.length) % OPEN.length]);
-        tabs.querySelector('[aria-selected="true"]')?.focus();
-      };
-      tabs.append(b);
-    }
-    for (const f of document.querySelectorAll(".tree .file")) {
-      const on = f.dataset.file === current;
-      f.classList.toggle("on", on); if (on) f.setAttribute("aria-current", "true"); else f.removeAttribute("aria-current");
-    }
-  }
-  function paintIcon() {
-    // src/icon.png: the program's 16x16 icon, which is what the calculator's menu shows.
-    const c = document.createElement("canvas"); c.width = c.height = 16;
-    const x = c.getContext("2d"); x.fillStyle = "#0b1733"; x.fillRect(0, 0, 16, 16);
-    [["#38b6ff", 3], ["#1d7fe0", 7], ["#2447c9", 11]].forEach(([col, row]) => {
-      x.fillStyle = col;
-      for (let i = 1; i < 15; i++) x.fillRect(i, row + Math.round(Math.sin(i / 2.4) * 1), 1, 2);
-    });
-    return c;
-  }
-  function render() {
-    code.textContent = "";
-    if (current === "icon.png") {
-      code.classList.add("view");
-      const note = document.createElement("span"); note.textContent = "icon.png · 16 × 16";
-      code.append(paintIcon(), note); lines = [];
-    } else {
-      code.classList.remove("view");
-      code.innerHTML = FILES[current].map((l, i) => `<span class="l"><span class="ln" aria-hidden="true">${i + 1}</span>${l}</span>`).join("");
-      lines = [...code.querySelectorAll(".l")];
-    }
-    renderTabs();
-  }
-  function open(name) {
-    // Looking at a file ends the opening show: the calculator and the status show where it was heading.
-    if (token && !finished) { token++; finishNow(); }
-    if (!OPEN.includes(name)) OPEN.push(name);
-    current = name; render();
-  }
-  for (const f of document.querySelectorAll(".tree .file")) f.onclick = () => open(f.dataset.file);
-  const skipBtn = $("skipanim");
-  skipBtn.onclick = () => { token++; finishNow(); };
-  let finished = false;
-  function finishNow() {
-    skipBtn.hidden = true;
-    finished = true; run.disabled = false;
-    cv.classList.remove("off"); paint(320);
-    build.className = ""; build.textContent = "Built waves.8xp: 2.1 KB";
-    sent.className = "ok"; sent.textContent = "Sent to the calculator";
-    lines.forEach((l) => l.classList.remove("hide"));
-  }
-  render();
-  let token = 0;
-
-  async function show(mine) {
-    run.disabled = true;
-    run.classList.add("press"); await wait(160); run.classList.remove("press");
-    cv.classList.add("off"); paint(0);
-    sent.classList.add("off");
-    build.className = "wait"; build.textContent = "Building waves.8xp";
-    await wait(900); if (mine !== token) return;
-    build.className = ""; build.textContent = "Built waves.8xp: 2.1 KB";
-    await wait(350); if (mine !== token) return;
-    sent.classList.remove("off"); sent.className = "ok wait"; sent.textContent = "Sending to the calculator";
-    await wait(900); if (mine !== token) return;
-    sent.className = "ok"; sent.textContent = "Sent to the calculator";
-    await wait(250); if (mine !== token) return;
-    cv.classList.remove("off");
-    if (reduced) paint(320);
-    else {
-      let x = 0;
-      await new Promise((done) => {
-        const step = () => { if (mine !== token) return done(); paint(x += 5); x < 300 ? requestAnimationFrame(step) : done(); };
-        requestAnimationFrame(step);
-      });
-    }
-    run.disabled = false;
-  }
-
-  async function intro() {
-    const mine = ++token;
-    skipBtn.hidden = reduced;
-    cv.classList.add("off"); paint(0);
-    build.textContent = ""; sent.classList.add("off");
-    lines.forEach((l) => l.classList.add("hide"));
-    await wait(500);
-    for (let i = 0; i < lines.length; i++) {
-      if (mine !== token) return;
-      lines[i].classList.remove("hide");
-      await wait(lines[i].textContent.trim() ? 130 : 40);
-    }
-    if (mine !== token) return;
-    await wait(600);
-    if (mine !== token) return;
-    await show(mine);
-    finished = true; skipBtn.hidden = true;
-  }
-  run.onclick = () => { finished = true; skipBtn.hidden = true; show(++token); };
-  intro();
 })();
 </script>
 </body>

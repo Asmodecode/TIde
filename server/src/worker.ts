@@ -11,7 +11,7 @@ import { unpackTideex } from "../../src/tideex.ts";
 
 /** The parts of an R2 bucket used here. */
 export interface Bucket {
-  get(key: string): Promise<{ arrayBuffer(): Promise<ArrayBuffer>; text(): Promise<string>; customMetadata?: Record<string, string> } | null>;
+  get(key: string): Promise<{ arrayBuffer(): Promise<ArrayBuffer>; text(): Promise<string>; customMetadata?: Record<string, string>; body?: ReadableStream; size?: number } | null>;
   put(key: string, value: ArrayBuffer | Uint8Array | string, options?: { customMetadata?: Record<string, string>; onlyIf?: Headers }): Promise<unknown>;
   delete(key: string): Promise<void>;
   list(options: { prefix: string; cursor?: string; include?: string[] }): Promise<{ objects: { key: string; customMetadata?: Record<string, string> }[]; truncated: boolean; cursor?: string }>;
@@ -211,8 +211,9 @@ async function route(request: Request, env: Env): Promise<Response> {
   if (asset && (get || request.method === "HEAD")) {
     const object = await env.BUCKET.get(`public/assets/webtools/${asset}`);
     if (!object) throw new Refused(404, "Not found.");
-    const bytes = await object.arrayBuffer();
-    return new Response(get ? bytes : null, { headers: { ...cors, "content-type": "application/octet-stream", "content-length": String(bytes.byteLength), "x-content-type-options": "nosniff", "cache-control": "no-cache" } });
+    // Streamed: the toolchain images are bigger than a Worker's memory.
+    const size = object.size ?? (await object.arrayBuffer()).byteLength;
+    return new Response(get ? object.body ?? (await object.arrayBuffer()) : null, { headers: { ...cors, "content-type": "application/octet-stream", "content-length": String(size), "x-content-type-options": "nosniff", "cache-control": "no-cache" } });
   }
   const picture = first === "icons" && get && /^[a-z0-9][a-z0-9.-]*\.png$/.test(second ?? "");
   if (picture) {

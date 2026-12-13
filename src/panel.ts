@@ -100,6 +100,16 @@ export interface OutputRun {
   end(ok: boolean, code: number | null): void;
 }
 
+/** A terminal an extension puts in the Terminal tab where TIde has no shell of its own (the web version). */
+export interface PanelShell {
+  /** Fills the tab, the first time it's shown. */
+  render(el: HTMLElement): unknown;
+  focus?(): void;
+  clear?(): void;
+  /** The "New terminal" button. */
+  restart?(): void;
+}
+
 export function createPanel(opts: {
   available: boolean;
   homeDir: () => Promise<string>;
@@ -127,6 +137,18 @@ export function createPanel(opts: {
   });
   const terminalPane = el("div", { className: "panel-pane terminal" }, terminal.el);
 
+  let shell: (PanelShell & { el: HTMLElement; rendered: boolean }) | null = null;
+  const showShell = () => {
+    if (!shell || shell.rendered) return;
+    shell.rendered = true;
+    const { el: into } = shell;
+    void Promise.resolve()
+      .then(() => shell?.render(into))
+      .catch((err) => into.replaceChildren(el("p", { className: "hint" }, `Couldn't show this: ${err}`)));
+  };
+  /** Where there's no shell of TIde's own, the Terminal buttons show only while an extension provides one. */
+  const hasTerminal = () => opts.available || !!shell;
+
   // ── Console: the calculator's output (dbg_printf from C programs, emulator messages), as under the calculator ──
   const consoleLog = new Log("log console-log");
   const consolePane = el("div", { className: "panel-pane" }, consoleLog.el);
@@ -147,7 +169,7 @@ export function createPanel(opts: {
 
   function updateStop() {
     stopButton.hidden = !(tab === "output" && outputStop);
-    newTerminal.hidden = tab !== "terminal" || !opts.available;
+    newTerminal.hidden = tab !== "terminal" || !(opts.available || shell?.restart);
   }
   /** The status bar's Terminal and Output buttons show which tab is open. */
   function markButtons() {
@@ -162,16 +184,20 @@ export function createPanel(opts: {
     terminalPane.hidden = next !== "terminal";
     consolePane.hidden = next !== "console";
     clearButton.title = next === "output" ? "Clear the output" : next === "console" ? "Clear the console" : "Clear the terminal's scrollback";
-    if (next === "terminal") terminal.show();
+    if (next === "terminal") {
+      if (shell) showShell();
+      else terminal.show();
+    }
     updateStop();
     markButtons();
   }
+  const focusTerminal = () => (shell ? shell.focus?.() : terminal.focus());
   function show(next: PanelTab, focus = false) {
     const opening = panel.hidden;
     panel.hidden = false;
     select(next);
     if (opening) fitHeight();
-    if (focus && next === "terminal") requestAnimationFrame(() => terminal.focus());
+    if (focus && next === "terminal") requestAnimationFrame(focusTerminal);
   }
   function hide() { panel.hidden = true; opts.layout(); markButtons(); }
 
@@ -179,9 +205,17 @@ export function createPanel(opts: {
   const toggle = (next: PanelTab) => { if (!panel.hidden && tab === next) hide(); else show(next, true); };
   document.getElementById("status-terminal")?.addEventListener("click", () => toggle("terminal"));
   document.getElementById("status-output")?.addEventListener("click", () => toggle("output"));
-  tabs.terminal.addEventListener("click", () => { select("terminal"); terminal.focus(); });
-  clearButton.addEventListener("click", () => (tab === "terminal" ? terminal : { output: outputLog, console: consoleLog }[tab]).clear());
-  newTerminal.addEventListener("click", () => { terminal.restart(opts.projectRoot() ?? undefined); terminal.focus(); });
+  tabs.terminal.addEventListener("click", () => { select("terminal"); focusTerminal(); });
+  clearButton.addEventListener("click", () => {
+    if (tab !== "terminal") ({ output: outputLog, console: consoleLog })[tab].clear();
+    else if (shell) shell.clear?.();
+    else terminal.clear();
+  });
+  newTerminal.addEventListener("click", () => {
+    if (shell) shell.restart?.();
+    else terminal.restart(opts.projectRoot() ?? undefined);
+    focusTerminal();
+  });
   tabs.console.addEventListener("click", () => select("console"));
   stopButton.addEventListener("click", () => outputStop?.());
   $("panel-close").addEventListener("click", hide);
@@ -206,6 +240,24 @@ export function createPanel(opts: {
     /** Opens the tab, or closes the panel if that tab is already showing. */
     toggle,
     get visible() { return !panel.hidden; },
+    get hasTerminal() { return hasTerminal(); },
+    /** Puts an extension's terminal in the Terminal tab; call what's returned to take it out. */
+    setShell(next: PanelShell): () => void {
+      const mine = (shell = Object.assign({ ...next }, { el: document.createElement("div"), rendered: false }));
+      mine.el.style.cssText = "height:100%;min-height:0";
+      terminalPane.replaceChildren(mine.el);
+      const buttons = ["panel-tab-terminal", "status-terminal"].map((id) => document.getElementById(id));
+      for (const b of buttons) if (b) b.hidden = false;
+      select(tab);
+      return () => {
+        if (shell !== mine) return;
+        shell = null;
+        terminalPane.replaceChildren(terminal.el);
+        if (opts.available) return;
+        for (const b of buttons) if (b) b.hidden = true;
+        select(tab === "terminal" ? "output" : tab);
+      };
+    },
     /** Writes a line of TIde's own to Output. */
     output(text: string, kind: "cmd" | "ok" | "err" | "info" | "" = "") { outputLog.note(text, kind); },
     /** Starts a run in Output: a header now, its output as it comes, its result at the end. */

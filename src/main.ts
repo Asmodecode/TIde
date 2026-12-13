@@ -5428,7 +5428,7 @@ function viewMenu(): MenuItem[] {
     { label: "Extensions", shortcut: "Ctrl+Shift+X", run: () => showPane("ext") },
     { label: "Side bar", shortcut: "Ctrl+B", checked: sideShown, run: () => showPane(pane, true) },
     "-",
-    ...(fs.desktop
+    ...(panel.hasTerminal
       ? [{ label: "Terminal", shortcut: "Ctrl+`", run: () => panel.show("terminal", true) }]
       : []),
     {
@@ -5698,7 +5698,7 @@ els.find.addEventListener("keydown", (e) => {
 
 window.addEventListener("keydown", (e) => {
   // The terminal is Ctrl+` on macOS too, where Cmd+` switches windows.
-  if (e.key === "`" && e.ctrlKey && !e.metaKey && fs.desktop) {
+  if (e.key === "`" && e.ctrlKey && !e.metaKey && panel.hasTerminal) {
     e.preventDefault();
     panel.toggle("terminal");
     return;
@@ -5862,6 +5862,7 @@ const extensionHost: ExtensionHost = {
   monacoEditor: () => editor,
   ui: {
     openTab: (tab) => openView(tab),
+    terminal: (shell) => panel.setShell(shell),
     closeTab: (id) => {
       if (views.has(id)) closeTab(id);
     },

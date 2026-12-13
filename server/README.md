@@ -43,7 +43,7 @@ in `wrangler.toml` and deploy.
 
     npx wrangler r2 object put tide-extensions/public/assets/webtools/<name> --file <file> --remote
 
-The names are `bzImage`, `seabios.bin`, `vgabios.bin`, `cedev.cpio.xz` and `SOURCE.txt`. They come from the
+The names are `bzImage`, `seabios.bin`, `vgabios.bin`, `cedev.cpio.zst`, `ndless.cpio.zst`, `spasm.cpio.zst` and `SOURCE.txt`. They come from the
 `web` branch of XSamuraiCoder/timeos-kernel. Raise the extension's version when they change.
 
 ## Publish and approve

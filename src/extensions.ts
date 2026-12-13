@@ -20,6 +20,7 @@ import { isMac } from "./keys";
 import { PLATFORM } from "./platform";
 import { downloadExtension, fetchIndex } from "./extension-index";
 import CLI from "./extension-cli.mjs?raw";
+import type { PanelShell } from "./panel";
 
 const BUILT_IN_NAMES: Record<string, string> = {
   tibasic: "TI-BASIC",
@@ -208,6 +209,8 @@ export interface ExtensionHost {
   /** Tabs, side bar views and status bar items extensions add. */
   ui: {
     openTab(tab: ExtensionTab): void;
+    /** Puts a terminal in the Terminal tab; returns what takes it out again. */
+    terminal(shell: PanelShell): () => void;
     closeTab(id: string): void;
     /** Shows a new label (and hover text) on an open tab. */
     retitleTab(id: string, label: string, hint?: string): void;
@@ -739,6 +742,11 @@ async function runMain(ext: Extension, undo: (() => void)[]) {
       },
     },
     ui: {
+      /** The bottom panel's Terminal tab, where TIde has no shell of its own (the web version). */
+      terminal(shell: PanelShell) {
+        if (PLATFORM !== "web") throw new Error("The Terminal tab is TIde's own shell here; it can be filled only in the web version.");
+        return track({ dispose: host.ui.terminal(shell) });
+      },
       pick: (items: (string | PickItem)[], opts?: { title?: string; placeholder?: string }) => pick(items, opts),
       input: (opts: Parameters<typeof input>[0] = {}) => input(opts),
       confirm: (text: string, opts?: Parameters<typeof confirmBox>[1]) => confirmBox(String(text), opts),
@@ -1696,6 +1704,8 @@ interface Tide {
   };
   /** Your extension's own tabs, side bar views and status bar items, and windows that ask things. */
   readonly ui: {
+    /** Web version only: fill the bottom panel's Terminal tab. */
+    terminal(shell: { render(el: HTMLElement): unknown; focus?(): void; clear?(): void; restart?(): void }): Disposable;
     /**
      * Opens a tab of your own, or brings it back if it's open: render fills tab.el (any HTML) when it
      * opens. Use it for editors and tools: a sprite editor, a memory viewer, a preview.
