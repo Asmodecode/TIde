@@ -28,6 +28,8 @@ export interface Connected {
   /** The cable or calculator plugged in, as USB names it. */
   device: string;
   send(name: string, bytes: Uint8Array): Promise<void>;
+  /** Presses a key on the calculator by its key code (remote control). */
+  sendKey(code: number): Promise<void>;
   close(): Promise<void>;
   /** Calls `listener` if the calculator or cable is unplugged. */
   onLost(listener: () => void): void;
@@ -136,10 +138,22 @@ export async function connect(log: (text: string, err: boolean) => void, picked?
     lost.forEach(listener => listener());
   };
   usb.addEventListener("disconnect", unplugged);
+  // One thing on the cable at a time: the library can't be entered again while it's waiting on the calculator.
+  let busy: Promise<unknown> = Promise.resolve();
+  const inTurn = <T>(run: () => Promise<T>): Promise<T> => {
+    const next = busy.then(run, run);
+    busy = next.catch(() => {});
+    return next;
+  };
   const link: Connected = {
     model,
     device: device.productName ?? "USB",
-    async send(name, bytes) {
+    sendKey: (code) => inTurn(async () => {
+      if (closed) throw new Error("The calculator isn't connected.");
+      const result = await call<number>(lib, "calc_send_key", "number", ["number", "number"], [handle, code]);
+      if (result) throw new Error(`The ${model} didn't take the key: ${failure(result)}`);
+    }),
+    send: (name, bytes) => inTurn(async () => {
       if (closed) throw new Error("The calculator isn't connected.");
       lib.FS.mkdirTree("/send");
       const path = `/send/${name.replace(/[^\w.() -]/g, "_")}`;
@@ -152,7 +166,7 @@ export async function connect(log: (text: string, err: boolean) => void, picked?
       } finally {
         try { lib.FS.unlink(path); } catch { /* already gone */ }
       }
-    },
+    }),
     async close() {
       if (closed) return;
       closed = true;

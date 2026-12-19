@@ -41,7 +41,7 @@ export interface ProjectConfig {
 /** Calculator macros, usable as steps in prerun and postrun. */
 export const MACROS = {
   "key.press":
-    "Presses and releases a calculator key: enter, clear, 2nd, alpha, mode, del, math, apps, prgm, vars, stat, on, y=, window, zoom, trace, graph, up, down, left, right, a digit or an operator.",
+    "Presses and releases a calculator key: enter, clear, 2nd, alpha, mode, del, math, apps, prgm, vars, stat, on, y=, window, zoom, trace, graph, up, down, left, right, a digit or an operator, or a TI key code in hex, such as 0x05 (on a real calculator).",
   "key.type": 'Types letters and digits, as with alpha: key.type("HELLO").',
   "program.run":
     "Runs a program from the home screen: program.run(GAME). program.open is the same.",

@@ -12,7 +12,7 @@ import { confirmBox } from "./ext-ui";
 import { identifyCeRom, identifyRom, type RomInfo } from "./rominfo";
 import { fs, type CalcFileList } from "./store";
 import { connect, type Connected, type USBDeviceLike } from "./link";
-import { DbusLink, detectModel, modelFamily } from "./dbus";
+import { DbusLink, detectModel, modelFamily, keyCode, rawKey } from "./dbus";
 import { describeDevice } from "./evo";
 import { chooseConnection } from "./connections";
 import { openSerialPort } from "./serial";
@@ -1825,7 +1825,11 @@ export function createCalc(opts: {
       width: 320,
       height: 240,
       frame: () => false,
-      key: () => {},
+      // Remote keys over USB, as over the serial cable. Names are the 83/84 family's; a hex code goes to any model.
+      key: (k, down) => {
+        if (down) pressOverUsb(k.label).catch((err) => say(err instanceof Error ? err.message : String(err)));
+      },
+      press: pressOverUsb,
       // Groups only go into archive memory, as on the emulator.
       send: (file) =>
         l.send(
@@ -1842,9 +1846,17 @@ export function createCalc(opts: {
           `Start it on the calculator: prgm, then ${name.toUpperCase()}.`,
         );
       },
-      type: notHere("key.type"),
+      async type(text) {
+        for (const c of text) await pressOverUsb(c === " " ? "0x99" : c);
+      },
       openApp: notHere("app.open"),
     };
+    async function pressOverUsb(name: string) {
+      const code = rawKey(name) || (familyOf(l.model) === "ce" || familyOf(l.model) === "plus" ? keyCode(name) : 0);
+      if (code === null) return;
+      if (!code) throw new Error(`key.press doesn't know "${name}" on the ${nameOf(l.model)}. Use a hex key code, such as 0x05.`);
+      await l.sendKey(code);
+    }
   }
 
   function showLinked() {
@@ -1853,7 +1865,8 @@ export function createCalc(opts: {
     const runs =
       serial && serialLink?.remote
         ? "Run sends the program and starts it on the calculator, pressing its keys over the cable; key.press, key.type and app.open in tide.json do too."
-        : "Run sends the program; start it from the calculator's prgm menu.";
+        : serial ? "Run sends the program; start it from the calculator's prgm menu."
+          : "Run sends the program; start it from the calculator's prgm menu. The keypad here, key.press and key.type press its keys over the cable.";
     setup(
       `Connected to the ${engine.model} over ${serial ? `the serial cable (${serialName})` : "USB"}.\nSend files to it, or build and run. ${runs}\nKeep it on the home screen while files are sent.`,
       "disconnect",

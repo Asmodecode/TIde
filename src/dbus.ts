@@ -210,6 +210,19 @@ const KEY_NAMES: Record<string, number> = {
 /** The keypad's keys that aren't keys to TI-OS (they change what the next key does), and on. */
 const NOT_A_KEY = new Set(["2nd", "second", "alpha", "on"]);
 
+/** A key code written in hex, such as 0x05 (enter) or 0xFC01: sent to the calculator as it is. */
+export const rawKey = (name: string) => (/^0x[0-9a-f]{1,4}$/i.test(name.trim()) ? Number(name.trim()) : 0);
+
+/**
+ * The TI-83 and 84 family's key code for a name on the keypad (enter, up, 5, A) or a hex code. null for a key that
+ * isn't one to TI-OS (2nd, alpha, on), 0 for a name it doesn't know.
+ */
+export function keyCode(name: string): number | null {
+  const lower = name.toLowerCase();
+  if (NOT_A_KEY.has(lower)) return null;
+  return rawKey(name) || (KEY_NAMES[lower] ?? (name.length === 1 ? charKey(name === "θ" ? name : name.toUpperCase()) : 0));
+}
+
 /** Whether a program is assembly: compiled programs start with the AsmPrgm token (BB 6D). */
 const isAsm = (v: TiVar) => v.data[2] === 0xbb && v.data[3] === 0x6d;
 
@@ -416,10 +429,9 @@ export class DbusLink {
 
   /** Presses a key by its name on the keypad (enter, clear, prgm, up, 5, A…), as key.press does. */
   async press(name: string) {
-    const lower = name.toLowerCase();
-    if (NOT_A_KEY.has(lower)) return; // 2nd and alpha only change the next key; on isn't a key to TI-OS
-    const code = KEY_NAMES[lower] ?? charKey(name.toUpperCase());
-    if (!code) throw new Error(`key.press doesn't know "${name}" on a real calculator. Use a key name such as enter, clear, prgm, up or 5.`);
+    const code = keyCode(name);
+    if (code === null) return; // 2nd and alpha only change the next key; on isn't a key to TI-OS
+    if (!code) throw new Error(`key.press doesn't know "${name}" on a real calculator. Use a key name such as enter, clear, prgm, up or 5, or a hex key code such as 0x05.`);
     await this.sendKey(code);
   }
 
