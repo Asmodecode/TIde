@@ -10,7 +10,8 @@
 //     Plus SE whose version starts above 1 is a TI-84 Plus SE.
 // Wabbitemu leaves the TI-81 to the file it came in; a bare 32 KB ROM is taken as one here.
 
-export interface RomInfo { model: string; version: string }
+/** `version` is the OS's (a CE's: the boot code's); `os` is a CE ROM's OS version, "" when it can't be read. */
+export interface RomInfo { model: string; version: string; os?: string }
 
 const KB = 1024;
 const SELF_TEST = "Self Test?", CATALOG = "CATALOG", TXT73 = "GRAPH  EXPLORER  SOFTWARE", TXT86 = "Already Installed";
@@ -129,6 +130,17 @@ function bootVersion(rom: Uint8Array): string | null {
   return `${majorMinor >> 8}.${majorMinor & 0xff}.${revision}.${String(build).padStart(4, "0")}`;
 }
 
+/**
+ * The OS version a CE ROM holds, such as "5.3". The OS's jump table has its version routine at 0x21120, which loads
+ * the major and minor numbers into A and B and returns: ld a,major; ld b,minor; ret. "" for a ROM where it isn't.
+ */
+export function ceOsVersion(rom: Uint8Array): string {
+  const ENTRY = 0x21120;
+  if (rom[ENTRY] !== 0xc3) return "";
+  const at = rom[ENTRY + 1] | (rom[ENTRY + 2] << 8) | (rom[ENTRY + 3] << 16);
+  return at + 5 <= rom.length && rom[at] === 0x3e && rom[at + 2] === 0x06 && rom[at + 4] === 0xc9 ? `${rom[at + 1]}.${rom[at + 3]}` : "";
+}
+
 /** Whether a file this size is a CE ROM (4 MB, with up to 256 bytes over, as CEmu allows). */
 export const isCeRomSize = (size: number) => size >= 0x400000 && size <= 0x400100;
 
@@ -138,5 +150,5 @@ export const isCeRomSize = (size: number) => size >= 0x400000 && size <= 0x40010
  */
 export function identifyCeRom(rom: Uint8Array): RomInfo | null {
   if (!isCeRomSize(rom.length)) return null;
-  return { model: ceModel(rom) ?? "TI-84 Plus CE", version: bootVersion(rom) ?? "?" };
+  return { model: ceModel(rom) ?? "TI-84 Plus CE", version: bootVersion(rom) ?? "?", os: ceOsVersion(rom) };
 }

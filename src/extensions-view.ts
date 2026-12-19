@@ -1,7 +1,7 @@
 import { confirmBox, input } from "./ext-ui";
 // The Extensions view in the side bar: every extension with its switch, what it adds and any error,
 // plus New extension, the extensions folder and Reload in its menu.
-import { createExtension, extensions, extensionsFolder, installPackage, onExtensionsChange, packageExtension, readPackage, reloadExtensions,
+import { createExtension, extensions, extensionsFolder, installPackage, onExtensionsChange, packageExtension, readPackage, reloadExtensions, reloadIfChanged,
   isVerified, runsHere, setExtensionEnabled, uninstallExtension, type Extension } from "./extensions";
 import { showMenu } from "./menu";
 import { downloadExtension, fetchIndex, uploadExtension, EXTENSIONS_SITE, type IndexedExtension } from "./extension-index";
@@ -222,9 +222,14 @@ export function createExtensionsView(opts: {
     for (let i = 0; i < Math.max(pa.length, pb.length); i++) if ((pa[i] ?? 0) !== (pb[i] ?? 0)) return (pa[i] ?? 0) > (pb[i] ?? 0);
     return false;
   };
+  let fetchedAt = 0, fetching = false;
+  /** The list is fetched again after a minute, so newly published versions show without restarting TIde. */
   function loadOnline() {
-    if (!opts.available || online) return;
-    void fetchIndex().then(list => { online = list.filter(e => runsHere(e.platforms)); render(); }, () => { online = "failed"; render(); });
+    if (!opts.available || fetching || (online !== null && Date.now() - fetchedAt < 60_000)) return;
+    fetching = true;
+    const done = () => { fetching = false; fetchedAt = Date.now(); render(); };
+    // A refresh that fails keeps the list there was.
+    void fetchIndex().then(list => { online = list.filter(e => runsHere(e.platforms)); done(); }, () => { if (!Array.isArray(online)) online = "failed"; done(); });
   }
 
   function updateButton(e: IndexedExtension): HTMLElement {
@@ -355,6 +360,14 @@ export function createExtensionsView(opts: {
   }
 
   find.addEventListener("input", render);
+  // Back in TIde, or with the list left open: pick up what changed outside it.
+  const freshen = () => {
+    if (document.hidden) return;
+    void reloadIfChanged();
+    if (list.offsetParent) loadOnline();
+  };
+  window.addEventListener("focus", freshen);
+  window.setInterval(() => { if (list.offsetParent) loadOnline(); }, 60_000);
   onExtensionsChange(render);
   $("ext-menu").addEventListener("click", e => {
     const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
@@ -362,7 +375,7 @@ export function createExtensionsView(opts: {
       { label: "New extension…", disabled: !opts.available, run: () => { naming = true; render(); } },
       { label: "Install from .TIdeex…", disabled: !opts.available, run: () => void opts.pickPackage().then(p => { if (p) void install(p); }) },
       ...(opts.desktop ? [{ label: "Open extensions folder", run: () => void opts.reveal() }] : []),
-      { label: "Reload extensions", disabled: !opts.available, run: () => void reloadExtensions().then(() => opts.say(`Reloaded ${extensions().filter(x => !x.builtIn).length} installed extensions.`)) },
+      { label: "Reload extensions", disabled: !opts.available, run: () => void (fetchedAt = 0, reloadExtensions()).then(() => opts.say(`Reloaded ${extensions().filter(x => !x.builtIn).length} installed extensions.`)) },
     ]);
   });
   render();

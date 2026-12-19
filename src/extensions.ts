@@ -1105,9 +1105,32 @@ async function updateDefaults() {
 }
 
 /** Loads every extension again, picking up new and changed ones. */
+/** The installed extensions' manifests and main files, to see whether they've changed on disk. */
+let onDisk = "";
+async function fingerprint(): Promise<string> {
+  if (!folder) return "";
+  const dirs = (await host.readDir(folder).catch(() => [])).filter((e) => e.isDir).sort((a, b) => a.name.localeCompare(b.name));
+  const parts = await Promise.all(dirs.map(async (d) => {
+    const manifest = await host.readFile(join(d.path, "extension.json")).catch(() => "");
+    let main = "";
+    try {
+      const file = (parseJsonc(manifest) as ExtensionManifest | null)?.main;
+      if (file) main = await host.readFile(join(d.path, file.replace(/^\.\//, "")));
+    } catch { /* a broken manifest is reported when it loads */ }
+    return `${d.name}\0${manifest}\0${main}`;
+  }));
+  return parts.join("\0");
+}
+
+/** Reloads the extensions if another program, or another TIde window, installed, removed or changed one. */
+export async function reloadIfChanged() {
+  if (folder && onDisk && (await fingerprint()) !== onDisk) await reloadExtensions();
+}
+
 export async function reloadExtensions() {
   folder = await host.extensionsDir().catch(() => null);
   if (folder) await seedBundled();
+  onDisk = await fingerprint(); // before reading them, so a change while loading is seen next time
   const installed = folder ? await scan(folder) : [];
   // Without an extensions folder (in a browser), the ones that come with TIde run from TIde itself.
   const fromTide: Extension[] = folder

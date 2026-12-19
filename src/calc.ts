@@ -1105,7 +1105,7 @@ export function createCalc(opts: {
     const nspireIn = have ? have.nspire.boot1 && have.nspire.flash : choice === "nspire";
     const installed: [string, string][] = [
       // A CE ROM by the model its certificate names and its boot code: "TI-83 Premium CE · boot 5.3.6.0014".
-      ...ces.map(n => { const i = romInfo[`ce/${n}`]; return [`ce:${n}`, i ? `${i.model} · boot ${i.version}` : n] as [string, string]; }),
+      ...ces.map(n => { const i = romInfo[`ce/${n}`]; return [`ce:${n}`, i ? `${i.model} · ${i.os ? `OS ${i.os}` : `boot ${i.version}`}` : n] as [string, string]; }),
       ...(nspireIn ? [["nspire", "TI-Nspire CX"] as [string, string]] : []),
       // A ROM by its model and OS, as read from it: "TI-84 Plus · OS 2.55MP".
       ...roms.map(n => [`rom:${n}`, romInfo[n] ? `${romInfo[n].model} · OS ${romInfo[n].version}` : romModels[n] ? `${romModels[n]} (${n})` : n] as [string, string]),
@@ -1135,7 +1135,8 @@ export function createCalc(opts: {
   /** Reads stored ROMs not identified yet (by name, or "ce/" and a CE ROM's name), and keeps what they are. */
   async function identifyRoms(names: string[]) {
     let found = false;
-    for (const name of names.filter(n => !romInfo[n] && !/\.sav$/i.test(n))) {
+    // A CE ROM kept by an earlier TIde is read again for its OS version.
+    for (const name of names.filter(n => (!romInfo[n] || (n.startsWith("ce/") && romInfo[n].os === undefined)) && !/\.sav$/i.test(n))) {
       try {
         const ce = name.startsWith("ce/");
         const info = ce ? identifyCeRom(await read(name)) : identifyRom(await read(`roms/${name}`));
@@ -1209,7 +1210,7 @@ export function createCalc(opts: {
           delete romInfo[key]; // a replaced ROM is read again
           await identifyRoms([key]);
           const info = romInfo[key];
-          say(info ? `Saved ${name}: a ${info.model}, boot code ${info.version}.` : `Saved ${name}.`);
+          say(info ? `Saved ${name}: a ${info.model}, ${info.os ? `OS ${info.os}, ` : ""}boot code ${info.version}.` : `Saved ${name}.`);
           if (kind === "rom") say("It's a CE ROM, so it's with the CE calculators, in CEmu.");
         } else if (stored.startsWith("rom:")) {
           const name = stored.slice(4);
@@ -1303,12 +1304,12 @@ export function createCalc(opts: {
 
     const sections: Record<ImagesTab, () => HTMLElement[]> = {
       ce: () => [
-        intro("The TI-84 Plus CE, TI-83 Premium CE and TI-82 Advanced Edition Python run in CEmu, each from a ROM dumped from your own calculator. Keep as many ROMs as you like: TIde automatically detects each calculator's model and boot code."),
+        intro("The TI-84 Plus CE, TI-83 Premium CE and TI-82 Advanced Edition Python run in CEmu, each from a ROM dumped from your own calculator. Keep as many ROMs as you like: TIde automatically detects each calculator's model, OS and boot code."),
         romHelp(),
         ...(have.ces.length
           ? have.ces.map(name => {
               const info = romInfo[`ce/${name}`];
-              return imageCard(info?.model ?? name, info ? `Boot ${info.version} · ${name}` : `${name} · identifying…`, true,
+              return imageCard(info?.model ?? name, info ? `${info.os ? `OS ${info.os} · ` : ""}Boot ${info.version} · ${name}${noAsm(info.os) ? " · C and assembly programs need arTIfiCE on this OS" : ""}` : `${name} · identifying…`, true,
                 [action("Remove…", () => void removeRomImage(`ce/${name}`), "danger"), start(`ce:${name}`)]);
             })
           : [imageCard("CE ROM", "4 MB, dumped from your TI-84 Plus CE or TI-83 Premium CE", false, [chooser("ce", false)])]),
@@ -1422,6 +1423,9 @@ export function createCalc(opts: {
     reject: (e: Error) => void;
     progress: (value: number, total: number) => void;
   } | null = null;
+  /** TI took assembly programs out of the CE's OS in 5.5. */
+  const noAsm = (os = "") => { const [major, minor] = os.split(".").map(Number); return major > 5 || (major === 5 && minor >= 5); };
+
   /** Starts CEmu on a stored CE ROM, by its name in ce/. */
   async function startCemu(name: string): Promise<Engine | null> {
     const [script, wasm, rom] = await Promise.all([
