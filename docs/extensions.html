@@ -1,0 +1,1389 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Extension development guide &mdash; TIde 2.8.0</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/tide.css?v=3d9b667d" />
+
+  
+    <link rel="shortcut icon" href="_static/favicon.png"/>
+    <link rel="canonical" href="https://xsamuraicoder.github.io/TIde/docs/extensions.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=69ff2ef9"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Publishing an extension" href="publishing.html" />
+    <link rel="prev" title="Using extensions" href="using-extensions.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #0f1f3f" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            TIde
+              <img src="_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Use TIde</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#macos">macOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#windows">Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#linux">Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#android">Android</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#iphone-and-ipad">iPhone and iPad</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#opening-links">Opening links</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#updates-and-nightlies">Updates and nightlies</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="getting-started.html#your-first-ti-basic-program">Your first TI-BASIC program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started.html#opening-a-project">Opening a project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started.html#what-s-on-the-screen">What’s on the screen</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="languages.html">Languages</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="languages.html#ti-basic">TI-BASIC</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="calculator.html">The calculator panel</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="calculator.html#emulated-calculators">Emulated calculators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calculator.html#calculator-images">Calculator images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calculator.html#running-and-sending">Running and sending</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calculator.html#the-keypad">The keypad</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="real-calculators.html">Real calculators</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="real-calculators.html#serial-cables">Serial cables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real-calculators.html#the-ti-84-evo">The TI-84 Evo</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">The web version</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="web.html#installing-it-as-an-app">Installing it as an app</a></li>
+<li class="toctree-l2"><a class="reference internal" href="web.html#what-it-has">What it has</a></li>
+<li class="toctree-l2"><a class="reference internal" href="web.html#what-s-only-in-the-desktop-app">What’s only in the desktop app</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="phones.html">The Android and iPhone apps</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="phones.html#what-s-different">What’s different</a></li>
+<li class="toctree-l2"><a class="reference internal" href="phones.html#what-it-builds">What it builds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="phones.html#updates">Updates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="phones.html#limits">Limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="phones.html#jit">JIT</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="using-extensions.html">Using extensions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="using-extensions.html#the-extensions-view">The Extensions view</a></li>
+<li class="toctree-l2"><a class="reference internal" href="using-extensions.html#installing">Installing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="using-extensions.html#the-published-ones">The published ones</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Make extensions</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Extension development guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#create-a-project">Create a project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#contribute-editor-features">Contribute editor features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#add-a-theme">Add a theme</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#add-dynamic-completions">Add dynamic completions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#add-hover-help-and-diagnostics">Add hover help and diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#add-javascript-behavior">Add JavaScript behavior</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#extension-api">Extension API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#build-a-tool">Build a tool</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test-and-package">Test and package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#troubleshoot-common-issues">Troubleshoot common issues</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="publishing.html">Publishing an extension</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="publishing.html#get-it-ready">Get it ready</a></li>
+<li class="toctree-l2"><a class="reference internal" href="publishing.html#a-github-token">A GitHub token</a></li>
+<li class="toctree-l2"><a class="reference internal" href="publishing.html#send-it">Send it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="publishing.html#updating">Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="publishing.html#rules">Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="publishing.html#with-cli-mjs">With cli.mjs</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="reference/c.html">C functions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/c.html#graphx-graphics">graphx — graphics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-begin">gfx_Begin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-end">gfx_End</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-allocsprite">gfx_AllocSprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-tilemap">gfx_Tilemap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-tilemap-noclip">gfx_Tilemap_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-transparenttilemap">gfx_TransparentTilemap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-transparenttilemap-noclip">gfx_TransparentTilemap_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-tileptr">gfx_TilePtr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-tileptrmapped">gfx_TilePtrMapped</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-setcolor">gfx_SetColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-settransparentcolor">gfx_SetTransparentColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-setdefaultpalette">gfx_SetDefaultPalette</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-setpalette">gfx_SetPalette</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-fillscreen">gfx_FillScreen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-zeroscreen">gfx_ZeroScreen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-setpixel">gfx_SetPixel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-getpixel">gfx_GetPixel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-line">gfx_Line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-line-noclip">gfx_Line_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-horizline">gfx_HorizLine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-horizline-noclip">gfx_HorizLine_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-vertline">gfx_VertLine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-vertline-noclip">gfx_VertLine_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-rectangle">gfx_Rectangle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-rectangle-noclip">gfx_Rectangle_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-fillrectangle">gfx_FillRectangle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-fillrectangle-noclip">gfx_FillRectangle_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-circle">gfx_Circle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-fillcircle">gfx_FillCircle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-fillcircle-noclip">gfx_FillCircle_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-fillellipse-noclip">gfx_FillEllipse_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-fillellipse">gfx_FillEllipse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-ellipse-noclip">gfx_Ellipse_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-ellipse">gfx_Ellipse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-polygon">gfx_Polygon</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-polygon-noclip">gfx_Polygon_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-filltriangle">gfx_FillTriangle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-filltriangle-noclip">gfx_FillTriangle_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-setdraw">gfx_SetDraw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-getdraw">gfx_GetDraw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-swapdraw">gfx_SwapDraw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-wait">gfx_Wait</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-blit">gfx_Blit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-blitlines">gfx_BlitLines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-blitrectangle">gfx_BlitRectangle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-copyrectangle">gfx_CopyRectangle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-settextscale">gfx_SetTextScale</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-printchar">gfx_PrintChar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-printint">gfx_PrintInt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-printuint">gfx_PrintUInt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-printstring">gfx_PrintString</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-printstringxy">gfx_PrintStringXY</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-gettextx">gfx_GetTextX</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-settextconfig">gfx_SetTextConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-settextfgcolor">gfx_SetTextFGColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-settextbgcolor">gfx_SetTextBGColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-settexttransparentcolor">gfx_SetTextTransparentColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-sprite">gfx_Sprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-sprite-noclip">gfx_Sprite_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-transparentsprite">gfx_TransparentSprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-transparentsprite-noclip">gfx_TransparentSprite_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-getsprite">gfx_GetSprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-scaledsprite-noclip">gfx_ScaledSprite_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-scaledtransparentsprite-noclip">gfx_ScaledTransparentSprite_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-rotatedscaledtransparentsprite-noclip">gfx_RotatedScaledTransparentSprite_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-rotatedscaledsprite-noclip">gfx_RotatedScaledSprite_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-rotatedscaledtransparentsprite">gfx_RotatedScaledTransparentSprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-rotatedscaledsprite">gfx_RotatedScaledSprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-flipspritex">gfx_FlipSpriteX</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-flipspritey">gfx_FlipSpriteY</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-rotatespritec">gfx_RotateSpriteC</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-rotatespritecc">gfx_RotateSpriteCC</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-rotatespritehalf">gfx_RotateSpriteHalf</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-scalesprite">gfx_ScaleSprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-rotatescalesprite">gfx_RotateScaleSprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-getspritechar">gfx_GetSpriteChar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-setfontdata">gfx_SetFontData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-setchardata">gfx_SetCharData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-setfontspacing">gfx_SetFontSpacing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-setfontheight">gfx_SetFontHeight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-setmonospacefont">gfx_SetMonospaceFont</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-getstringwidth">gfx_GetStringWidth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-getcharwidth">gfx_GetCharWidth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-setclipregion">gfx_SetClipRegion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-getclipregion">gfx_GetClipRegion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-shiftdown">gfx_ShiftDown</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-shiftup">gfx_ShiftUp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-shiftleft">gfx_ShiftLeft</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-shiftright">gfx_ShiftRight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-lighten">gfx_Lighten</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-darken">gfx_Darken</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-floodfill">gfx_FloodFill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-rletsprite">gfx_RLETSprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-rletsprite-noclip">gfx_RLETSprite_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-convertfromrletsprite">gfx_ConvertFromRLETSprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-converttorletsprite">gfx_ConvertToRLETSprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-converttonewrletsprite">gfx_ConvertToNewRLETSprite</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="reference/c.html#fontlibc-custom-fonts">fontlibc — custom fonts</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-setwindowfullscreen">fontlib_SetWindowFullScreen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-setwindow">fontlib_SetWindow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getwindowxmin">fontlib_GetWindowXMin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getwindowymin">fontlib_GetWindowYMin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getwindowwidth">fontlib_GetWindowWidth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getwindowheight">fontlib_GetWindowHeight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-setcursorposition">fontlib_SetCursorPosition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getcursorx">fontlib_GetCursorX</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getcursory">fontlib_GetCursorY</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-shiftcursorposition">fontlib_ShiftCursorPosition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-homeup">fontlib_HomeUp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-home">fontlib_Home</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-setfont">fontlib_SetFont</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-loadfont">fontlib_LoadFont</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-setforegroundcolor">fontlib_SetForegroundColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-setbackgroundcolor">fontlib_SetBackgroundColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-setcolors">fontlib_SetColors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getforegroundcolor">fontlib_GetForegroundColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getbackgroundcolor">fontlib_GetBackgroundColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-settransparency">fontlib_SetTransparency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-gettransparency">fontlib_GetTransparency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-setlinespacing">fontlib_SetLineSpacing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getspaceabove">fontlib_GetSpaceAbove</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getspacebelow">fontlib_GetSpaceBelow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-setitalicspacingadjustment">fontlib_SetItalicSpacingAdjustment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getitalicspacingadjustment">fontlib_GetItalicSpacingAdjustment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getcurrentfontheight">fontlib_GetCurrentFontHeight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-validatecodepoint">fontlib_ValidateCodePoint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-gettotalglyphs">fontlib_GetTotalGlyphs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getfirstglyph">fontlib_GetFirstGlyph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-setnewlinecode">fontlib_SetNewlineCode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getnewlinecode">fontlib_GetNewlineCode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-setalternatestopcode">fontlib_SetAlternateStopCode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getalternatestopcode">fontlib_GetAlternateStopCode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-setfirstprintablecodepoint">fontlib_SetFirstPrintableCodePoint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getfirstprintablecodepoint">fontlib_GetFirstPrintableCodePoint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-setdrawintcodepoints">fontlib_SetDrawIntCodePoints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getdrawintminus">fontlib_GetDrawIntMinus</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getdrawintzero">fontlib_GetDrawIntZero</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getglyphwidth">fontlib_GetGlyphWidth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getstringwidth">fontlib_GetStringWidth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getstringwidthl">fontlib_GetStringWidthL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getlastcharacterread">fontlib_GetLastCharacterRead</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getcharactersremaining">fontlib_GetCharactersRemaining</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-drawglyph">fontlib_DrawGlyph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-drawstring">fontlib_DrawString</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-drawstringl">fontlib_DrawStringL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-drawint">fontlib_DrawInt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-drawuint">fontlib_DrawUInt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-cleareol">fontlib_ClearEOL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-clearwindow">fontlib_ClearWindow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-newline">fontlib_Newline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-setnewlineoptions">fontlib_SetNewlineOptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getnewlineoptions">fontlib_GetNewlineOptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-scrollwindowdown">fontlib_ScrollWindowDown</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-scrollwindowup">fontlib_ScrollWindowUp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getfontpackname">fontlib_GetFontPackName</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getfontbyindexraw">fontlib_GetFontByIndexRaw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getfontbyindex">fontlib_GetFontByIndex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getfontbystyleraw">fontlib_GetFontByStyleRaw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getfontbystyle">fontlib_GetFontByStyle</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="reference/c.html#fileioc-files-and-variables">fileioc — files and variables</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-open">ti_Open</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-openvar">ti_OpenVar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-close">ti_Close</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-detect">ti_Detect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-detectvar">ti_DetectVar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-detectany">ti_DetectAny</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-write">ti_Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-read">ti_Read</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-putc">ti_PutC</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-getc">ti_GetC</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-seek">ti_Seek</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-rewind">ti_Rewind</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-tell">ti_Tell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-getsize">ti_GetSize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-resize">ti_Resize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-isarchived">ti_IsArchived</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-setarchivestatus">ti_SetArchiveStatus</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-delete">ti_Delete</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-deletevar">ti_DeleteVar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-gettokenstring">ti_GetTokenString</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-getdataptr">ti_GetDataPtr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-getvatptr">ti_GetVATPtr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-getname">ti_GetName</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-rename">ti_Rename</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-renamevar">ti_RenameVar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-setvar">ti_SetVar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-stovar">ti_StoVar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-rclvar">ti_RclVar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-archivehasroom">ti_ArchiveHasRoom</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-archivehasroomvar">ti_ArchiveHasRoomVar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-setgcbehavior">ti_SetGCBehavior</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-allocstring">ti_AllocString</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-alloclist">ti_AllocList</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-allocmatrix">ti_AllocMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-alloccplxlist">ti_AllocCplxList</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-allocequ">ti_AllocEqu</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-closeall">ti_CloseAll</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#kb-scan">kb_Scan</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#kb-scangroup">kb_ScanGroup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#kb-anykey">kb_AnyKey</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#kb-reset">kb_Reset</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="reference/c.html#lcddrvce-lcd-driver">lcddrvce — LCD driver</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#lcd-init">lcd_Init</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#lcd-wait">lcd_Wait</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#lcd-cleanup">lcd_Cleanup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#lcd-sendsizedcommandraw">lcd_SendSizedCommandRaw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#lcd-sendparamsraw">lcd_SendParamsRaw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#lcd-sendcommand">lcd_SendCommand</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#lcd-sendcommand1">lcd_SendCommand1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#lcd-sendcommand2">lcd_SendCommand2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#lcd-sendsizedcommandbytes">lcd_SendSizedCommandBytes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#lcd-sendsizedcommandwords">lcd_SendSizedCommandWords</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#lcd-setuniformgamma">lcd_SetUniformGamma</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#lcd-setdefaultgamma">lcd_SetDefaultGamma</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="reference/c.html#usbdrvce-usb-device-stack">usbdrvce — USB device stack</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-init">usb_Init</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-cleanup">usb_Cleanup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-polltransfers">usb_PollTransfers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-handleevents">usb_HandleEvents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-waitforevents">usb_WaitForEvents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-waitforinterrupt">usb_WaitForInterrupt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-refdevice">usb_RefDevice</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-unrefdevice">usb_UnrefDevice</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getdevicehub">usb_GetDeviceHub</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-setdevicedata">usb_SetDeviceData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getdevicedata">usb_GetDeviceData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getdeviceflags">usb_GetDeviceFlags</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-finddevice">usb_FindDevice</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-resetdevice">usb_ResetDevice</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-disabledevice">usb_DisableDevice</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getdeviceaddress">usb_GetDeviceAddress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getdevicespeed">usb_GetDeviceSpeed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getconfigurationdescriptortotallength">usb_GetConfigurationDescriptorTotalLength</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getdescriptor">usb_GetDescriptor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-setdescriptor">usb_SetDescriptor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getstringdescriptor">usb_GetStringDescriptor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-setstringdescriptor">usb_SetStringDescriptor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getconfiguration">usb_GetConfiguration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-setconfiguration">usb_SetConfiguration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getinterface">usb_GetInterface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-setinterface">usb_SetInterface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-setendpointhalt">usb_SetEndpointHalt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-clearendpointhalt">usb_ClearEndpointHalt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getdeviceendpoint">usb_GetDeviceEndpoint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getendpointdevice">usb_GetEndpointDevice</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-setendpointdata">usb_SetEndpointData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getendpointdata">usb_GetEndpointData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getendpointaddress">usb_GetEndpointAddress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getendpointtransfertype">usb_GetEndpointTransferType</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getendpointmaxpacketsize">usb_GetEndpointMaxPacketSize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getendpointinterval">usb_GetEndpointInterval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-setendpointflags">usb_SetEndpointFlags</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getendpointflags">usb_GetEndpointFlags</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getrole">usb_GetRole</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getframenumber">usb_GetFrameNumber</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-controltransfer">usb_ControlTransfer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-transfer">usb_Transfer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-schedulecontroltransfer">usb_ScheduleControlTransfer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-scheduletransfer">usb_ScheduleTransfer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-mstocycles">usb_MsToCycles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-stoptimer">usb_StopTimer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-starttimercycles">usb_StartTimerCycles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-repeattimercycles">usb_RepeatTimerCycles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getcyclecounter">usb_GetCycleCounter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getcounter">usb_GetCounter</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="reference/c.html#srldrvce-serial">srldrvce — serial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#srl-open">srl_Open</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#srl-close">srl_Close</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#srl-read">srl_Read</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#srl-write">srl_Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#srl-getcdcstandarddescriptors">srl_GetCDCStandardDescriptors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#srl-usbeventcallback">srl_UsbEventCallback</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="reference/c.html#msddrvce-mass-storage">msddrvce — mass storage</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#msd-open">msd_Open</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#msd-close">msd_Close</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#msd-reset">msd_Reset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#msd-info">msd_Info</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#msd-readasync">msd_ReadAsync</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#msd-writeasync">msd_WriteAsync</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#msd-read">msd_Read</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#msd-write">msd_Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#msd-findpartitions">msd_FindPartitions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="reference/c.html#fatdrvce-fat-filesystem">fatdrvce — FAT filesystem</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-open">fat_Open</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-close">fat_Close</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-opendir">fat_OpenDir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-readdir">fat_ReadDir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-closedir">fat_CloseDir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-getvolumelabel">fat_GetVolumeLabel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-create">fat_Create</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-delete">fat_Delete</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-setattrib">fat_SetAttrib</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-getattrib">fat_GetAttrib</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-openfile">fat_OpenFile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-setfilesize">fat_SetFileSize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-getfilesize">fat_GetFileSize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-setfileblockoffset">fat_SetFileBlockOffset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-getfileblockoffset">fat_GetFileBlockOffset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-readfile">fat_ReadFile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-writefile">fat_WriteFile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-closefile">fat_CloseFile</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="reference/c.html#libload-shared-libraries">libload — shared libraries</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#libload-islibloaded">libload_IsLibLoaded</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="reference/c.html#ti-os-and-system">ti — OS and system</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#os-getcsc">os_GetCSC</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#os-homeup">os_HomeUp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#timer-set">timer_Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#timer-enable">timer_Enable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#timer-disable">timer_Disable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#delay">delay</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/ti-basic.html">TI-BASIC commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/ti-basic.html#common-commands">Common commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#if">If</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#while">While</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#pause">Pause</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#input">Input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#circle">Circle(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#text">Text(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#pxl-on">Pxl-On(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#pxl-off">Pxl-Off(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#pt-on">Pt-On(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#clrdraw">ClrDraw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#int">int(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#ipart">iPart(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#fpart">fPart(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#round">round(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#min">min(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#max">max(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#randint">randInt(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#sum">sum(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#mean">mean(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#length">length(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#sub">sub(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#instring">inString(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#expr">expr(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#dim">dim(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#fill">Fill(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#augment">augment(</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="reference/ti-basic.html#control">Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#is">IS&gt;(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#ans">Ans</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#pt-off">Pt-Off(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#textcolor">TextColor(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#sin">sin(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#rand">rand</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#seq">seq(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#tostring">toString(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#var-stats">1-Var Stats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#z-test">Z-Test(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#fnon">FnOn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#normal">Normal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#starttmr">startTmr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#npv">npv(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#archive">Archive</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/python.html">Python (py2ez80)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/python.html#built-ins">Built-ins</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#print">print</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#input">input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#int">int</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#float">float</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#str">str</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#range">range</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="reference/python.html#math">math</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#math-sqrt">math.sqrt</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="reference/python.html#random">random</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#random-seed">random.seed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#random-randint">random.randint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#random-random">random.random</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-init">graphics.init</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-color">graphics.color</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-set-rgb">graphics.set_rgb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-rect">graphics.rect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-circle">graphics.circle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-line">graphics.line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-text">graphics.text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-text-color">graphics.text_color</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="reference/python.html#graphics-sprites">graphics — sprites</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-sprite">graphics.sprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-draw">graphics.draw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-draw-t">graphics.draw_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-transparent">graphics.transparent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-scale">graphics.scale</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-scale-t">graphics.scale_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-flip-x">graphics.flip_x</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-flip-y">graphics.flip_y</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-rotate">graphics.rotate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-get-sprite">graphics.get_sprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-free">graphics.free</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-load">graphics.load</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-palette">graphics.palette</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="reference/python.html#ti-functions">TI functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#os-clrhome">os_ClrHome</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/assembly.html">eZ80 assembly</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/assembly.html#load-and-exchange">Load and exchange</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/assembly.html#ld">ld</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/assembly.html#add">add</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/assembly.html#and">and</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/assembly.html#rlca">rlca</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/assembly.html#bit">bit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/assembly.html#jp">jp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/assembly.html#ldir">ldir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/assembly.html#in">in</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/assembly.html#nop">nop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/assembly.html#sis">.sis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/assembly.html#assume">assume</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/assembly.html#clrscrnfull">_ClrScrnFull</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/assembly.html#vram">vRam</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="tide-json.html">The project file: tide.json</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tide-json.html#keys">Keys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tide-json.html#steps">Steps</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="settings.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shortcuts.html">Keyboard shortcuts</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Develop TIde itself</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="building.html">Developing TIde</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="building.html#get-the-source-running">Get the source running</a></li>
+<li class="toctree-l2"><a class="reference internal" href="building.html#find-the-code">Find the code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="building.html#check-a-change">Check a change</a></li>
+<li class="toctree-l2"><a class="reference internal" href="building.html#contribute-a-change">Contribute a change</a></li>
+<li class="toctree-l2"><a class="reference internal" href="building.html#build-and-release-notes">Build and release notes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">Credits</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="credits.html#contributors">Contributors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="credits.html#built-into-tide">Built into TIde</a></li>
+<li class="toctree-l2"><a class="reference internal" href="credits.html#also">Also</a></li>
+<li class="toctree-l2"><a class="reference internal" href="credits.html#license">License</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #0f1f3f" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">TIde</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Extension development guide</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/XSamuraiCoder/TIde/blob/main/docs/extensions.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="extension-development-guide">
+<h1>Extension development guide<a class="headerlink" href="#extension-development-guide" title="Link to this heading"></a></h1>
+<p>This guide covers only TIde extensions: add-ons that contribute language support, themes, and
+editor or calculator tools. An extension can use a manifest for static editor features and optional JavaScript
+for behavior that needs code.</p>
+<section id="create-a-project">
+<h2>Create a project<a class="headerlink" href="#create-a-project" title="Link to this heading"></a></h2>
+<p>In the desktop app, open the Extensions view with <kbd class="kbd docutils literal notranslate">Ctrl</kbd>+<kbd class="kbd docutils literal notranslate">Shift</kbd>+<kbd class="kbd docutils literal notranslate">X</kbd> and choose
+<strong>More → New extension</strong>. TIde creates an extension folder with <code class="docutils literal notranslate"><span class="pre">extension.json</span></code> and a <code class="docutils literal notranslate"><span class="pre">main.js</span></code>
+starter. You can also create those files in the extensions folder, opened with <strong>More → Open
+extensions folder</strong>. Saving an extension file reloads extensions.</p>
+<p>An extension is a folder. Keep every file it needs inside that folder so exporting it includes the
+whole project:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>my-extension/
+├── extension.json
+├── main.js          # optional
+└── data/
+    └── commands.json
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">main.js</span></code> is optional for manifest-only extensions. Use <code class="docutils literal notranslate"><span class="pre">tide.files.read(&quot;data/commands.json&quot;)</span></code>
+to read a bundled text file relative to the extension folder.</p>
+<p>The extension folder is the project root. A minimal extension needs a manifest:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"My TI-BASIC helpers"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"yourname.tibasic-helpers"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.0.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Snippets and editor help for TI-BASIC."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"author"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Your name"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"contributes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"snippets"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"language"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tibasic"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"prefix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hello"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Disp \"${1:HELLO}\""</span><span class="p">,</span><span class="w"> </span><span class="s2">"$0"</span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Display a greeting"</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"completions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"language"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tibasic"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"greeting"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"insertText"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Disp \"HELLO\""</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"documentation"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Display a greeting."</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"hovers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"language"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tibasic"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"word"</span><span class="p">:</span><span class="w"> </span><span class="s2">"greeting"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"contents"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Displays a greeting."</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">id</span></code> is 1–64 characters, starts with a lowercase letter or digit, and uses lowercase letters,
+digits, periods, and hyphens. Without one, TIde makes it from the <code class="docutils literal notranslate"><span class="pre">name</span></code> in lower case. Keep it
+stable: TIde uses it as the installed folder’s name and to replace the extension when a user
+installs an update. The manifest may have <code class="docutils literal notranslate"><span class="pre">//</span></code> comments, as <code class="docutils literal notranslate"><span class="pre">tide.json</span></code> can, and is checked as
+you edit it; hover fields in the editor for schema help.</p>
+</section>
+<section id="contribute-editor-features">
+<h2>Contribute editor features<a class="headerlink" href="#contribute-editor-features" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">contributes</span></code> object supports five kinds of static contributions:</p>
+<ul class="simple">
+<li><p><strong>Snippets</strong> have <code class="docutils literal notranslate"><span class="pre">language</span></code>, <code class="docutils literal notranslate"><span class="pre">prefix</span></code>, and <code class="docutils literal notranslate"><span class="pre">body</span></code> fields. <code class="docutils literal notranslate"><span class="pre">body</span></code> can be a string or an
+array of lines and uses Monaco snippet syntax: <code class="docutils literal notranslate"><span class="pre">${1:name}</span></code> creates an editable placeholder and
+<code class="docutils literal notranslate"><span class="pre">$0</span></code> marks the final cursor position. Use <kbd class="kbd docutils literal notranslate">Ctrl</kbd>+<kbd class="kbd docutils literal notranslate">Space</kbd> in the editor to find a snippet.</p></li>
+<li><p><strong>Completions</strong> have <code class="docutils literal notranslate"><span class="pre">language</span></code> and <code class="docutils literal notranslate"><span class="pre">label</span></code> fields, plus optional <code class="docutils literal notranslate"><span class="pre">insertText</span></code>, <code class="docutils literal notranslate"><span class="pre">detail</span></code>,
+<code class="docutils literal notranslate"><span class="pre">documentation</span></code>, and <code class="docutils literal notranslate"><span class="pre">kind</span></code>. If <code class="docutils literal notranslate"><span class="pre">insertText</span></code> contains <code class="docutils literal notranslate"><span class="pre">$</span></code> snippet markers, TIde inserts it
+using Monaco snippet syntax. Valid <code class="docutils literal notranslate"><span class="pre">kind</span></code> values are <code class="docutils literal notranslate"><span class="pre">function</span></code>, <code class="docutils literal notranslate"><span class="pre">keyword</span></code>, <code class="docutils literal notranslate"><span class="pre">variable</span></code>,
+<code class="docutils literal notranslate"><span class="pre">constant</span></code>, <code class="docutils literal notranslate"><span class="pre">snippet</span></code>, <code class="docutils literal notranslate"><span class="pre">type</span></code>, <code class="docutils literal notranslate"><span class="pre">module</span></code>, and <code class="docutils literal notranslate"><span class="pre">text</span></code>.</p></li>
+<li><p><strong>Hovers</strong> have <code class="docutils literal notranslate"><span class="pre">language</span></code>, <code class="docutils literal notranslate"><span class="pre">word</span></code>, and <code class="docutils literal notranslate"><span class="pre">contents</span></code> fields. <code class="docutils literal notranslate"><span class="pre">contents</span></code> accepts plain text or
+Markdown.</p></li>
+<li><p><strong>Languages</strong> register an <code class="docutils literal notranslate"><span class="pre">id</span></code> and can include <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">extensions</span></code>, <code class="docutils literal notranslate"><span class="pre">filenames</span></code>,
+<code class="docutils literal notranslate"><span class="pre">comments</span></code>, <code class="docutils literal notranslate"><span class="pre">brackets</span></code>, and a <code class="docutils literal notranslate"><span class="pre">monarch</span></code> tokenizer. Tokenizer rules use
+<a class="reference external" href="https://microsoft.github.io/monaco-editor/monarch.html">Monaco Monarch syntax</a>.</p></li>
+<li><p><strong>Themes</strong> have <code class="docutils literal notranslate"><span class="pre">id</span></code>, <code class="docutils literal notranslate"><span class="pre">name</span></code>, and <code class="docutils literal notranslate"><span class="pre">base</span></code> fields, plus optional <code class="docutils literal notranslate"><span class="pre">colors</span></code>, <code class="docutils literal notranslate"><span class="pre">syntax</span></code>,
+<code class="docutils literal notranslate"><span class="pre">fontStyle</span></code>, <code class="docutils literal notranslate"><span class="pre">fonts</span></code>, <code class="docutils literal notranslate"><span class="pre">editor</span></code>, and <code class="docutils literal notranslate"><span class="pre">css</span></code>.
+See <a class="reference internal" href="#themes"><span class="std std-ref">Add a theme</span></a>.</p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">language</span></code> value is the editor’s (Monaco’s) language ID for the file. TIde’s are:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ID</p></th>
+<th class="head"><p>Files</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tibasic</span></code></p></td>
+<td><p>TI-BASIC programs.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">c</span></code>, <code class="docutils literal notranslate"><span class="pre">cpp</span></code></p></td>
+<td><p>C and C++, for the CE and the Nspire (Ndless).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ez80</span></code></p></td>
+<td><p>Assembly: <code class="docutils literal notranslate"><span class="pre">.asm</span></code>, <code class="docutils literal notranslate"><span class="pre">.s</span></code>, <code class="docutils literal notranslate"><span class="pre">.src</span></code>, <code class="docutils literal notranslate"><span class="pre">.inc</span></code>, <code class="docutils literal notranslate"><span class="pre">.ez80</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">z80</span></code></p></td>
+<td><p>z80 assembly for the TI-83 Plus and 84 Plus: <code class="docutils literal notranslate"><span class="pre">.z80</span></code> files, and the assembly files above in a
+project whose <code class="docutils literal notranslate"><span class="pre">tide.json</span></code> language is <code class="docutils literal notranslate"><span class="pre">z80</span></code>. The <em>Plus Languages</em> extension adds it.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tipython</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.py</span></code> files: TI-Python.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">python</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.py</span></code> files in a project whose <code class="docutils literal notranslate"><span class="pre">tide.json</span></code> language is <code class="docutils literal notranslate"><span class="pre">py2ez80</span></code>. (<code class="docutils literal notranslate"><span class="pre">py2ez80</span></code> is the
+<code class="docutils literal notranslate"><span class="pre">tide.json</span></code> name, not an editor ID.)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lua</span></code></p></td>
+<td><p>Nspire Lua.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">json</span></code>, <code class="docutils literal notranslate"><span class="pre">markdown</span></code>, <code class="docutils literal notranslate"><span class="pre">makefile</span></code>, <code class="docutils literal notranslate"><span class="pre">plaintext</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tide.json</span></code> and other JSON, Markdown, makefiles, and anything else.</p></td>
+</tr>
+</tbody>
+</table>
+<p>When you contribute a new language, use its ID for that extension’s snippets, completions, hovers,
+and JavaScript providers. Choose a unique ID for a new language; when adding features to an existing
+language, contribute under its ID without adding a new <code class="docutils literal notranslate"><span class="pre">languages</span></code> entry. <code class="docutils literal notranslate"><span class="pre">tide.editor.file()</span></code>
+gives the open file’s ID, which is a quick way to check one.</p>
+<p>Prefer a manifest contribution when its fixed data is enough. Use JavaScript when suggestions or
+diagnostics depend on the current text, project files, or settings. A manifest-only extension is
+simpler to review and does not run JavaScript.</p>
+<p>Here is a minimal language contribution for <code class="docutils literal notranslate"><span class="pre">.foo</span></code> files:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Foo language"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"contributes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"languages"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foo"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Foo"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"extensions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">".foo"</span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"comments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"lineComment"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#"</span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"brackets"</span><span class="p">:</span><span class="w"> </span><span class="p">[[</span><span class="s2">"{"</span><span class="p">,</span><span class="w"> </span><span class="s2">"}"</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="s2">"("</span><span class="p">,</span><span class="w"> </span><span class="s2">")"</span><span class="p">]],</span>
+<span class="w">        </span><span class="nt">"monarch"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"tokenizer"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"root"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">              </span><span class="p">[</span><span class="s2">"#.*$"</span><span class="p">,</span><span class="w"> </span><span class="s2">"comment"</span><span class="p">],</span>
+<span class="w">              </span><span class="p">[</span><span class="s2">"\\b[0-9]+\\b"</span><span class="p">,</span><span class="w"> </span><span class="s2">"number"</span><span class="p">],</span>
+<span class="w">              </span><span class="p">[</span><span class="s2">"[a-zA-Z_][\\w]*"</span><span class="p">,</span><span class="w"> </span><span class="s2">"identifier"</span><span class="p">]</span>
+<span class="w">            </span><span class="p">]</span>
+<span class="w">          </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>For working examples, inspect the published extensions (<em>CE Languages</em>, <em>Plus Languages</em>,
+<em>Nspire</em>, <em>Extension Development</em> and <em>Birthday</em>) in the <a class="reference external" href="https://github.com/XSamuraiCoder/TIde/tree/extensions/extensions">extensions branch</a>. <em>Nspire</em> shows commands with
+<code class="docutils literal notranslate"><span class="pre">when</span></code>, <code class="docutils literal notranslate"><span class="pre">tide.run</span></code>, and <code class="docutils literal notranslate"><span class="pre">tide.calculator.send</span></code>; <em>Extension Development</em> packs a folder into a
+<code class="docutils literal notranslate"><span class="pre">.TIdeex</span></code>. To install and manage extensions as a user, see <a class="reference internal" href="using-extensions.html"><span class="doc">Using extensions</span></a>.</p>
+</section>
+<section id="add-a-theme">
+<span id="themes"></span><h2>Add a theme<a class="headerlink" href="#add-a-theme" title="Link to this heading"></a></h2>
+<p>A theme recolors TIde: the window, the editor’s syntax, and the terminal. It can also set the fonts,
+the editor’s own colors, and a stylesheet that restyles any part of the window. It appears in
+<strong>Settings → Theme</strong> with your extension’s name after it, and a project’s <code class="docutils literal notranslate"><span class="pre">tide.json</span></code> can choose it
+with <code class="docutils literal notranslate"><span class="pre">&quot;editor&quot;:</span> <span class="pre">{</span> <span class="pre">&quot;theme&quot;:</span> <span class="pre">&quot;&lt;id&gt;&quot;</span> <span class="pre">}</span></code>.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Sunset"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"contributes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"themes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sunset"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Sunset"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dark"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"colors"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"navy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#1a0f1f"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"panel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#22142a"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"paper"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#2a1833"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"ink"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#f6e7f0"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"muted"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#b39ab8"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"rule"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#3e2649"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#ff9e64"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"key-wash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#4a2a2a"</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"syntax"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"comment"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#9b84a3"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"string"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#c3e88d"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"keyword"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#ff9e64"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"function"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#7dcfff"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">id</span></code></dt><dd><p>What the theme setting stores: letters, digits, <code class="docutils literal notranslate"><span class="pre">.</span></code>, <code class="docutils literal notranslate"><span class="pre">-</span></code> and <code class="docutils literal notranslate"><span class="pre">_</span></code>. It can’t be one TIde’s
+themes already use (<code class="docutils literal notranslate"><span class="pre">dark</span></code>, <code class="docutils literal notranslate"><span class="pre">light</span></code>, <code class="docutils literal notranslate"><span class="pre">dark-modern</span></code>, <code class="docutils literal notranslate"><span class="pre">light-modern</span></code>, <code class="docutils literal notranslate"><span class="pre">monokai</span></code>,
+<code class="docutils literal notranslate"><span class="pre">high-contrast-dark</span></code>, <code class="docutils literal notranslate"><span class="pre">high-contrast-light</span></code>, <code class="docutils literal notranslate"><span class="pre">graphite</span></code>, <code class="docutils literal notranslate"><span class="pre">lcd</span></code>, <code class="docutils literal notranslate"><span class="pre">retro</span></code>) or another
+extension’s.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">name</span></code></dt><dd><p>What Settings shows.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">base</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">&quot;dark&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;light&quot;</span></code>. Everything the theme doesn’t set comes from TIde Dark or TIde Light,
+and TIde’s light-mode details (such as the calculator panel’s) follow a <code class="docutils literal notranslate"><span class="pre">&quot;light&quot;</span></code> base.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">colors</span></code></dt><dd><p>The window’s colors, as <code class="docutils literal notranslate"><span class="pre">#rrggbb</span></code>. Each is one of TIde’s color tokens:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Token</p></th>
+<th class="head"><p>Colors</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">navy</span></code></p></td>
+<td><p>The activity bar.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">panel</span></code></p></td>
+<td><p>The side bar, tabs, and popups.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">paper</span></code></p></td>
+<td><p>The editor and pages, and the terminal’s background.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">body</span></code></p></td>
+<td><p>What’s under the pointer.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lcd</span></code></p></td>
+<td><p>Code blocks and fields.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ink</span></code></p></td>
+<td><p>Text.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">muted</span></code></p></td>
+<td><p>Quieter text: hints, line numbers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rule</span></code></p></td>
+<td><p>Lines and borders.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">key</span></code></p></td>
+<td><p>What you can press, the cursor, and links.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">key-wash</span></code></p></td>
+<td><p>The chosen item in a list.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">warn</span></code>, <code class="docutils literal notranslate"><span class="pre">danger</span></code>, <code class="docutils literal notranslate"><span class="pre">ok</span></code></p></td>
+<td><p>Warnings, errors, and success.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">scroll</span></code></p></td>
+<td><p>Scroll bars.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wave-top</span></code>, <code class="docutils literal notranslate"><span class="pre">wave-mid</span></code>, <code class="docutils literal notranslate"><span class="pre">wave-bot</span></code>, <code class="docutils literal notranslate"><span class="pre">wave-end</span></code></p></td>
+<td><p>TIde’s waves: the status bar’s gradient and the open view’s mark.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ansi-0</span></code> to <code class="docutils literal notranslate"><span class="pre">ansi-15</span></code></p></td>
+<td><p>The terminal’s and Output’s 16 colors.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git-m</span></code>, <code class="docutils literal notranslate"><span class="pre">git-a</span></code>, <code class="docutils literal notranslate"><span class="pre">git-r</span></code>, <code class="docutils literal notranslate"><span class="pre">git-u</span></code></p></td>
+<td><p>Source Control’s modified, added, renamed, and untracked files.</p></td>
+</tr>
+</tbody>
+</table>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">syntax</span></code></dt><dd><p>The editor’s colors, as <code class="docutils literal notranslate"><span class="pre">#rrggbb</span></code>: <code class="docutils literal notranslate"><span class="pre">text</span></code>, <code class="docutils literal notranslate"><span class="pre">comment</span></code>, <code class="docutils literal notranslate"><span class="pre">string</span></code>, <code class="docutils literal notranslate"><span class="pre">number</span></code>, <code class="docutils literal notranslate"><span class="pre">operator</span></code>,
+<code class="docutils literal notranslate"><span class="pre">keyword</span></code>, <code class="docutils literal notranslate"><span class="pre">io</span></code> (TI-BASIC’s input and output commands, and assembly directives), <code class="docutils literal notranslate"><span class="pre">function</span></code>
+(functions and built-in names), <code class="docutils literal notranslate"><span class="pre">type</span></code> (types, such as C’s <code class="docutils literal notranslate"><span class="pre">int</span></code>; the <code class="docutils literal notranslate"><span class="pre">function</span></code> color if
+it isn’t set), <code class="docutils literal notranslate"><span class="pre">variable</span></code> (variables and other names; the <code class="docutils literal notranslate"><span class="pre">text</span></code> color if it isn’t set), and
+<code class="docutils literal notranslate"><span class="pre">delimiter</span></code>. Any role you leave out is your <code class="docutils literal notranslate"><span class="pre">base</span></code> theme’s.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">fontStyle</span></code></dt><dd><p>Whether the editor shows keywords in bold and comments in italics, as TIde’s own themes do:
+<code class="docutils literal notranslate"><span class="pre">&quot;keyword&quot;:</span> <span class="pre">&quot;bold&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;normal&quot;</span></code>, and <code class="docutils literal notranslate"><span class="pre">&quot;comment&quot;:</span> <span class="pre">&quot;italic&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;normal&quot;</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">fonts</span></code></dt><dd><p>Fonts the theme uses while <strong>Settings → Font</strong> is <strong>Default</strong>, as CSS <code class="docutils literal notranslate"><span class="pre">font-family</span></code> lists:
+<code class="docutils literal notranslate"><span class="pre">ui</span></code> for the window (menus, the side bar, dialogs) and <code class="docutils literal notranslate"><span class="pre">code</span></code> for the editor, the terminal,
+and Output. List fallbacks, since not every computer has every font, and end with
+<code class="docutils literal notranslate"><span class="pre">sans-serif</span></code> or <code class="docutils literal notranslate"><span class="pre">monospace</span></code>. A font Settings picks wins over the theme’s.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"fonts"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"ui"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Tahoma, Verdana, sans-serif"</span><span class="p">,</span><span class="w"> </span><span class="nt">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"\"Courier New\", monospace"</span><span class="w"> </span><span class="p">}</span>
+</pre></div>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">editor</span></code></dt><dd><p>Any of the editor’s own colors, by <a class="reference external" href="https://code.visualstudio.com/api/references/theme-color#editor-colors">Monaco’s names</a>, as <code class="docutils literal notranslate"><span class="pre">#rgb</span></code>,
+<code class="docutils literal notranslate"><span class="pre">#rrggbb</span></code>, or <code class="docutils literal notranslate"><span class="pre">#rrggbbaa</span></code>. TIde works out the editor’s colors from <code class="docutils literal notranslate"><span class="pre">colors</span></code> and <code class="docutils literal notranslate"><span class="pre">syntax</span></code>;
+these win over that, for what they set.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"editor"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"editor.selectionBackground"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#a6caf0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"editor.lineHighlightBackground"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#00000000"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"editorCursor.foreground"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#000000"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">css</span></code></dt><dd><p>A <code class="docutils literal notranslate"><span class="pre">.css</span></code> file in your extension’s folder, up to 512 KB. TIde adds it after its own styles while
+the theme is in use, and takes it away when another theme is chosen, so it can restyle any part
+of the window: borders, shapes, spacing, fonts, scroll bars. Use TIde’s tokens
+(<code class="docutils literal notranslate"><span class="pre">var(--paper)</span></code>, <code class="docutils literal notranslate"><span class="pre">var(--key)</span></code>…) for colors, so the stylesheet and <code class="docutils literal notranslate"><span class="pre">colors</span></code> agree, and
+<code class="docutils literal notranslate"><span class="pre">var(--ui)</span></code> and <code class="docutils literal notranslate"><span class="pre">var(--mono)</span></code> for the fonts. TIde’s own Retro theme is built this way:
+<code class="docutils literal notranslate"><span class="pre">src/themes/retro.css</span></code> in TIde’s source shows what a stylesheet can change.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"css"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sunset.css"</span>
+</pre></div>
+</div>
+<p>TIde’s class names aren’t a fixed API: a later version can change them, so check your
+stylesheet with each new TIde.</p>
+</dd>
+</dl>
+<p>A color that isn’t <code class="docutils literal notranslate"><span class="pre">#rrggbb</span></code> or <code class="docutils literal notranslate"><span class="pre">#rgb</span></code>, or a token TIde doesn’t have, is left out. A theme TIde
+can’t add at all (no <code class="docutils literal notranslate"><span class="pre">id</span></code>, a <code class="docutils literal notranslate"><span class="pre">fonts</span></code> entry that isn’t a font list, or a <code class="docutils literal notranslate"><span class="pre">css</span></code> file it can’t
+read, say) is left out too, and the Extensions view says why. Check that text
+reads on your <code class="docutils literal notranslate"><span class="pre">paper</span></code>: aim for a contrast of 4.5:1 for text and code, and 3:1 for <code class="docutils literal notranslate"><span class="pre">muted</span></code> and
+comments.</p>
+</section>
+<section id="add-dynamic-completions">
+<h2>Add dynamic completions<a class="headerlink" href="#add-dynamic-completions" title="Link to this heading"></a></h2>
+<p>Register a Monaco provider from <code class="docutils literal notranslate"><span class="pre">activate</span></code> when completion items depend on the current document.
+The provider receives the model and cursor position and returns a <code class="docutils literal notranslate"><span class="pre">suggestions</span></code> array:</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="nx">tide</span><span class="p">.</span><span class="nx">languages</span><span class="p">.</span><span class="nx">completions</span><span class="p">(</span><span class="s2">"tibasic"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">triggerCharacters</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"@"</span><span class="p">],</span>
+<span class="w">  </span><span class="nx">provideCompletionItems</span><span class="p">(</span><span class="nx">model</span><span class="p">,</span><span class="w"> </span><span class="nx">position</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">word</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">model</span><span class="p">.</span><span class="nx">getWordUntilPosition</span><span class="p">(</span><span class="nx">position</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">range</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">startLineNumber</span><span class="o">:</span><span class="w"> </span><span class="nx">position</span><span class="p">.</span><span class="nx">lineNumber</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">endLineNumber</span><span class="o">:</span><span class="w"> </span><span class="nx">position</span><span class="p">.</span><span class="nx">lineNumber</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">startColumn</span><span class="o">:</span><span class="w"> </span><span class="nx">word</span><span class="p">.</span><span class="nx">startColumn</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">endColumn</span><span class="o">:</span><span class="w"> </span><span class="nx">word</span><span class="p">.</span><span class="nx">endColumn</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">suggestions</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span>
+<span class="w">        </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s2">"projectName"</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">detail</span><span class="o">:</span><span class="w"> </span><span class="s2">"Current project name"</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">insertText</span><span class="o">:</span><span class="w"> </span><span class="s2">"${1:MyProject}"</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">kind</span><span class="o">:</span><span class="w"> </span><span class="nx">tide</span><span class="p">.</span><span class="nx">monaco</span><span class="p">.</span><span class="nx">languages</span><span class="p">.</span><span class="nx">CompletionItemKind</span><span class="p">.</span><span class="nx">Variable</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">insertTextRules</span><span class="o">:</span>
+<span class="w">          </span><span class="nx">tide</span><span class="p">.</span><span class="nx">monaco</span><span class="p">.</span><span class="nx">languages</span><span class="p">.</span><span class="nx">CompletionItemInsertTextRule</span><span class="p">.</span><span class="nx">InsertAsSnippet</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">range</span>
+<span class="w">      </span><span class="p">}]</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+<p>Providers follow Monaco’s completion, hover, and signature-help interfaces. Register custom
+providers with <code class="docutils literal notranslate"><span class="pre">tide.languages.completions</span></code>, <code class="docutils literal notranslate"><span class="pre">hover</span></code>, or <code class="docutils literal notranslate"><span class="pre">signatureHelp</span></code>; TIde disposes them
+when the extension is turned off or reloaded. Use <code class="docutils literal notranslate"><span class="pre">triggerCharacters</span></code> to request suggestions
+after a character such as <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> or <code class="docutils literal notranslate"><span class="pre">.</span></code>.</p>
+</section>
+<section id="add-hover-help-and-diagnostics">
+<h2>Add hover help and diagnostics<a class="headerlink" href="#add-hover-help-and-diagnostics" title="Link to this heading"></a></h2>
+<p>A hover provider returns Markdown for a word. A checker can use Monaco markers to underline a
+problem and report it in the editor:</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="nx">tide</span><span class="p">.</span><span class="nx">languages</span><span class="p">.</span><span class="nx">hover</span><span class="p">(</span><span class="s2">"foo"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">provideHover</span><span class="p">(</span><span class="nx">model</span><span class="p">,</span><span class="w"> </span><span class="nx">position</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">word</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">model</span><span class="p">.</span><span class="nx">getWordAtPosition</span><span class="p">(</span><span class="nx">position</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">word</span><span class="o">?</span><span class="p">.</span><span class="nx">word</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s2">"TODO"</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">contents</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nx">value</span><span class="o">:</span><span class="w"> </span><span class="s2">"**TODO**: finish this section."</span><span class="w"> </span><span class="p">}]</span><span class="w"> </span><span class="p">};</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">});</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">checkLine</span><span class="p">(</span><span class="nx">model</span><span class="p">,</span><span class="w"> </span><span class="nx">lineNumber</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">model</span><span class="p">.</span><span class="nx">getLineContent</span><span class="p">(</span><span class="nx">lineNumber</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">column</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">text</span><span class="p">.</span><span class="nx">indexOf</span><span class="p">(</span><span class="s2">"BAD"</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">tide</span><span class="p">.</span><span class="nx">languages</span><span class="p">.</span><span class="nx">markers</span><span class="p">(</span><span class="nx">model</span><span class="p">,</span><span class="w"> </span><span class="nx">column</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[{</span>
+<span class="w">    </span><span class="nx">startLineNumber</span><span class="o">:</span><span class="w"> </span><span class="nx">lineNumber</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">startColumn</span><span class="o">:</span><span class="w"> </span><span class="nx">column</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">endLineNumber</span><span class="o">:</span><span class="w"> </span><span class="nx">lineNumber</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">endColumn</span><span class="o">:</span><span class="w"> </span><span class="nx">column</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">4</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">message</span><span class="o">:</span><span class="w"> </span><span class="s2">"Replace BAD with a valid value."</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">severity</span><span class="o">:</span><span class="w"> </span><span class="nx">tide</span><span class="p">.</span><span class="nx">monaco</span><span class="p">.</span><span class="nx">MarkerSeverity</span><span class="p">.</span><span class="ne">Error</span>
+<span class="w">  </span><span class="p">}]);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Monaco marker columns start at 1. Clear an extension’s markers with an empty array when the file
+has no problems. TIde clears them when the extension stops.</p>
+</section>
+<section id="add-javascript-behavior">
+<h2>Add JavaScript behavior<a class="headerlink" href="#add-javascript-behavior" title="Link to this heading"></a></h2>
+<p>Set <code class="docutils literal notranslate"><span class="pre">&quot;main&quot;:</span> <span class="pre">&quot;main.js&quot;</span></code> in the manifest when the extension needs code. <code class="docutils literal notranslate"><span class="pre">main.js</span></code> is an ES
+module. Export <code class="docutils literal notranslate"><span class="pre">activate(tide)</span></code>; TIde calls it when the extension starts. It can also export
+<code class="docutils literal notranslate"><span class="pre">deactivate()</span></code> for cleanup.</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="c1">// @ts-check</span>
+<span class="cm">/** @param {Tide} tide */</span>
+<span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">activate</span><span class="p">(</span><span class="nx">tide</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="c1">// A command in the Run menu, on Ctrl+Alt+L (Cmd+Alt+L on a Mac).</span>
+<span class="w">  </span><span class="nx">tide</span><span class="p">.</span><span class="nx">commands</span><span class="p">.</span><span class="nx">register</span><span class="p">(</span><span class="s2">"count-lines"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Count lines"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">tide</span><span class="p">.</span><span class="nx">editor</span><span class="p">.</span><span class="nx">text</span><span class="p">().</span><span class="nx">split</span><span class="p">(</span><span class="s2">"\n"</span><span class="p">).</span><span class="nx">length</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">tide</span><span class="p">.</span><span class="nx">message</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">count</span><span class="si">}</span><span class="sb"> lines`</span><span class="p">);</span>
+<span class="w">  </span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">shortcut</span><span class="o">:</span><span class="w"> </span><span class="s2">"Ctrl+Alt+L"</span><span class="w"> </span><span class="p">});</span>
+
+<span class="w">  </span><span class="c1">// A status bar item with a count kept between runs.</span>
+<span class="w">  </span><span class="kd">let</span><span class="w"> </span><span class="nx">saves</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">tide</span><span class="p">.</span><span class="nx">storage</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s2">"saves"</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">tide</span><span class="p">.</span><span class="nx">ui</span><span class="p">.</span><span class="nx">status</span><span class="p">({</span><span class="w"> </span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="sb">`Saves: </span><span class="si">${</span><span class="nx">saves</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="p">});</span>
+<span class="w">  </span><span class="nx">tide</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s2">"save"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">tide</span><span class="p">.</span><span class="nx">storage</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="s2">"saves"</span><span class="p">,</span><span class="w"> </span><span class="o">++</span><span class="nx">saves</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">item</span><span class="p">.</span><span class="nx">set</span><span class="p">({</span><span class="w"> </span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="sb">`Saves: </span><span class="si">${</span><span class="nx">saves</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="p">});</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="p">}</span>
+
+<span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">deactivate</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">Tide</span></code> type is available automatically. Keep <code class="docutils literal notranslate"><span class="pre">//</span> <span class="pre">&#64;ts-check</span></code> and the JSDoc parameter type to
+get editor completions and type checking while writing <code class="docutils literal notranslate"><span class="pre">main.js</span></code>.</p>
+<p>Beyond commands, an extension can add its own tabs, side bar views and status bar items, ask with
+lists and text boxes, keep values between runs, write to the Output panel, open its own kinds of
+file, and read the calculator’s screen: see the <a class="reference internal" href="#extension-api"><span class="std std-ref">API</span></a> and
+<a class="reference internal" href="#build-a-tool"><span class="std std-ref">Build a tool</span></a>.</p>
+</section>
+<section id="extension-api">
+<span id="id1"></span><h2>Extension API<a class="headerlink" href="#extension-api" title="Link to this heading"></a></h2>
+<p>Everything that registers or adds something (<code class="docutils literal notranslate"><span class="pre">commands.register</span></code>, <code class="docutils literal notranslate"><span class="pre">on</span></code>, the <code class="docutils literal notranslate"><span class="pre">languages</span></code>
+providers, <code class="docutils literal notranslate"><span class="pre">files.opener</span></code>, and the <code class="docutils literal notranslate"><span class="pre">ui</span></code> views, tabs and status items) returns a disposable:
+call its <code class="docutils literal notranslate"><span class="pre">dispose()</span></code> to undo it early. TIde disposes them all, and closes the extension’s tabs,
+when the extension stops.</p>
+<dl>
+<dt>About the extension</dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">tide.version</span></code> is the running TIde version, such as <code class="docutils literal notranslate"><span class="pre">2.3.0</span></code>, or <code class="docutils literal notranslate"><span class="pre">dev</span></code> in the browser
+build and in development builds.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tide.extension</span></code> is <code class="docutils literal notranslate"><span class="pre">{id,</span> <span class="pre">dir,</span> <span class="pre">manifest}</span></code>: its id, its folder (<code class="docutils literal notranslate"><span class="pre">tide:&lt;id&gt;</span></code> for an extension
+running from TIde itself in the browser), and its parsed <code class="docutils literal notranslate"><span class="pre">extension.json</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tide.monaco</span></code> is Monaco itself, for anything the rest of the API doesn’t cover.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tide.subscriptions.push(disposable,</span> <span class="pre">...)</span></code> tracks registrations you make through
+<code class="docutils literal notranslate"><span class="pre">tide.monaco</span></code> directly, so TIde disposes them too.</p></li>
+</ul>
+</dd>
+<dt>Commands</dt><dd><p><code class="docutils literal notranslate"><span class="pre">tide.commands.register(id,</span> <span class="pre">label,</span> <span class="pre">run,</span> <span class="pre">options?)</span></code> adds a command to the <strong>Run</strong> menu in the
+menu bar and to the editor’s right-click menu. TIde prefixes <code class="docutils literal notranslate"><span class="pre">id</span></code> with the extension’s id, so
+two extensions can use the same one. If <code class="docutils literal notranslate"><span class="pre">run</span></code> throws or its promise rejects, the status bar
+shows “&lt;label&gt; failed” with the error. <code class="docutils literal notranslate"><span class="pre">options</span></code> can have:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">shortcut</span></code>: a key that runs the command, such as <code class="docutils literal notranslate"><span class="pre">&quot;Ctrl+Alt+L&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;Alt+Shift+P&quot;</span></code> or
+<code class="docutils literal notranslate"><span class="pre">&quot;F6&quot;</span></code>, shown beside it in the menus too. Write <code class="docutils literal notranslate"><span class="pre">Ctrl</span></code>: on macOS it’s <kbd class="kbd docutils literal notranslate">Cmd</kbd>, as for
+TIde’s own shortcuts. A shortcut needs <kbd class="kbd docutils literal notranslate">Ctrl</kbd> or <kbd class="kbd docutils literal notranslate">Alt</kbd>, or must be a function key, so
+typing never runs a command. TIde’s own shortcuts (<kbd class="kbd docutils literal notranslate">Ctrl</kbd>+<kbd class="kbd docutils literal notranslate">S</kbd>, <kbd class="kbd docutils literal notranslate">Ctrl</kbd>+<kbd class="kbd docutils literal notranslate">E</kbd>, <kbd class="kbd docutils literal notranslate">F5</kbd>, the
+clipboard and the rest) stay TIde’s; a command can still use one as its menu hint. The key
+works only while the command’s <code class="docutils literal notranslate"><span class="pre">when</span></code> applies, and not while a dialog is open.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">when</span></code>: show the command only in the projects it’s for. <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">project:</span> <span class="pre">true</span> <span class="pre">}</span></code> shows it while
+a folder is open; <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">calculator:</span> <span class="pre">[&quot;nspire&quot;]</span> <span class="pre">}</span></code> in a project for those calculators (<code class="docutils literal notranslate"><span class="pre">ce</span></code>,
+<code class="docutils literal notranslate"><span class="pre">plus</span></code> or <code class="docutils literal notranslate"><span class="pre">nspire</span></code>); and <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">language:</span> <span class="pre">[&quot;c&quot;,</span> <span class="pre">&quot;cpp&quot;]</span> <span class="pre">}</span></code> in one in those languages, by their
+<code class="docutils literal notranslate"><span class="pre">tide.json</span></code> names (<code class="docutils literal notranslate"><span class="pre">tibasic</span></code>, <code class="docutils literal notranslate"><span class="pre">c</span></code>, <code class="docutils literal notranslate"><span class="pre">cpp</span></code>, <code class="docutils literal notranslate"><span class="pre">ez80</span></code>, <code class="docutils literal notranslate"><span class="pre">z80</span></code>, <code class="docutils literal notranslate"><span class="pre">tipython</span></code>, <code class="docutils literal notranslate"><span class="pre">py2ez80</span></code>,
+<code class="docutils literal notranslate"><span class="pre">lua</span></code>). A project whose <code class="docutils literal notranslate"><span class="pre">tide.json</span></code> doesn’t name its language counts for every language. A
+command with <code class="docutils literal notranslate"><span class="pre">when</span></code> doesn’t show with no folder open; one without it always shows.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">tide.commands.execute(id)</span></code> runs a command and resolves to what it returns: one of yours by its
+own id, another extension’s by its full id (<code class="docutils literal notranslate"><span class="pre">&lt;extension</span> <span class="pre">id&gt;.&lt;id&gt;</span></code>), or one of the editor’s
+actions, such as <code class="docutils literal notranslate"><span class="pre">editor.action.formatDocument</span></code>, <code class="docutils literal notranslate"><span class="pre">editor.action.commentLine</span></code> or
+<code class="docutils literal notranslate"><span class="pre">actions.find</span></code>. <code class="docutils literal notranslate"><span class="pre">tide.commands.list()</span></code> returns every extension command’s <code class="docutils literal notranslate"><span class="pre">{id,</span> <span class="pre">label,</span>
+<span class="pre">shortcut,</span> <span class="pre">extension}</span></code>.</p>
+</dd>
+<dt>Events</dt><dd><p><code class="docutils literal notranslate"><span class="pre">tide.on(event,</span> <span class="pre">callback)</span></code> calls <code class="docutils literal notranslate"><span class="pre">callback(detail)</span></code> when something happens:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">open</span></code>, <code class="docutils literal notranslate"><span class="pre">save</span></code> and <code class="docutils literal notranslate"><span class="pre">close</span></code>: <code class="docutils literal notranslate"><span class="pre">{name,</span> <span class="pre">path,</span> <span class="pre">language}</span></code> when a file or program opens in a
+tab, is saved, or its tab closes. <code class="docutils literal notranslate"><span class="pre">path</span></code> is <code class="docutils literal notranslate"><span class="pre">null</span></code> for calculator programs and
+browser-stored files; <code class="docutils literal notranslate"><span class="pre">language</span></code> is the editor’s language ID.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">change</span></code>: the same <code class="docutils literal notranslate"><span class="pre">{name,</span> <span class="pre">path,</span> <span class="pre">language}</span></code> when a file’s text changes, once typing pauses
+(300 ms), so a checker or a preview can keep up without running on every key.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">run</span></code>: <code class="docutils literal notranslate"><span class="pre">{programs,</span> <span class="pre">launch}</span></code> after programs run in TIde’s emulator: the names of the
+programs sent, and the one launched.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">project</span></code>: <code class="docutils literal notranslate"><span class="pre">{root,</span> <span class="pre">name}</span></code> when a folder opens. In a workspace of several folders it fires
+again whenever another folder becomes the active one, and <code class="docutils literal notranslate"><span class="pre">{root:</span> <span class="pre">null,</span> <span class="pre">name:</span> <span class="pre">null}</span></code> when
+the folder is closed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">settings</span></code>: the settings in use, after they change.</p></li>
+</ul>
+<p>A handler that throws doesn’t stop the others. Keep handlers quick, and do slow work
+asynchronously so the editor stays responsive.</p>
+</dd>
+<dt>The editor</dt><dd><p><code class="docutils literal notranslate"><span class="pre">tide.editor.file()</span></code> returns the open tab’s <code class="docutils literal notranslate"><span class="pre">{name,</span> <span class="pre">path,</span> <span class="pre">language}</span></code>, or <code class="docutils literal notranslate"><span class="pre">null</span></code> when no
+file or program is open. <code class="docutils literal notranslate"><span class="pre">text()</span></code> and <code class="docutils literal notranslate"><span class="pre">setText(text)</span></code> read and replace its whole contents;
+<code class="docutils literal notranslate"><span class="pre">selection()</span></code> returns the selected text; <code class="docutils literal notranslate"><span class="pre">insert(text)</span></code> replaces the selection or inserts at
+the cursor. Edits go through the editor, so <kbd class="kbd docutils literal notranslate">Ctrl</kbd>+<kbd class="kbd docutils literal notranslate">Z</kbd> undoes them.</p>
+<p><code class="docutils literal notranslate"><span class="pre">tide.editor.instance()</span></code> is the code editor itself, Monaco’s <code class="docutils literal notranslate"><span class="pre">IStandaloneCodeEditor</span></code>, for
+what the calls above don’t do: the cursor and selections (<code class="docutils literal notranslate"><span class="pre">getPosition()</span></code>,
+<code class="docutils literal notranslate"><span class="pre">setSelection()</span></code>), decorations and inline highlights (<code class="docutils literal notranslate"><span class="pre">createDecorationsCollection()</span></code>),
+scrolling to a line (<code class="docutils literal notranslate"><span class="pre">revealLineInCenter()</span></code>), and the model (<code class="docutils literal notranslate"><span class="pre">getModel()</span></code>). Register what
+it returns with <code class="docutils literal notranslate"><span class="pre">tide.subscriptions.push</span></code> when it’s a disposable.</p>
+</dd>
+<dt>Languages</dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">tide.languages.completions(language,</span> <span class="pre">provider)</span></code>, <code class="docutils literal notranslate"><span class="pre">hover(language,</span> <span class="pre">provider)</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">signatureHelp(language,</span> <span class="pre">provider)</span></code> register Monaco providers for an editor language ID.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">builtIn(language)</span></code> turns on TIde’s own IntelliSense for a language: <code class="docutils literal notranslate"><span class="pre">tibasic</span></code>, <code class="docutils literal notranslate"><span class="pre">c</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ez80</span></code>, <code class="docutils literal notranslate"><span class="pre">python</span></code> (py2ez80), or <code class="docutils literal notranslate"><span class="pre">tipython</span></code>. It brings completions, hover help, signature
+help, checks, quick fixes, and the outline, as each language has them. The Extensions view
+lists it as “IntelliSense for …”.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">markers(model,</span> <span class="pre">markers)</span></code> shows problems in a file: squiggles, and the count in the status
+bar. Each call replaces this extension’s markers on that model.</p></li>
+</ul>
+</dd>
+<dt>The project</dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">tide.project()</span></code> returns the open folder’s <code class="docutils literal notranslate"><span class="pre">{root,</span> <span class="pre">name,</span> <span class="pre">calculator,</span> <span class="pre">language?}</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">null</span></code>. In a workspace it’s the active folder: the one builds, Source Control, and
+<code class="docutils literal notranslate"><span class="pre">tide.json</span></code> follow. <code class="docutils literal notranslate"><span class="pre">calculator</span></code> is <code class="docutils literal notranslate"><span class="pre">tide.json</span></code>’s, or the calculator chosen in the status
+bar; <code class="docutils literal notranslate"><span class="pre">language</span></code> is there only when <code class="docutils literal notranslate"><span class="pre">tide.json</span></code> names it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tide.run(command,</span> <span class="pre">directory?)</span></code> runs a command line in <code class="docutils literal notranslate"><span class="pre">directory</span></code> (by default the open
+folder), as <code class="docutils literal notranslate"><span class="pre">tide.json</span></code>’s <code class="docutils literal notranslate"><span class="pre">build</span></code> would, with the toolchain folders from Settings on
+<code class="docutils literal notranslate"><span class="pre">PATH</span></code>. Its output streams to the Output tab, and it resolves to <code class="docutils literal notranslate"><span class="pre">{ok,</span> <span class="pre">output}</span></code>. It
+rejects when there’s no folder open and no <code class="docutils literal notranslate"><span class="pre">directory</span></code>. Commands run only in the desktop
+app.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tide.settings()</span></code> returns the settings in use: yours, with the project’s <code class="docutils literal notranslate"><span class="pre">tide.json</span></code>
+<code class="docutils literal notranslate"><span class="pre">editor</span></code> values over them.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tide.message(text)</span></code> shows a message in the status bar.</p></li>
+</ul>
+</dd>
+<dt>Files</dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">tide.files.read(path)</span></code> reads a text file. A relative path is from the extension’s folder,
+for files it bundles.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">readBinary(path)</span></code>, <code class="docutils literal notranslate"><span class="pre">write(path,</span> <span class="pre">text)</span></code>, <code class="docutils literal notranslate"><span class="pre">writeBinary(path,</span> <span class="pre">bytes)</span></code>, <code class="docutils literal notranslate"><span class="pre">list(path?)</span></code>,
+<code class="docutils literal notranslate"><span class="pre">exists(path)</span></code>, and <code class="docutils literal notranslate"><span class="pre">open(path)</span></code> (which opens a file in a tab) take paths relative to the
+open folder, or absolute paths. With no folder open, relative paths are from the extension’s
+folder. <code class="docutils literal notranslate"><span class="pre">writeBinary</span></code> takes a <code class="docutils literal notranslate"><span class="pre">Uint8Array</span></code>, an <code class="docutils literal notranslate"><span class="pre">ArrayBuffer</span></code> or an array of bytes.
+<code class="docutils literal notranslate"><span class="pre">list</span></code> returns a folder’s <code class="docutils literal notranslate"><span class="pre">[{name,</span> <span class="pre">path,</span> <span class="pre">isDir}]</span></code> (the open folder’s, with no path).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">resolve(path)</span></code> returns the full path a relative path stands for.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">opener(endings,</span> <span class="pre">open)</span></code> makes the extension open files ending in <code class="docutils literal notranslate"><span class="pre">endings</span></code>, such as
+<code class="docutils literal notranslate"><span class="pre">[&quot;.spr&quot;,</span> <span class="pre">&quot;.tmap&quot;]</span></code>, instead of TIde opening them as text: <code class="docutils literal notranslate"><span class="pre">open({name,</span> <span class="pre">path})</span></code> runs
+whenever one is opened, from the Explorer, <code class="docutils literal notranslate"><span class="pre">tide.files.open</span></code> or anywhere else. Open a
+<code class="docutils literal notranslate"><span class="pre">tide.ui.tab</span></code> for it there. One ending belongs to one extension; a second one asking for it
+gets an error.</p></li>
+</ul>
+</dd>
+<dt>Storage</dt><dd><p><code class="docutils literal notranslate"><span class="pre">tide.storage</span></code> keeps values between runs, for this extension alone: <code class="docutils literal notranslate"><span class="pre">get(key,</span> <span class="pre">fallback?)</span></code>,
+<code class="docutils literal notranslate"><span class="pre">set(key,</span> <span class="pre">value)</span></code>, <code class="docutils literal notranslate"><span class="pre">delete(key)</span></code> and <code class="docutils literal notranslate"><span class="pre">keys()</span></code>. A value is anything JSON can hold; it’s a
+copy, so change it and <code class="docutils literal notranslate"><span class="pre">set</span></code> it again to keep the change. Storage is per computer (and per
+browser, in the web version), and isn’t meant for large data: keep files in the project with
+<code class="docutils literal notranslate"><span class="pre">tide.files</span></code> instead.</p>
+</dd>
+<dt>Output</dt><dd><p><code class="docutils literal notranslate"><span class="pre">tide.output.channel(name?)</span></code> returns a section of the Output panel headed with the
+extension’s name (and <code class="docutils literal notranslate"><span class="pre">name</span></code>): <code class="docutils literal notranslate"><span class="pre">append(text)</span></code>, <code class="docutils literal notranslate"><span class="pre">appendLine(text)</span></code>, <code class="docutils literal notranslate"><span class="pre">error(text)</span></code> (a line
+in red) and <code class="docutils literal notranslate"><span class="pre">show()</span></code>, which opens the Output panel. The section starts with its first line.</p>
+</dd>
+<dt>Tabs, views and windows</dt><dd><p><code class="docutils literal notranslate"><span class="pre">tide.ui</span></code> puts the extension’s own interface in TIde. Its elements are plain HTML: fill them
+with any elements, and style them with TIde’s color tokens (<code class="docutils literal notranslate"><span class="pre">var(--ink)</span></code>, <code class="docutils literal notranslate"><span class="pre">var(--paper)</span></code>,
+<code class="docutils literal notranslate"><span class="pre">var(--key)</span></code>…) and fonts (<code class="docutils literal notranslate"><span class="pre">var(--ui)</span></code>, <code class="docutils literal notranslate"><span class="pre">var(--mono)</span></code>) so they follow the theme.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">tab({id,</span> <span class="pre">title,</span> <span class="pre">hint?,</span> <span class="pre">render?,</span> <span class="pre">onClose?})</span></code> opens a tab of the extension’s own next to the
+open files, or brings it to the front if it’s open, and returns <code class="docutils literal notranslate"><span class="pre">{el,</span> <span class="pre">open,</span> <span class="pre">show(),</span>
+<span class="pre">close(),</span> <span class="pre">setTitle(title,</span> <span class="pre">hint?)}</span></code>. <code class="docutils literal notranslate"><span class="pre">render(el)</span></code> fills it when it opens; the tab keeps its
+element (and what you put in it) until it’s closed. <code class="docutils literal notranslate"><span class="pre">onClose</span></code> runs when it closes. Use a tab
+for an editor or a tool: a sprite editor, a memory viewer, a preview.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sideView({id,</span> <span class="pre">title,</span> <span class="pre">icon,</span> <span class="pre">render?})</span></code> adds a view to the side bar, with a button on the
+activity bar above Settings, and returns <code class="docutils literal notranslate"><span class="pre">{el,</span> <span class="pre">show(),</span> <span class="pre">setBadge(text),</span> <span class="pre">dispose()}</span></code>. <code class="docutils literal notranslate"><span class="pre">icon</span></code>
+is an <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code> drawn with strokes in <code class="docutils literal notranslate"><span class="pre">currentColor</span></code> on a 24 by 24 grid, like TIde’s own
+icons, or a letter or two. <code class="docutils literal notranslate"><span class="pre">setBadge</span></code> shows a count or a short word on the button;
+<code class="docutils literal notranslate"><span class="pre">null</span></code> takes it away.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">status({text,</span> <span class="pre">title?,</span> <span class="pre">onClick?})</span></code> adds an item to the status bar (a button, with
+<code class="docutils literal notranslate"><span class="pre">onClick</span></code>) and returns <code class="docutils literal notranslate"><span class="pre">{el,</span> <span class="pre">set({text?,</span> <span class="pre">title?}),</span> <span class="pre">dispose()}</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pick(items,</span> <span class="pre">{title?,</span> <span class="pre">placeholder?})</span></code> shows a list to choose from, with a filter box, and
+resolves with the chosen item’s <code class="docutils literal notranslate"><span class="pre">value</span></code>, or <code class="docutils literal notranslate"><span class="pre">undefined</span></code> when it’s closed. An item is a
+string or <code class="docutils literal notranslate"><span class="pre">{label,</span> <span class="pre">detail?,</span> <span class="pre">value?}</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">input({title?,</span> <span class="pre">prompt?,</span> <span class="pre">value?,</span> <span class="pre">placeholder?,</span> <span class="pre">validate?})</span></code> asks for a line of text.
+<code class="docutils literal notranslate"><span class="pre">validate(value)</span></code> returns why a value won’t do, shown under the box, or nothing. It
+resolves with the text, or <code class="docutils literal notranslate"><span class="pre">undefined</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">confirm(text,</span> <span class="pre">{title?,</span> <span class="pre">ok?,</span> <span class="pre">cancel?,</span> <span class="pre">danger?})</span></code> asks OK or Cancel and resolves <code class="docutils literal notranslate"><span class="pre">true</span></code> or
+<code class="docutils literal notranslate"><span class="pre">false</span></code>. <code class="docutils literal notranslate"><span class="pre">danger</span></code> makes OK red, for something that can’t be undone.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">notify(text,</span> <span class="pre">{actions?,</span> <span class="pre">timeout?})</span></code> shows a notice at the bottom right with buttons named
+in <code class="docutils literal notranslate"><span class="pre">actions</span></code>, and resolves with the button pressed, or <code class="docutils literal notranslate"><span class="pre">undefined</span></code> when it’s closed. With
+no buttons it goes after 6 seconds; <code class="docutils literal notranslate"><span class="pre">timeout</span></code> (in milliseconds) sets when.</p></li>
+</ul>
+</dd>
+<dt>The calculator</dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">tide.calculator.show()</span></code> opens the calculator panel.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">family()</span></code> starts the calculator if needed and resolves to <code class="docutils literal notranslate"><span class="pre">ce</span></code>, <code class="docutils literal notranslate"><span class="pre">plus</span></code>, <code class="docutils literal notranslate"><span class="pre">nspire</span></code>,
+<code class="docutils literal notranslate"><span class="pre">other</span></code>, or <code class="docutils literal notranslate"><span class="pre">null</span></code> when no calculator is set up.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">macro(name,</span> <span class="pre">argument?)</span></code> runs a calculator macro, as <code class="docutils literal notranslate"><span class="pre">tide.json</span></code>’s steps do:
+<code class="docutils literal notranslate"><span class="pre">key.press</span></code>, <code class="docutils literal notranslate"><span class="pre">key.type</span></code>, <code class="docutils literal notranslate"><span class="pre">program.run</span></code>, <code class="docutils literal notranslate"><span class="pre">program.open</span></code>, <code class="docutils literal notranslate"><span class="pre">app.open</span></code>, or <code class="docutils literal notranslate"><span class="pre">wait</span></code>. For
+example, <code class="docutils literal notranslate"><span class="pre">macro(&quot;program.run&quot;,</span> <span class="pre">&quot;HELLO&quot;)</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">send(files)</span></code> sends <code class="docutils literal notranslate"><span class="pre">[{name,</span> <span class="pre">bytes}]</span></code> (<code class="docutils literal notranslate"><span class="pre">bytes</span></code> a <code class="docutils literal notranslate"><span class="pre">Uint8Array</span></code>) to the calculator, such
+as a built <code class="docutils literal notranslate"><span class="pre">.8xp</span></code> or <code class="docutils literal notranslate"><span class="pre">.tns</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">screen()</span></code> returns the emulated calculator’s screen as it is now: <code class="docutils literal notranslate"><span class="pre">{width,</span> <span class="pre">height,</span>
+<span class="pre">pixels}</span></code>, with <code class="docutils literal notranslate"><span class="pre">pixels</span></code> RGBA bytes ready for an <code class="docutils literal notranslate"><span class="pre">ImageData</span></code>. It’s <code class="docutils literal notranslate"><span class="pre">null</span></code> when no
+emulator is running (a real calculator over a cable has none) or its screen is off.</p></li>
+</ul>
+</dd>
+</dl>
+<p>Here is a command that opens a project file and handles the case where no project is open:</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="nx">tide</span><span class="p">.</span><span class="nx">commands</span><span class="p">.</span><span class="nx">register</span><span class="p">(</span><span class="s2">"open-notes"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Open project notes"</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">tide</span><span class="p">.</span><span class="nx">project</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">tide</span><span class="p">.</span><span class="nx">message</span><span class="p">(</span><span class="s2">"Open a project first."</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">tide</span><span class="p">.</span><span class="nx">files</span><span class="p">.</span><span class="nx">open</span><span class="p">(</span><span class="s2">"notes.md"</span><span class="p">);</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+<p>An extension can turn on TIde’s existing IntelliSense for a supported language instead of
+registering a second provider for the same feature:</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="nx">tide</span><span class="p">.</span><span class="nx">languages</span><span class="p">.</span><span class="nx">builtIn</span><span class="p">(</span><span class="s2">"c"</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>This one picks a built program and sends it to the calculator:</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="nx">tide</span><span class="p">.</span><span class="nx">commands</span><span class="p">.</span><span class="nx">register</span><span class="p">(</span><span class="s2">"send-program"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Send a built program…"</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">built</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">tide</span><span class="p">.</span><span class="nx">files</span><span class="p">.</span><span class="nx">list</span><span class="p">(</span><span class="s2">"bin"</span><span class="p">)).</span><span class="nx">filter</span><span class="p">(</span><span class="nx">f</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">f</span><span class="p">.</span><span class="nx">name</span><span class="p">.</span><span class="nx">endsWith</span><span class="p">(</span><span class="s2">".8xp"</span><span class="p">));</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">tide</span><span class="p">.</span><span class="nx">ui</span><span class="p">.</span><span class="nx">pick</span><span class="p">(</span>
+<span class="w">    </span><span class="nx">built</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="nx">f</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="nx">f</span><span class="p">.</span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="nx">detail</span><span class="o">:</span><span class="w"> </span><span class="nx">f</span><span class="p">.</span><span class="nx">path</span><span class="p">,</span><span class="w"> </span><span class="nx">value</span><span class="o">:</span><span class="w"> </span><span class="nx">f</span><span class="w"> </span><span class="p">})),</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nx">title</span><span class="o">:</span><span class="w"> </span><span class="s2">"Send which program?"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">file</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">tide</span><span class="p">.</span><span class="nx">calculator</span><span class="p">.</span><span class="nx">send</span><span class="p">([{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="nx">file</span><span class="p">.</span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="nx">bytes</span><span class="o">:</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">tide</span><span class="p">.</span><span class="nx">files</span><span class="p">.</span><span class="nx">readBinary</span><span class="p">(</span><span class="nx">file</span><span class="p">.</span><span class="nx">path</span><span class="p">)</span><span class="w"> </span><span class="p">}]);</span>
+<span class="w">  </span><span class="nx">tide</span><span class="p">.</span><span class="nx">ui</span><span class="p">.</span><span class="nx">notify</span><span class="p">(</span><span class="sb">`Sent </span><span class="si">${</span><span class="nx">file</span><span class="p">.</span><span class="nx">name</span><span class="si">}</span><span class="sb">.`</span><span class="p">);</span>
+<span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">shortcut</span><span class="o">:</span><span class="w"> </span><span class="s2">"Ctrl+Alt+S"</span><span class="p">,</span><span class="w"> </span><span class="nx">when</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">project</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">});</span>
+</pre></div>
+</div>
+<p>Registrations are removed when an extension is disabled or reloaded. Extensions with <code class="docutils literal notranslate"><span class="pre">main.js</span></code> run
+inside TIde and can access the APIs above. Only install code from sources you trust.</p>
+<p>Each TIde window (<strong>File → New window</strong>) runs its own copy of every extension, so module-level state
+in <code class="docutils literal notranslate"><span class="pre">main.js</span></code> isn’t shared between windows (<code class="docutils literal notranslate"><span class="pre">tide.storage</span></code> is, as each window reads it when it
+needs it). Saving an extension’s files reloads it in the window you saved from; other windows pick up
+the change when they’re opened again.</p>
+</section>
+<section id="build-a-tool">
+<span id="id2"></span><h2>Build a tool<a class="headerlink" href="#build-a-tool" title="Link to this heading"></a></h2>
+<p>A tool is an extension with an interface of its own: a side bar view to start from, a tab to work in,
+and files it opens itself. This one is a small viewer for a made-up sprite format, <code class="docutils literal notranslate"><span class="pre">.spr</span></code> files of
+<code class="docutils literal notranslate"><span class="pre">width</span> <span class="pre">height</span></code> on the first line and a row of <code class="docutils literal notranslate"><span class="pre">0</span></code>s and <code class="docutils literal notranslate"><span class="pre">1</span></code>s for each line after it, with a
+side bar list of the project’s sprites.</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="c1">// @ts-check</span>
+<span class="cm">/** @param {Tide} tide */</span>
+<span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">activate</span><span class="p">(</span><span class="nx">tide</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="cm">/** Draws a sprite file in a tab of its own. */</span>
+<span class="w">  </span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">openSprite</span><span class="p">(</span><span class="nx">file</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">size</span><span class="p">,</span><span class="w"> </span><span class="p">...</span><span class="nx">rows</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">tide</span><span class="p">.</span><span class="nx">files</span><span class="p">.</span><span class="nx">read</span><span class="p">(</span><span class="nx">file</span><span class="p">.</span><span class="nx">path</span><span class="p">)).</span><span class="nx">trim</span><span class="p">().</span><span class="nx">split</span><span class="p">(</span><span class="sr">/\r?\n/</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">w</span><span class="p">,</span><span class="w"> </span><span class="nx">h</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">size</span><span class="p">.</span><span class="nx">split</span><span class="p">(</span><span class="s2">" "</span><span class="p">).</span><span class="nx">map</span><span class="p">(</span><span class="nb">Number</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">tide</span><span class="p">.</span><span class="nx">ui</span><span class="p">.</span><span class="nx">tab</span><span class="p">({</span>
+<span class="w">      </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="nx">file</span><span class="p">.</span><span class="nx">path</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">title</span><span class="o">:</span><span class="w"> </span><span class="nx">file</span><span class="p">.</span><span class="nx">name</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">hint</span><span class="o">:</span><span class="w"> </span><span class="nx">file</span><span class="p">.</span><span class="nx">path</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">render</span><span class="o">:</span><span class="w"> </span><span class="nx">el</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="nx">canvas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s2">"canvas"</span><span class="p">);</span>
+<span class="w">        </span><span class="nx">canvas</span><span class="p">.</span><span class="nx">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">w</span><span class="p">;</span>
+<span class="w">        </span><span class="nx">canvas</span><span class="p">.</span><span class="nx">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">h</span><span class="p">;</span>
+<span class="w">        </span><span class="nx">canvas</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">cssText</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`width:</span><span class="si">${</span><span class="nx">w</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">12</span><span class="si">}</span><span class="sb">px; image-rendering:pixelated; margin:16px; background:var(--paper)`</span><span class="p">;</span>
+<span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="nx">ctx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">canvas</span><span class="p">.</span><span class="nx">getContext</span><span class="p">(</span><span class="s2">"2d"</span><span class="p">);</span>
+<span class="w">        </span><span class="nx">rows</span><span class="p">.</span><span class="nx">forEach</span><span class="p">((</span><span class="nx">row</span><span class="p">,</span><span class="w"> </span><span class="nx">y</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">[...</span><span class="nx">row</span><span class="p">].</span><span class="nx">forEach</span><span class="p">((</span><span class="nx">bit</span><span class="p">,</span><span class="w"> </span><span class="nx">x</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">bit</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"1"</span><span class="p">)</span><span class="w"> </span><span class="nx">ctx</span><span class="p">.</span><span class="nx">fillRect</span><span class="p">(</span><span class="nx">x</span><span class="p">,</span><span class="w"> </span><span class="nx">y</span><span class="p">,</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="mf">1</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}));</span>
+<span class="w">        </span><span class="nx">el</span><span class="p">.</span><span class="nx">append</span><span class="p">(</span><span class="nx">canvas</span><span class="p">);</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">    </span><span class="p">});</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c1">// .spr files open in the viewer, from the Explorer or anywhere else.</span>
+<span class="w">  </span><span class="nx">tide</span><span class="p">.</span><span class="nx">files</span><span class="p">.</span><span class="nx">opener</span><span class="p">([</span><span class="s2">".spr"</span><span class="p">],</span><span class="w"> </span><span class="nx">openSprite</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// A side bar view listing the project's sprites.</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">view</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">tide</span><span class="p">.</span><span class="nx">ui</span><span class="p">.</span><span class="nx">sideView</span><span class="p">({</span>
+<span class="w">    </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="s2">"sprites"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">title</span><span class="o">:</span><span class="w"> </span><span class="s2">"Sprites"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">icon</span><span class="o">:</span><span class="w"> </span><span class="s1">'&lt;svg viewBox="0 0 24 24"&gt;&lt;rect x="4" y="4" width="16" height="16"/&gt;&lt;path d="M8 8h3v3H8zM13 13h3v3h-3z"/&gt;&lt;/svg&gt;'</span><span class="p">,</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="w">  </span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">list</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">found</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">tide</span><span class="p">.</span><span class="nx">project</span><span class="p">()</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">tide</span><span class="p">.</span><span class="nx">files</span><span class="p">.</span><span class="nx">list</span><span class="p">()).</span><span class="nx">filter</span><span class="p">(</span><span class="nx">f</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">f</span><span class="p">.</span><span class="nx">name</span><span class="p">.</span><span class="nx">endsWith</span><span class="p">(</span><span class="s2">".spr"</span><span class="p">))</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[];</span>
+<span class="w">    </span><span class="nx">view</span><span class="p">.</span><span class="nx">el</span><span class="p">.</span><span class="nx">replaceChildren</span><span class="p">(...</span><span class="nx">found</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="nx">f</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s2">"button"</span><span class="p">);</span>
+<span class="w">      </span><span class="nx">b</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">f</span><span class="p">.</span><span class="nx">name</span><span class="p">;</span>
+<span class="w">      </span><span class="nx">b</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">cssText</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"display:block; width:100%; text-align:left; padding:4px 14px; background:none; border:0; color:var(--ink); font:inherit; cursor:pointer"</span><span class="p">;</span>
+<span class="w">      </span><span class="nx">b</span><span class="p">.</span><span class="nx">onclick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">openSprite</span><span class="p">(</span><span class="nx">f</span><span class="p">);</span>
+<span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="nx">b</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}));</span>
+<span class="w">    </span><span class="nx">view</span><span class="p">.</span><span class="nx">setBadge</span><span class="p">(</span><span class="nx">found</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="kc">null</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="nx">tide</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s2">"project"</span><span class="p">,</span><span class="w"> </span><span class="nx">list</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">tide</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s2">"save"</span><span class="p">,</span><span class="w"> </span><span class="nx">list</span><span class="p">);</span>
+<span class="w">  </span><span class="ow">void</span><span class="w"> </span><span class="nx">list</span><span class="p">();</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Things to keep in mind when building a tool:</p>
+<ul class="simple">
+<li><p>Build the interface from elements in the tab’s or view’s <code class="docutils literal notranslate"><span class="pre">el</span></code>; TIde’s styles apply to buttons,
+inputs and selects there as everywhere, and the theme’s tokens keep it matching.</p></li>
+<li><p>Save what the user makes with <code class="docutils literal notranslate"><span class="pre">tide.files.write</span></code> or <code class="docutils literal notranslate"><span class="pre">writeBinary</span></code>, and what the tool itself
+should remember (a zoom level, the last palette) with <code class="docutils literal notranslate"><span class="pre">tide.storage</span></code>.</p></li>
+<li><p>TIde closes an extension’s tabs when it’s turned off or reloaded, and <code class="docutils literal notranslate"><span class="pre">onClose</span></code> runs for each:
+save what matters before then.</p></li>
+</ul>
+</section>
+<section id="test-and-package">
+<h2>Test and package<a class="headerlink" href="#test-and-package" title="Link to this heading"></a></h2>
+<p>Try the extension in the desktop app. Use the Extensions view to enable or disable it, inspect its
+contributions and errors, reload it, or uninstall it. Saving extension files reloads them, so iterate
+by editing the manifest or JavaScript and trying the change again. Use this check before exporting:</p>
+<ul class="simple">
+<li><p>Does the extension activate with no error in the Extensions view?</p></li>
+<li><p>Do snippets, completions, and hovers appear for the intended language ID?</p></li>
+<li><p>Do commands work with and without an open project or file, as applicable, and does <code class="docutils literal notranslate"><span class="pre">when</span></code> show
+them only in the projects they’re for? Do their shortcuts work, on Windows and on a Mac?</p></li>
+<li><p>With themes, does each one appear in <strong>Settings → Theme</strong>, and does text read well on it?</p></li>
+<li><p>Do its tabs, side bar views and status items look right in a dark and a light theme?</p></li>
+<li><p>Does disabling or reloading the extension remove its providers, commands, views and tabs?</p></li>
+<li><p>Does the exported package include every file the extension reads?</p></li>
+</ul>
+</section>
+<section id="troubleshoot-common-issues">
+<h2>Troubleshoot common issues<a class="headerlink" href="#troubleshoot-common-issues" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>The extension is missing:</strong> check that it is enabled in the desktop Extensions view and that
+the folder contains a valid <code class="docutils literal notranslate"><span class="pre">extension.json</span></code>.</p></li>
+<li><p><strong>A contribution does not appear:</strong> compare its <code class="docutils literal notranslate"><span class="pre">language</span></code> value with the editor’s language ID.
+Use <kbd class="kbd docutils literal notranslate">Ctrl</kbd>+<kbd class="kbd docutils literal notranslate">Space</kbd> to open suggestions and verify the prefix or completion label.</p></li>
+<li><p><strong>JavaScript does not start:</strong> confirm the manifest’s <code class="docutils literal notranslate"><span class="pre">main</span></code> path is relative to the extension
+folder and that the module exports <code class="docutils literal notranslate"><span class="pre">activate(tide)</span></code>. Read the error shown in the Extensions
+view.</p></li>
+<li><p><strong>The API has no type help:</strong> add <code class="docutils literal notranslate"><span class="pre">//</span> <span class="pre">&#64;ts-check</span></code> and <code class="docutils literal notranslate"><span class="pre">/**</span> <span class="pre">&#64;param</span> <span class="pre">{Tide}</span> <span class="pre">tide</span> <span class="pre">*/</span></code> above the
+activation function.</p></li>
+<li><p><strong>The package will not install:</strong> put <code class="docutils literal notranslate"><span class="pre">extension.json</span></code> at the zip root (or in one top-level
+folder), keep the package below 32 MB unpacked, and use the same stable <code class="docutils literal notranslate"><span class="pre">id</span></code> for updates.</p></li>
+</ul>
+<p>When it is ready, select <strong>Export as .TIdeex…</strong> for the installed extension. A <code class="docutils literal notranslate"><span class="pre">.TIdeex</span></code> is a zip
+containing <code class="docutils literal notranslate"><span class="pre">extension.json</span></code> at its root and the files the extension uses, such as <code class="docutils literal notranslate"><span class="pre">main.js</span></code>.
+Regular zip archives are accepted too; a single top-level extension folder is stripped. TIde rejects
+unsafe paths and packages larger than 32 MB unpacked.</p>
+<p>Install a package by opening it, dropping it on TIde, or choosing
+<strong>More → Install from .TIdeex…</strong>.
+TIde displays the extension details and whether it runs code before installation. A package with the
+same <code class="docutils literal notranslate"><span class="pre">id</span></code> replaces the installed extension, so users can install future versions as updates.</p>
+<p>User-installed extensions are supported in the desktop app, and in the Android app with its native toolchain on. The browser
+build and the iPhone app have no writable extensions folder.</p>
+<p>To publish it for everyone, see <a class="reference internal" href="publishing.html"><span class="doc">Publishing an extension</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="using-extensions.html" class="btn btn-neutral float-left" title="Using extensions" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="publishing.html" class="btn btn-neutral float-right" title="Publishing an extension" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright TIde contributors, GPL-3.0-or-later.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

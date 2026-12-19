@@ -1,0 +1,686 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contributing &mdash; TIde 2.8.0</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/tide.css?v=3d9b667d" />
+
+  
+    <link rel="shortcut icon" href="_static/favicon.png"/>
+    <link rel="canonical" href="https://xsamuraicoder.github.io/TIde/docs/contributing.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=69ff2ef9"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Credits" href="credits.html" />
+    <link rel="prev" title="Developing TIde" href="building.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #0f1f3f" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            TIde
+              <img src="_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Use TIde</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#macos">macOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#windows">Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#linux">Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#android">Android</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#iphone-and-ipad">iPhone and iPad</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#opening-links">Opening links</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#updates-and-nightlies">Updates and nightlies</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="getting-started.html#your-first-ti-basic-program">Your first TI-BASIC program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started.html#opening-a-project">Opening a project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started.html#what-s-on-the-screen">What’s on the screen</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="languages.html">Languages</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="languages.html#ti-basic">TI-BASIC</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="calculator.html">The calculator panel</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="calculator.html#emulated-calculators">Emulated calculators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calculator.html#calculator-images">Calculator images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calculator.html#running-and-sending">Running and sending</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calculator.html#the-keypad">The keypad</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="real-calculators.html">Real calculators</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="real-calculators.html#serial-cables">Serial cables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="real-calculators.html#the-ti-84-evo">The TI-84 Evo</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">The web version</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="web.html#installing-it-as-an-app">Installing it as an app</a></li>
+<li class="toctree-l2"><a class="reference internal" href="web.html#what-it-has">What it has</a></li>
+<li class="toctree-l2"><a class="reference internal" href="web.html#what-s-only-in-the-desktop-app">What’s only in the desktop app</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="phones.html">The Android and iPhone apps</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="phones.html#what-s-different">What’s different</a></li>
+<li class="toctree-l2"><a class="reference internal" href="phones.html#what-it-builds">What it builds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="phones.html#updates">Updates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="phones.html#limits">Limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="phones.html#jit">JIT</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="using-extensions.html">Using extensions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="using-extensions.html#the-extensions-view">The Extensions view</a></li>
+<li class="toctree-l2"><a class="reference internal" href="using-extensions.html#installing">Installing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="using-extensions.html#the-published-ones">The published ones</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Make extensions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="extensions.html">Extension development guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="extensions.html#create-a-project">Create a project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="extensions.html#contribute-editor-features">Contribute editor features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="extensions.html#add-a-theme">Add a theme</a></li>
+<li class="toctree-l2"><a class="reference internal" href="extensions.html#add-dynamic-completions">Add dynamic completions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="extensions.html#add-hover-help-and-diagnostics">Add hover help and diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="extensions.html#add-javascript-behavior">Add JavaScript behavior</a></li>
+<li class="toctree-l2"><a class="reference internal" href="extensions.html#extension-api">Extension API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="extensions.html#build-a-tool">Build a tool</a></li>
+<li class="toctree-l2"><a class="reference internal" href="extensions.html#test-and-package">Test and package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="extensions.html#troubleshoot-common-issues">Troubleshoot common issues</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="publishing.html">Publishing an extension</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="publishing.html#get-it-ready">Get it ready</a></li>
+<li class="toctree-l2"><a class="reference internal" href="publishing.html#a-github-token">A GitHub token</a></li>
+<li class="toctree-l2"><a class="reference internal" href="publishing.html#send-it">Send it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="publishing.html#updating">Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="publishing.html#rules">Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="publishing.html#with-cli-mjs">With cli.mjs</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="reference/c.html">C functions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/c.html#graphx-graphics">graphx — graphics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-begin">gfx_Begin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-end">gfx_End</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-allocsprite">gfx_AllocSprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-tilemap">gfx_Tilemap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-tilemap-noclip">gfx_Tilemap_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-transparenttilemap">gfx_TransparentTilemap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-transparenttilemap-noclip">gfx_TransparentTilemap_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-tileptr">gfx_TilePtr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-tileptrmapped">gfx_TilePtrMapped</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-setcolor">gfx_SetColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-settransparentcolor">gfx_SetTransparentColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-setdefaultpalette">gfx_SetDefaultPalette</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-setpalette">gfx_SetPalette</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-fillscreen">gfx_FillScreen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-zeroscreen">gfx_ZeroScreen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-setpixel">gfx_SetPixel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-getpixel">gfx_GetPixel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-line">gfx_Line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-line-noclip">gfx_Line_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-horizline">gfx_HorizLine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-horizline-noclip">gfx_HorizLine_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-vertline">gfx_VertLine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-vertline-noclip">gfx_VertLine_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-rectangle">gfx_Rectangle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-rectangle-noclip">gfx_Rectangle_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-fillrectangle">gfx_FillRectangle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-fillrectangle-noclip">gfx_FillRectangle_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-circle">gfx_Circle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-fillcircle">gfx_FillCircle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-fillcircle-noclip">gfx_FillCircle_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-fillellipse-noclip">gfx_FillEllipse_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-fillellipse">gfx_FillEllipse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-ellipse-noclip">gfx_Ellipse_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-ellipse">gfx_Ellipse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-polygon">gfx_Polygon</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-polygon-noclip">gfx_Polygon_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-filltriangle">gfx_FillTriangle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-filltriangle-noclip">gfx_FillTriangle_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-setdraw">gfx_SetDraw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-getdraw">gfx_GetDraw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-swapdraw">gfx_SwapDraw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-wait">gfx_Wait</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-blit">gfx_Blit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-blitlines">gfx_BlitLines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-blitrectangle">gfx_BlitRectangle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-copyrectangle">gfx_CopyRectangle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-settextscale">gfx_SetTextScale</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-printchar">gfx_PrintChar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-printint">gfx_PrintInt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-printuint">gfx_PrintUInt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-printstring">gfx_PrintString</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-printstringxy">gfx_PrintStringXY</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-gettextx">gfx_GetTextX</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-settextconfig">gfx_SetTextConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-settextfgcolor">gfx_SetTextFGColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-settextbgcolor">gfx_SetTextBGColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-settexttransparentcolor">gfx_SetTextTransparentColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-sprite">gfx_Sprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-sprite-noclip">gfx_Sprite_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-transparentsprite">gfx_TransparentSprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-transparentsprite-noclip">gfx_TransparentSprite_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-getsprite">gfx_GetSprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-scaledsprite-noclip">gfx_ScaledSprite_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-scaledtransparentsprite-noclip">gfx_ScaledTransparentSprite_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-rotatedscaledtransparentsprite-noclip">gfx_RotatedScaledTransparentSprite_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-rotatedscaledsprite-noclip">gfx_RotatedScaledSprite_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-rotatedscaledtransparentsprite">gfx_RotatedScaledTransparentSprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-rotatedscaledsprite">gfx_RotatedScaledSprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-flipspritex">gfx_FlipSpriteX</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-flipspritey">gfx_FlipSpriteY</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-rotatespritec">gfx_RotateSpriteC</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-rotatespritecc">gfx_RotateSpriteCC</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-rotatespritehalf">gfx_RotateSpriteHalf</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-scalesprite">gfx_ScaleSprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-rotatescalesprite">gfx_RotateScaleSprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-getspritechar">gfx_GetSpriteChar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-setfontdata">gfx_SetFontData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-setchardata">gfx_SetCharData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-setfontspacing">gfx_SetFontSpacing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-setfontheight">gfx_SetFontHeight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-setmonospacefont">gfx_SetMonospaceFont</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-getstringwidth">gfx_GetStringWidth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-getcharwidth">gfx_GetCharWidth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-setclipregion">gfx_SetClipRegion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-getclipregion">gfx_GetClipRegion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-shiftdown">gfx_ShiftDown</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-shiftup">gfx_ShiftUp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-shiftleft">gfx_ShiftLeft</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-shiftright">gfx_ShiftRight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-lighten">gfx_Lighten</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-darken">gfx_Darken</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-floodfill">gfx_FloodFill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-rletsprite">gfx_RLETSprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-rletsprite-noclip">gfx_RLETSprite_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-convertfromrletsprite">gfx_ConvertFromRLETSprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-converttorletsprite">gfx_ConvertToRLETSprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#gfx-converttonewrletsprite">gfx_ConvertToNewRLETSprite</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="reference/c.html#fontlibc-custom-fonts">fontlibc — custom fonts</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-setwindowfullscreen">fontlib_SetWindowFullScreen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-setwindow">fontlib_SetWindow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getwindowxmin">fontlib_GetWindowXMin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getwindowymin">fontlib_GetWindowYMin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getwindowwidth">fontlib_GetWindowWidth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getwindowheight">fontlib_GetWindowHeight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-setcursorposition">fontlib_SetCursorPosition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getcursorx">fontlib_GetCursorX</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getcursory">fontlib_GetCursorY</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-shiftcursorposition">fontlib_ShiftCursorPosition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-homeup">fontlib_HomeUp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-home">fontlib_Home</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-setfont">fontlib_SetFont</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-loadfont">fontlib_LoadFont</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-setforegroundcolor">fontlib_SetForegroundColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-setbackgroundcolor">fontlib_SetBackgroundColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-setcolors">fontlib_SetColors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getforegroundcolor">fontlib_GetForegroundColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getbackgroundcolor">fontlib_GetBackgroundColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-settransparency">fontlib_SetTransparency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-gettransparency">fontlib_GetTransparency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-setlinespacing">fontlib_SetLineSpacing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getspaceabove">fontlib_GetSpaceAbove</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getspacebelow">fontlib_GetSpaceBelow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-setitalicspacingadjustment">fontlib_SetItalicSpacingAdjustment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getitalicspacingadjustment">fontlib_GetItalicSpacingAdjustment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getcurrentfontheight">fontlib_GetCurrentFontHeight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-validatecodepoint">fontlib_ValidateCodePoint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-gettotalglyphs">fontlib_GetTotalGlyphs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getfirstglyph">fontlib_GetFirstGlyph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-setnewlinecode">fontlib_SetNewlineCode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getnewlinecode">fontlib_GetNewlineCode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-setalternatestopcode">fontlib_SetAlternateStopCode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getalternatestopcode">fontlib_GetAlternateStopCode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-setfirstprintablecodepoint">fontlib_SetFirstPrintableCodePoint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getfirstprintablecodepoint">fontlib_GetFirstPrintableCodePoint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-setdrawintcodepoints">fontlib_SetDrawIntCodePoints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getdrawintminus">fontlib_GetDrawIntMinus</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getdrawintzero">fontlib_GetDrawIntZero</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getglyphwidth">fontlib_GetGlyphWidth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getstringwidth">fontlib_GetStringWidth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getstringwidthl">fontlib_GetStringWidthL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getlastcharacterread">fontlib_GetLastCharacterRead</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getcharactersremaining">fontlib_GetCharactersRemaining</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-drawglyph">fontlib_DrawGlyph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-drawstring">fontlib_DrawString</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-drawstringl">fontlib_DrawStringL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-drawint">fontlib_DrawInt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-drawuint">fontlib_DrawUInt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-cleareol">fontlib_ClearEOL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-clearwindow">fontlib_ClearWindow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-newline">fontlib_Newline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-setnewlineoptions">fontlib_SetNewlineOptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getnewlineoptions">fontlib_GetNewlineOptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-scrollwindowdown">fontlib_ScrollWindowDown</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-scrollwindowup">fontlib_ScrollWindowUp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getfontpackname">fontlib_GetFontPackName</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getfontbyindexraw">fontlib_GetFontByIndexRaw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getfontbyindex">fontlib_GetFontByIndex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getfontbystyleraw">fontlib_GetFontByStyleRaw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fontlib-getfontbystyle">fontlib_GetFontByStyle</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="reference/c.html#fileioc-files-and-variables">fileioc — files and variables</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-open">ti_Open</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-openvar">ti_OpenVar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-close">ti_Close</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-detect">ti_Detect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-detectvar">ti_DetectVar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-detectany">ti_DetectAny</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-write">ti_Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-read">ti_Read</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-putc">ti_PutC</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-getc">ti_GetC</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-seek">ti_Seek</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-rewind">ti_Rewind</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-tell">ti_Tell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-getsize">ti_GetSize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-resize">ti_Resize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-isarchived">ti_IsArchived</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-setarchivestatus">ti_SetArchiveStatus</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-delete">ti_Delete</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-deletevar">ti_DeleteVar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-gettokenstring">ti_GetTokenString</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-getdataptr">ti_GetDataPtr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-getvatptr">ti_GetVATPtr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-getname">ti_GetName</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-rename">ti_Rename</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-renamevar">ti_RenameVar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-setvar">ti_SetVar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-stovar">ti_StoVar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-rclvar">ti_RclVar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-archivehasroom">ti_ArchiveHasRoom</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-archivehasroomvar">ti_ArchiveHasRoomVar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-setgcbehavior">ti_SetGCBehavior</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-allocstring">ti_AllocString</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-alloclist">ti_AllocList</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-allocmatrix">ti_AllocMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-alloccplxlist">ti_AllocCplxList</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-allocequ">ti_AllocEqu</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#ti-closeall">ti_CloseAll</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#kb-scan">kb_Scan</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#kb-scangroup">kb_ScanGroup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#kb-anykey">kb_AnyKey</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#kb-reset">kb_Reset</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="reference/c.html#lcddrvce-lcd-driver">lcddrvce — LCD driver</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#lcd-init">lcd_Init</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#lcd-wait">lcd_Wait</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#lcd-cleanup">lcd_Cleanup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#lcd-sendsizedcommandraw">lcd_SendSizedCommandRaw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#lcd-sendparamsraw">lcd_SendParamsRaw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#lcd-sendcommand">lcd_SendCommand</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#lcd-sendcommand1">lcd_SendCommand1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#lcd-sendcommand2">lcd_SendCommand2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#lcd-sendsizedcommandbytes">lcd_SendSizedCommandBytes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#lcd-sendsizedcommandwords">lcd_SendSizedCommandWords</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#lcd-setuniformgamma">lcd_SetUniformGamma</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#lcd-setdefaultgamma">lcd_SetDefaultGamma</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="reference/c.html#usbdrvce-usb-device-stack">usbdrvce — USB device stack</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-init">usb_Init</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-cleanup">usb_Cleanup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-polltransfers">usb_PollTransfers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-handleevents">usb_HandleEvents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-waitforevents">usb_WaitForEvents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-waitforinterrupt">usb_WaitForInterrupt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-refdevice">usb_RefDevice</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-unrefdevice">usb_UnrefDevice</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getdevicehub">usb_GetDeviceHub</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-setdevicedata">usb_SetDeviceData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getdevicedata">usb_GetDeviceData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getdeviceflags">usb_GetDeviceFlags</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-finddevice">usb_FindDevice</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-resetdevice">usb_ResetDevice</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-disabledevice">usb_DisableDevice</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getdeviceaddress">usb_GetDeviceAddress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getdevicespeed">usb_GetDeviceSpeed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getconfigurationdescriptortotallength">usb_GetConfigurationDescriptorTotalLength</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getdescriptor">usb_GetDescriptor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-setdescriptor">usb_SetDescriptor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getstringdescriptor">usb_GetStringDescriptor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-setstringdescriptor">usb_SetStringDescriptor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getconfiguration">usb_GetConfiguration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-setconfiguration">usb_SetConfiguration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getinterface">usb_GetInterface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-setinterface">usb_SetInterface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-setendpointhalt">usb_SetEndpointHalt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-clearendpointhalt">usb_ClearEndpointHalt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getdeviceendpoint">usb_GetDeviceEndpoint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getendpointdevice">usb_GetEndpointDevice</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-setendpointdata">usb_SetEndpointData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getendpointdata">usb_GetEndpointData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getendpointaddress">usb_GetEndpointAddress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getendpointtransfertype">usb_GetEndpointTransferType</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getendpointmaxpacketsize">usb_GetEndpointMaxPacketSize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getendpointinterval">usb_GetEndpointInterval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-setendpointflags">usb_SetEndpointFlags</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getendpointflags">usb_GetEndpointFlags</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getrole">usb_GetRole</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getframenumber">usb_GetFrameNumber</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-controltransfer">usb_ControlTransfer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-transfer">usb_Transfer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-schedulecontroltransfer">usb_ScheduleControlTransfer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-scheduletransfer">usb_ScheduleTransfer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-mstocycles">usb_MsToCycles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-stoptimer">usb_StopTimer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-starttimercycles">usb_StartTimerCycles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-repeattimercycles">usb_RepeatTimerCycles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getcyclecounter">usb_GetCycleCounter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#usb-getcounter">usb_GetCounter</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="reference/c.html#srldrvce-serial">srldrvce — serial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#srl-open">srl_Open</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#srl-close">srl_Close</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#srl-read">srl_Read</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#srl-write">srl_Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#srl-getcdcstandarddescriptors">srl_GetCDCStandardDescriptors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#srl-usbeventcallback">srl_UsbEventCallback</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="reference/c.html#msddrvce-mass-storage">msddrvce — mass storage</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#msd-open">msd_Open</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#msd-close">msd_Close</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#msd-reset">msd_Reset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#msd-info">msd_Info</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#msd-readasync">msd_ReadAsync</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#msd-writeasync">msd_WriteAsync</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#msd-read">msd_Read</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#msd-write">msd_Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#msd-findpartitions">msd_FindPartitions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="reference/c.html#fatdrvce-fat-filesystem">fatdrvce — FAT filesystem</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-open">fat_Open</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-close">fat_Close</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-opendir">fat_OpenDir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-readdir">fat_ReadDir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-closedir">fat_CloseDir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-getvolumelabel">fat_GetVolumeLabel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-create">fat_Create</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-delete">fat_Delete</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-setattrib">fat_SetAttrib</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-getattrib">fat_GetAttrib</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-openfile">fat_OpenFile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-setfilesize">fat_SetFileSize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-getfilesize">fat_GetFileSize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-setfileblockoffset">fat_SetFileBlockOffset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-getfileblockoffset">fat_GetFileBlockOffset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-readfile">fat_ReadFile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-writefile">fat_WriteFile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#fat-closefile">fat_CloseFile</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="reference/c.html#libload-shared-libraries">libload — shared libraries</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#libload-islibloaded">libload_IsLibLoaded</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="reference/c.html#ti-os-and-system">ti — OS and system</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#os-getcsc">os_GetCSC</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#os-homeup">os_HomeUp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#timer-set">timer_Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#timer-enable">timer_Enable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#timer-disable">timer_Disable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/c.html#delay">delay</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/ti-basic.html">TI-BASIC commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/ti-basic.html#common-commands">Common commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#if">If</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#while">While</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#pause">Pause</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#input">Input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#circle">Circle(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#text">Text(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#pxl-on">Pxl-On(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#pxl-off">Pxl-Off(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#pt-on">Pt-On(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#clrdraw">ClrDraw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#int">int(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#ipart">iPart(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#fpart">fPart(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#round">round(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#min">min(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#max">max(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#randint">randInt(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#sum">sum(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#mean">mean(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#length">length(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#sub">sub(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#instring">inString(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#expr">expr(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#dim">dim(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#fill">Fill(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#augment">augment(</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="reference/ti-basic.html#control">Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#is">IS&gt;(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#ans">Ans</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#pt-off">Pt-Off(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#textcolor">TextColor(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#sin">sin(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#rand">rand</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#seq">seq(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#tostring">toString(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#var-stats">1-Var Stats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#z-test">Z-Test(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#fnon">FnOn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#normal">Normal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#starttmr">startTmr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#npv">npv(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/ti-basic.html#archive">Archive</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/python.html">Python (py2ez80)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/python.html#built-ins">Built-ins</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#print">print</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#input">input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#int">int</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#float">float</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#str">str</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#range">range</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="reference/python.html#math">math</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#math-sqrt">math.sqrt</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="reference/python.html#random">random</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#random-seed">random.seed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#random-randint">random.randint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#random-random">random.random</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-init">graphics.init</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-color">graphics.color</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-set-rgb">graphics.set_rgb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-rect">graphics.rect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-circle">graphics.circle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-line">graphics.line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-text">graphics.text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-text-color">graphics.text_color</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="reference/python.html#graphics-sprites">graphics — sprites</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-sprite">graphics.sprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-draw">graphics.draw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-draw-t">graphics.draw_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-transparent">graphics.transparent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-scale">graphics.scale</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-scale-t">graphics.scale_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-flip-x">graphics.flip_x</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-flip-y">graphics.flip_y</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-rotate">graphics.rotate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-get-sprite">graphics.get_sprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-free">graphics.free</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-load">graphics.load</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#graphics-palette">graphics.palette</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="reference/python.html#ti-functions">TI functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/python.html#os-clrhome">os_ClrHome</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/assembly.html">eZ80 assembly</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/assembly.html#load-and-exchange">Load and exchange</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="reference/assembly.html#ld">ld</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/assembly.html#add">add</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/assembly.html#and">and</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/assembly.html#rlca">rlca</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/assembly.html#bit">bit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/assembly.html#jp">jp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/assembly.html#ldir">ldir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/assembly.html#in">in</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/assembly.html#nop">nop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/assembly.html#sis">.sis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/assembly.html#assume">assume</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/assembly.html#clrscrnfull">_ClrScrnFull</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference/assembly.html#vram">vRam</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="tide-json.html">The project file: tide.json</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tide-json.html#keys">Keys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tide-json.html#steps">Steps</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="settings.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shortcuts.html">Keyboard shortcuts</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Develop TIde itself</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="building.html">Developing TIde</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="building.html#get-the-source-running">Get the source running</a></li>
+<li class="toctree-l2"><a class="reference internal" href="building.html#find-the-code">Find the code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="building.html#check-a-change">Check a change</a></li>
+<li class="toctree-l2"><a class="reference internal" href="building.html#contribute-a-change">Contribute a change</a></li>
+<li class="toctree-l2"><a class="reference internal" href="building.html#build-and-release-notes">Build and release notes</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">Credits</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="credits.html#contributors">Contributors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="credits.html#built-into-tide">Built into TIde</a></li>
+<li class="toctree-l2"><a class="reference internal" href="credits.html#also">Also</a></li>
+<li class="toctree-l2"><a class="reference internal" href="credits.html#license">License</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #0f1f3f" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">TIde</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Contributing</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/XSamuraiCoder/TIde/blob/main/docs/contributing.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="contributing">
+<h1>Contributing<a class="headerlink" href="#contributing" title="Link to this heading"></a></h1>
+<p>Thanks for helping with TIde.</p>
+<ul class="simple">
+<li><p><strong>Bugs and ideas:</strong> open an <a class="reference external" href="https://github.com/XSamuraiCoder/TIde/issues">issue</a>. For a cable
+or calculator that doesn’t connect, say which ones.</p></li>
+<li><p><strong>Changes:</strong> work on <code class="docutils literal notranslate"><span class="pre">main</span></code> and push commits directly to it. Pushes build a nightly desktop
+release and publish the nightly web app; documentation changes also publish the docs site.</p></li>
+</ul>
+<p>Before pushing a change:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">npx</span> <span class="pre">tsc</span> <span class="pre">--noEmit</span></code> passes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">test</span> <span class="pre">--lib</span></code> passes in <code class="docutils literal notranslate"><span class="pre">src-tauri</span></code>.</p></li>
+<li><p>If it changes what TIde does, the README and these docs say so.</p></li>
+</ol>
+<p>TIde is free software under the GNU General Public License v3.0 or later; what you contribute is
+under it too.</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="building.html" class="btn btn-neutral float-left" title="Developing TIde" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="credits.html" class="btn btn-neutral float-right" title="Credits" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright TIde contributors, GPL-3.0-or-later.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,2360 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TI-BASIC commands &mdash; TIde 2.8.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/tide.css?v=3d9b667d" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.png"/>
+    <link rel="canonical" href="https://xsamuraicoder.github.io/TIde/docs/reference/ti-basic.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=69ff2ef9"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Python (py2ez80)" href="python.html" />
+    <link rel="prev" title="C functions" href="c.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #0f1f3f" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            TIde
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Use TIde</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#macos">macOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#windows">Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#linux">Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#android">Android</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#iphone-and-ipad">iPhone and iPad</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#opening-links">Opening links</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#updates-and-nightlies">Updates and nightlies</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting-started.html#your-first-ti-basic-program">Your first TI-BASIC program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting-started.html#opening-a-project">Opening a project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting-started.html#what-s-on-the-screen">What’s on the screen</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../languages.html">Languages</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../languages.html#ti-basic">TI-BASIC</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../calculator.html">The calculator panel</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../calculator.html#emulated-calculators">Emulated calculators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../calculator.html#calculator-images">Calculator images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../calculator.html#running-and-sending">Running and sending</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../calculator.html#the-keypad">The keypad</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../real-calculators.html">Real calculators</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../real-calculators.html#serial-cables">Serial cables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../real-calculators.html#the-ti-84-evo">The TI-84 Evo</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../web.html">The web version</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../web.html#installing-it-as-an-app">Installing it as an app</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../web.html#what-it-has">What it has</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../web.html#what-s-only-in-the-desktop-app">What’s only in the desktop app</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../phones.html">The Android and iPhone apps</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../phones.html#what-s-different">What’s different</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../phones.html#what-it-builds">What it builds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../phones.html#updates">Updates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../phones.html#limits">Limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../phones.html#jit">JIT</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../using-extensions.html">Using extensions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../using-extensions.html#the-extensions-view">The Extensions view</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../using-extensions.html#installing">Installing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../using-extensions.html#the-published-ones">The published ones</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Make extensions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../extensions.html">Extension development guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../extensions.html#create-a-project">Create a project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extensions.html#contribute-editor-features">Contribute editor features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extensions.html#add-a-theme">Add a theme</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extensions.html#add-dynamic-completions">Add dynamic completions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extensions.html#add-hover-help-and-diagnostics">Add hover help and diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extensions.html#add-javascript-behavior">Add JavaScript behavior</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extensions.html#extension-api">Extension API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extensions.html#build-a-tool">Build a tool</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extensions.html#test-and-package">Test and package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extensions.html#troubleshoot-common-issues">Troubleshoot common issues</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../publishing.html">Publishing an extension</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../publishing.html#get-it-ready">Get it ready</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../publishing.html#a-github-token">A GitHub token</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../publishing.html#send-it">Send it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../publishing.html#updating">Updating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../publishing.html#rules">Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../publishing.html#with-cli-mjs">With cli.mjs</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="c.html">C functions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="c.html#graphx-graphics">graphx — graphics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-begin">gfx_Begin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-end">gfx_End</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-allocsprite">gfx_AllocSprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-tilemap">gfx_Tilemap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-tilemap-noclip">gfx_Tilemap_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-transparenttilemap">gfx_TransparentTilemap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-transparenttilemap-noclip">gfx_TransparentTilemap_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-tileptr">gfx_TilePtr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-tileptrmapped">gfx_TilePtrMapped</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-setcolor">gfx_SetColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-settransparentcolor">gfx_SetTransparentColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-setdefaultpalette">gfx_SetDefaultPalette</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-setpalette">gfx_SetPalette</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-fillscreen">gfx_FillScreen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-zeroscreen">gfx_ZeroScreen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-setpixel">gfx_SetPixel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-getpixel">gfx_GetPixel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-line">gfx_Line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-line-noclip">gfx_Line_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-horizline">gfx_HorizLine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-horizline-noclip">gfx_HorizLine_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-vertline">gfx_VertLine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-vertline-noclip">gfx_VertLine_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-rectangle">gfx_Rectangle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-rectangle-noclip">gfx_Rectangle_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-fillrectangle">gfx_FillRectangle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-fillrectangle-noclip">gfx_FillRectangle_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-circle">gfx_Circle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-fillcircle">gfx_FillCircle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-fillcircle-noclip">gfx_FillCircle_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-fillellipse-noclip">gfx_FillEllipse_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-fillellipse">gfx_FillEllipse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-ellipse-noclip">gfx_Ellipse_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-ellipse">gfx_Ellipse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-polygon">gfx_Polygon</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-polygon-noclip">gfx_Polygon_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-filltriangle">gfx_FillTriangle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-filltriangle-noclip">gfx_FillTriangle_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-setdraw">gfx_SetDraw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-getdraw">gfx_GetDraw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-swapdraw">gfx_SwapDraw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-wait">gfx_Wait</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-blit">gfx_Blit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-blitlines">gfx_BlitLines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-blitrectangle">gfx_BlitRectangle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-copyrectangle">gfx_CopyRectangle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-settextscale">gfx_SetTextScale</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-printchar">gfx_PrintChar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-printint">gfx_PrintInt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-printuint">gfx_PrintUInt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-printstring">gfx_PrintString</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-printstringxy">gfx_PrintStringXY</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-gettextx">gfx_GetTextX</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-settextconfig">gfx_SetTextConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-settextfgcolor">gfx_SetTextFGColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-settextbgcolor">gfx_SetTextBGColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-settexttransparentcolor">gfx_SetTextTransparentColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-sprite">gfx_Sprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-sprite-noclip">gfx_Sprite_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-transparentsprite">gfx_TransparentSprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-transparentsprite-noclip">gfx_TransparentSprite_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-getsprite">gfx_GetSprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-scaledsprite-noclip">gfx_ScaledSprite_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-scaledtransparentsprite-noclip">gfx_ScaledTransparentSprite_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-rotatedscaledtransparentsprite-noclip">gfx_RotatedScaledTransparentSprite_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-rotatedscaledsprite-noclip">gfx_RotatedScaledSprite_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-rotatedscaledtransparentsprite">gfx_RotatedScaledTransparentSprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-rotatedscaledsprite">gfx_RotatedScaledSprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-flipspritex">gfx_FlipSpriteX</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-flipspritey">gfx_FlipSpriteY</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-rotatespritec">gfx_RotateSpriteC</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-rotatespritecc">gfx_RotateSpriteCC</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-rotatespritehalf">gfx_RotateSpriteHalf</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-scalesprite">gfx_ScaleSprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-rotatescalesprite">gfx_RotateScaleSprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-getspritechar">gfx_GetSpriteChar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-setfontdata">gfx_SetFontData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-setchardata">gfx_SetCharData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-setfontspacing">gfx_SetFontSpacing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-setfontheight">gfx_SetFontHeight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-setmonospacefont">gfx_SetMonospaceFont</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-getstringwidth">gfx_GetStringWidth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-getcharwidth">gfx_GetCharWidth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-setclipregion">gfx_SetClipRegion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-getclipregion">gfx_GetClipRegion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-shiftdown">gfx_ShiftDown</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-shiftup">gfx_ShiftUp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-shiftleft">gfx_ShiftLeft</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-shiftright">gfx_ShiftRight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-lighten">gfx_Lighten</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-darken">gfx_Darken</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-floodfill">gfx_FloodFill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-rletsprite">gfx_RLETSprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-rletsprite-noclip">gfx_RLETSprite_NoClip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-convertfromrletsprite">gfx_ConvertFromRLETSprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-converttorletsprite">gfx_ConvertToRLETSprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#gfx-converttonewrletsprite">gfx_ConvertToNewRLETSprite</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="c.html#fontlibc-custom-fonts">fontlibc — custom fonts</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-setwindowfullscreen">fontlib_SetWindowFullScreen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-setwindow">fontlib_SetWindow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-getwindowxmin">fontlib_GetWindowXMin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-getwindowymin">fontlib_GetWindowYMin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-getwindowwidth">fontlib_GetWindowWidth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-getwindowheight">fontlib_GetWindowHeight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-setcursorposition">fontlib_SetCursorPosition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-getcursorx">fontlib_GetCursorX</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-getcursory">fontlib_GetCursorY</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-shiftcursorposition">fontlib_ShiftCursorPosition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-homeup">fontlib_HomeUp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-home">fontlib_Home</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-setfont">fontlib_SetFont</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-loadfont">fontlib_LoadFont</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-setforegroundcolor">fontlib_SetForegroundColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-setbackgroundcolor">fontlib_SetBackgroundColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-setcolors">fontlib_SetColors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-getforegroundcolor">fontlib_GetForegroundColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-getbackgroundcolor">fontlib_GetBackgroundColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-settransparency">fontlib_SetTransparency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-gettransparency">fontlib_GetTransparency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-setlinespacing">fontlib_SetLineSpacing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-getspaceabove">fontlib_GetSpaceAbove</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-getspacebelow">fontlib_GetSpaceBelow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-setitalicspacingadjustment">fontlib_SetItalicSpacingAdjustment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-getitalicspacingadjustment">fontlib_GetItalicSpacingAdjustment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-getcurrentfontheight">fontlib_GetCurrentFontHeight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-validatecodepoint">fontlib_ValidateCodePoint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-gettotalglyphs">fontlib_GetTotalGlyphs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-getfirstglyph">fontlib_GetFirstGlyph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-setnewlinecode">fontlib_SetNewlineCode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-getnewlinecode">fontlib_GetNewlineCode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-setalternatestopcode">fontlib_SetAlternateStopCode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-getalternatestopcode">fontlib_GetAlternateStopCode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-setfirstprintablecodepoint">fontlib_SetFirstPrintableCodePoint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-getfirstprintablecodepoint">fontlib_GetFirstPrintableCodePoint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-setdrawintcodepoints">fontlib_SetDrawIntCodePoints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-getdrawintminus">fontlib_GetDrawIntMinus</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-getdrawintzero">fontlib_GetDrawIntZero</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-getglyphwidth">fontlib_GetGlyphWidth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-getstringwidth">fontlib_GetStringWidth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-getstringwidthl">fontlib_GetStringWidthL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-getlastcharacterread">fontlib_GetLastCharacterRead</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-getcharactersremaining">fontlib_GetCharactersRemaining</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-drawglyph">fontlib_DrawGlyph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-drawstring">fontlib_DrawString</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-drawstringl">fontlib_DrawStringL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-drawint">fontlib_DrawInt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-drawuint">fontlib_DrawUInt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-cleareol">fontlib_ClearEOL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-clearwindow">fontlib_ClearWindow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-newline">fontlib_Newline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-setnewlineoptions">fontlib_SetNewlineOptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-getnewlineoptions">fontlib_GetNewlineOptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-scrollwindowdown">fontlib_ScrollWindowDown</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-scrollwindowup">fontlib_ScrollWindowUp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-getfontpackname">fontlib_GetFontPackName</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-getfontbyindexraw">fontlib_GetFontByIndexRaw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-getfontbyindex">fontlib_GetFontByIndex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-getfontbystyleraw">fontlib_GetFontByStyleRaw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fontlib-getfontbystyle">fontlib_GetFontByStyle</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="c.html#fileioc-files-and-variables">fileioc — files and variables</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-open">ti_Open</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-openvar">ti_OpenVar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-close">ti_Close</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-detect">ti_Detect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-detectvar">ti_DetectVar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-detectany">ti_DetectAny</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-write">ti_Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-read">ti_Read</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-putc">ti_PutC</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-getc">ti_GetC</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-seek">ti_Seek</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-rewind">ti_Rewind</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-tell">ti_Tell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-getsize">ti_GetSize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-resize">ti_Resize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-isarchived">ti_IsArchived</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-setarchivestatus">ti_SetArchiveStatus</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-delete">ti_Delete</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-deletevar">ti_DeleteVar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-gettokenstring">ti_GetTokenString</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-getdataptr">ti_GetDataPtr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-getvatptr">ti_GetVATPtr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-getname">ti_GetName</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-rename">ti_Rename</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-renamevar">ti_RenameVar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-setvar">ti_SetVar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-stovar">ti_StoVar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-rclvar">ti_RclVar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-archivehasroom">ti_ArchiveHasRoom</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-archivehasroomvar">ti_ArchiveHasRoomVar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-setgcbehavior">ti_SetGCBehavior</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-allocstring">ti_AllocString</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-alloclist">ti_AllocList</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-allocmatrix">ti_AllocMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-alloccplxlist">ti_AllocCplxList</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-allocequ">ti_AllocEqu</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#ti-closeall">ti_CloseAll</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#kb-scan">kb_Scan</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#kb-scangroup">kb_ScanGroup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#kb-anykey">kb_AnyKey</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#kb-reset">kb_Reset</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="c.html#lcddrvce-lcd-driver">lcddrvce — LCD driver</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="c.html#lcd-init">lcd_Init</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#lcd-wait">lcd_Wait</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#lcd-cleanup">lcd_Cleanup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#lcd-sendsizedcommandraw">lcd_SendSizedCommandRaw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#lcd-sendparamsraw">lcd_SendParamsRaw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#lcd-sendcommand">lcd_SendCommand</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#lcd-sendcommand1">lcd_SendCommand1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#lcd-sendcommand2">lcd_SendCommand2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#lcd-sendsizedcommandbytes">lcd_SendSizedCommandBytes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#lcd-sendsizedcommandwords">lcd_SendSizedCommandWords</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#lcd-setuniformgamma">lcd_SetUniformGamma</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#lcd-setdefaultgamma">lcd_SetDefaultGamma</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="c.html#usbdrvce-usb-device-stack">usbdrvce — USB device stack</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-init">usb_Init</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-cleanup">usb_Cleanup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-polltransfers">usb_PollTransfers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-handleevents">usb_HandleEvents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-waitforevents">usb_WaitForEvents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-waitforinterrupt">usb_WaitForInterrupt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-refdevice">usb_RefDevice</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-unrefdevice">usb_UnrefDevice</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-getdevicehub">usb_GetDeviceHub</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-setdevicedata">usb_SetDeviceData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-getdevicedata">usb_GetDeviceData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-getdeviceflags">usb_GetDeviceFlags</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-finddevice">usb_FindDevice</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-resetdevice">usb_ResetDevice</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-disabledevice">usb_DisableDevice</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-getdeviceaddress">usb_GetDeviceAddress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-getdevicespeed">usb_GetDeviceSpeed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-getconfigurationdescriptortotallength">usb_GetConfigurationDescriptorTotalLength</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-getdescriptor">usb_GetDescriptor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-setdescriptor">usb_SetDescriptor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-getstringdescriptor">usb_GetStringDescriptor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-setstringdescriptor">usb_SetStringDescriptor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-getconfiguration">usb_GetConfiguration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-setconfiguration">usb_SetConfiguration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-getinterface">usb_GetInterface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-setinterface">usb_SetInterface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-setendpointhalt">usb_SetEndpointHalt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-clearendpointhalt">usb_ClearEndpointHalt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-getdeviceendpoint">usb_GetDeviceEndpoint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-getendpointdevice">usb_GetEndpointDevice</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-setendpointdata">usb_SetEndpointData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-getendpointdata">usb_GetEndpointData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-getendpointaddress">usb_GetEndpointAddress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-getendpointtransfertype">usb_GetEndpointTransferType</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-getendpointmaxpacketsize">usb_GetEndpointMaxPacketSize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-getendpointinterval">usb_GetEndpointInterval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-setendpointflags">usb_SetEndpointFlags</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-getendpointflags">usb_GetEndpointFlags</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-getrole">usb_GetRole</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-getframenumber">usb_GetFrameNumber</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-controltransfer">usb_ControlTransfer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-transfer">usb_Transfer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-schedulecontroltransfer">usb_ScheduleControlTransfer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-scheduletransfer">usb_ScheduleTransfer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-mstocycles">usb_MsToCycles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-stoptimer">usb_StopTimer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-starttimercycles">usb_StartTimerCycles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-repeattimercycles">usb_RepeatTimerCycles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-getcyclecounter">usb_GetCycleCounter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#usb-getcounter">usb_GetCounter</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="c.html#srldrvce-serial">srldrvce — serial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="c.html#srl-open">srl_Open</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#srl-close">srl_Close</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#srl-read">srl_Read</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#srl-write">srl_Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#srl-getcdcstandarddescriptors">srl_GetCDCStandardDescriptors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#srl-usbeventcallback">srl_UsbEventCallback</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="c.html#msddrvce-mass-storage">msddrvce — mass storage</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="c.html#msd-open">msd_Open</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#msd-close">msd_Close</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#msd-reset">msd_Reset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#msd-info">msd_Info</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#msd-readasync">msd_ReadAsync</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#msd-writeasync">msd_WriteAsync</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#msd-read">msd_Read</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#msd-write">msd_Write</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#msd-findpartitions">msd_FindPartitions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="c.html#fatdrvce-fat-filesystem">fatdrvce — FAT filesystem</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fat-open">fat_Open</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fat-close">fat_Close</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fat-opendir">fat_OpenDir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fat-readdir">fat_ReadDir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fat-closedir">fat_CloseDir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fat-getvolumelabel">fat_GetVolumeLabel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fat-create">fat_Create</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fat-delete">fat_Delete</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fat-setattrib">fat_SetAttrib</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fat-getattrib">fat_GetAttrib</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fat-openfile">fat_OpenFile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fat-setfilesize">fat_SetFileSize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fat-getfilesize">fat_GetFileSize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fat-setfileblockoffset">fat_SetFileBlockOffset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fat-getfileblockoffset">fat_GetFileBlockOffset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fat-readfile">fat_ReadFile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fat-writefile">fat_WriteFile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#fat-closefile">fat_CloseFile</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="c.html#libload-shared-libraries">libload — shared libraries</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="c.html#libload-islibloaded">libload_IsLibLoaded</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="c.html#ti-os-and-system">ti — OS and system</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="c.html#os-getcsc">os_GetCSC</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#os-homeup">os_HomeUp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#timer-set">timer_Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#timer-enable">timer_Enable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#timer-disable">timer_Disable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c.html#delay">delay</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">TI-BASIC commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#common-commands">Common commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#if">If</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#while">While</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pause">Pause</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#input">Input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#circle">Circle(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#text">Text(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pxl-on">Pxl-On(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pxl-off">Pxl-Off(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pt-on">Pt-On(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#clrdraw">ClrDraw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#int">int(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ipart">iPart(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#fpart">fPart(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#round">round(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#min">min(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#max">max(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#randint">randInt(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sum">sum(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mean">mean(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#length">length(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sub">sub(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#instring">inString(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#expr">expr(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dim">dim(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#fill">Fill(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#augment">augment(</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#control">Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#is">IS&gt;(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ans">Ans</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pt-off">Pt-Off(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#textcolor">TextColor(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sin">sin(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rand">rand</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#seq">seq(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tostring">toString(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#var-stats">1-Var Stats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#z-test">Z-Test(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#fnon">FnOn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#normal">Normal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#starttmr">startTmr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#npv">npv(</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#archive">Archive</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python (py2ez80)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="python.html#built-ins">Built-ins</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="python.html#print">print</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html#input">input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html#int">int</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html#float">float</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html#str">str</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html#range">range</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="python.html#math">math</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="python.html#math-sqrt">math.sqrt</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="python.html#random">random</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="python.html#random-seed">random.seed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html#random-randint">random.randint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html#random-random">random.random</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html#graphics-init">graphics.init</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html#graphics-color">graphics.color</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html#graphics-set-rgb">graphics.set_rgb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html#graphics-rect">graphics.rect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html#graphics-circle">graphics.circle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html#graphics-line">graphics.line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html#graphics-text">graphics.text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html#graphics-text-color">graphics.text_color</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="python.html#graphics-sprites">graphics — sprites</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="python.html#graphics-sprite">graphics.sprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html#graphics-draw">graphics.draw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html#graphics-draw-t">graphics.draw_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html#graphics-transparent">graphics.transparent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html#graphics-scale">graphics.scale</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html#graphics-scale-t">graphics.scale_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html#graphics-flip-x">graphics.flip_x</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html#graphics-flip-y">graphics.flip_y</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html#graphics-rotate">graphics.rotate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html#graphics-get-sprite">graphics.get_sprite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html#graphics-free">graphics.free</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html#graphics-load">graphics.load</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python.html#graphics-palette">graphics.palette</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="python.html#ti-functions">TI functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="python.html#os-clrhome">os_ClrHome</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="assembly.html">eZ80 assembly</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="assembly.html#load-and-exchange">Load and exchange</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="assembly.html#ld">ld</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly.html#add">add</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly.html#and">and</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly.html#rlca">rlca</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly.html#bit">bit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly.html#jp">jp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly.html#ldir">ldir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly.html#in">in</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly.html#nop">nop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly.html#sis">.sis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly.html#assume">assume</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly.html#clrscrnfull">_ClrScrnFull</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly.html#vram">vRam</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../tide-json.html">The project file: tide.json</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tide-json.html#keys">Keys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tide-json.html#steps">Steps</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../settings.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../shortcuts.html">Keyboard shortcuts</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Develop TIde itself</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../building.html">Developing TIde</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../building.html#get-the-source-running">Get the source running</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../building.html#find-the-code">Find the code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../building.html#check-a-change">Check a change</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../building.html#contribute-a-change">Contribute a change</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../building.html#build-and-release-notes">Build and release notes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../credits.html">Credits</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../credits.html#contributors">Contributors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../credits.html#built-into-tide">Built into TIde</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../credits.html#also">Also</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../credits.html#license">License</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #0f1f3f" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">TIde</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">TI-BASIC commands</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/XSamuraiCoder/TIde/blob/main/docs/reference/ti-basic.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ti-basic-commands">
+<h1>TI-BASIC commands<a class="headerlink" href="#ti-basic-commands" title="Link to this heading"></a></h1>
+<p>Every command TIde knows, with its form and what it does. This page is generated from the editor’s own help (<code class="docutils literal notranslate"><span class="pre">scripts/gen-reference.mjs</span></code>).</p>
+<nav class="contents local" id="sections">
+<p class="topic-title">Sections</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#common-commands" id="id1">Common commands</a></p></li>
+<li><p><a class="reference internal" href="#control" id="id2">Control</a></p></li>
+</ul>
+</nav>
+<section id="common-commands">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">Common commands</a><a class="headerlink" href="#common-commands" title="Link to this heading"></a></h2>
+<section id="if">
+<h3>If<a class="headerlink" href="#if" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>If
+</pre></div>
+</div>
+<p>Runs the next statement only when the condition is true. Followed by Then, it runs a block up to End.
+Then
+~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Then
+</pre></div>
+</div>
+<p>Opens a block after If. Close it with End.
+Else
+~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Else
+</pre></div>
+</div>
+<p>Runs the other half of an If … Then block.
+For(
+~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>For(variable,start,end,[step])
+</pre></div>
+</div>
+<p>Counts the variable from start to end, running the loop body each time. Close with End.
+<strong>Parameters</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">variable</span></code>: Loop counter</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">start</span></code>: First value</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">end</span></code>: Last value</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">step</span></code>: (optional) Amount added each time (default 1)</p></li>
+</ul>
+</section>
+<section id="while">
+<h3>While<a class="headerlink" href="#while" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>While
+</pre></div>
+</div>
+<p>Repeats the block while the condition is true. Close with End.
+Repeat
+~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Repeat
+</pre></div>
+</div>
+<p>Repeats the block until the condition is true. Always runs once. Close with End.
+End
+~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>End
+</pre></div>
+</div>
+<p>Closes a Then, For, While, or Repeat block.
+Lbl
+~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Lbl
+</pre></div>
+</div>
+<p>Names a spot that Goto and Menu( can jump to. Labels are 1–2 characters.
+Goto
+~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Goto
+</pre></div>
+</div>
+<p>Jumps to a Lbl in the same program.
+Menu(
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Menu(title,text,label,…)
+</pre></div>
+</div>
+<p>Shows a menu and jumps to the label of the chosen item.
+<strong>Parameters</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">title</span></code>: Menu heading</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">text</span></code>: Item text</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">label</span></code>: Lbl to jump to</p></li>
+</ul>
+</section>
+<section id="pause">
+<h3>Pause<a class="headerlink" href="#pause" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Pause
+</pre></div>
+</div>
+<p>Waits for Enter. With a value, shows it first.
+Return
+~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Return
+</pre></div>
+</div>
+<p>Leaves this program and goes back to the caller.
+Stop
+~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Stop
+</pre></div>
+</div>
+<p>Ends this program and any program that called it.
+DelVar
+~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DelVar
+</pre></div>
+</div>
+<p>Deletes a variable to free memory.
+Disp
+~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Disp
+</pre></div>
+</div>
+<p>Prints values on the home screen, one per line.
+Output(
+~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Output(row,column,value)
+</pre></div>
+</div>
+<p>Prints at a position on the home screen.
+<strong>Parameters</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">row</span></code>: 1–10 on CE, 1–8 on Plus</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">column</span></code>: 1–26 on CE, 1–16 on Plus</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">value</span></code>: Text or number</p></li>
+</ul>
+</section>
+<section id="input">
+<h3>Input<a class="headerlink" href="#input" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Input
+</pre></div>
+</div>
+<p>Asks for a value and stores it in the variable.
+Prompt
+~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Prompt
+</pre></div>
+</div>
+<p>Asks for each listed variable, one at a time.
+ClrHome
+~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ClrHome
+</pre></div>
+</div>
+<p>Clears the home screen.
+getKey
+~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>getKey
+</pre></div>
+</div>
+<p>The code of the key pressed, or 0 if none.
+DispGraph
+~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DispGraph
+</pre></div>
+</div>
+<p>Shows the graph screen.
+Line(
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Line(x1,y1,x2,y2,[erase])
+</pre></div>
+</div>
+<p>Draws a line between two points.
+<strong>Parameters</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">x1</span></code>: Start x</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">y1</span></code>: Start y</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">x2</span></code>: End x</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">y2</span></code>: End y</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">erase</span></code>: (optional) 0 erases the line</p></li>
+</ul>
+</section>
+<section id="circle">
+<h3>Circle(<a class="headerlink" href="#circle" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Circle(x,y,radius)
+</pre></div>
+</div>
+<p>Draws a circle.
+<strong>Parameters</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">x</span></code>: Center x</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">y</span></code>: Center y</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">radius</span></code>: Radius</p></li>
+</ul>
+</section>
+<section id="text">
+<h3>Text(<a class="headerlink" href="#text" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Text(row,column,text)
+</pre></div>
+</div>
+<p>Draws text at a pixel position.
+<strong>Parameters</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">row</span></code>: Pixel row</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">column</span></code>: Pixel column</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">text</span></code>: Text or number</p></li>
+</ul>
+</section>
+<section id="pxl-on">
+<h3>Pxl-On(<a class="headerlink" href="#pxl-on" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Pxl-On(row,column)
+</pre></div>
+</div>
+<p>Turns a pixel on.
+<strong>Parameters</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">row</span></code>: Pixel row</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">column</span></code>: Pixel column</p></li>
+</ul>
+</section>
+<section id="pxl-off">
+<h3>Pxl-Off(<a class="headerlink" href="#pxl-off" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Pxl-Off(row,column)
+</pre></div>
+</div>
+<p>Turns a pixel off.
+<strong>Parameters</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">row</span></code>: Pixel row</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">column</span></code>: Pixel column</p></li>
+</ul>
+</section>
+<section id="pt-on">
+<h3>Pt-On(<a class="headerlink" href="#pt-on" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Pt-On(x,y,[mark])
+</pre></div>
+</div>
+<p>Plots a point in graph coordinates.
+<strong>Parameters</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">x</span></code>: X</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">y</span></code>: Y</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mark</span></code>: (optional) 1 dot, 2 box, 3 cross</p></li>
+</ul>
+</section>
+<section id="clrdraw">
+<h3>ClrDraw<a class="headerlink" href="#clrdraw" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ClrDraw
+</pre></div>
+</div>
+<p>Clears the graph screen.
+abs(
+~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>abs(value)
+</pre></div>
+</div>
+<p>Absolute value.
+<strong>Parameters</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">value</span></code>: Number</p></li>
+</ul>
+</section>
+<section id="int">
+<h3>int(<a class="headerlink" href="#int" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>int(value)
+</pre></div>
+</div>
+<p>Rounds down to a whole number.
+<strong>Parameters</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">value</span></code>: Number</p></li>
+</ul>
+</section>
+<section id="ipart">
+<h3>iPart(<a class="headerlink" href="#ipart" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>iPart(value)
+</pre></div>
+</div>
+<p>Drops the fractional part.
+<strong>Parameters</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">value</span></code>: Number</p></li>
+</ul>
+</section>
+<section id="fpart">
+<h3>fPart(<a class="headerlink" href="#fpart" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>fPart(value)
+</pre></div>
+</div>
+<p>Keeps only the fractional part.
+<strong>Parameters</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">value</span></code>: Number</p></li>
+</ul>
+</section>
+<section id="round">
+<h3>round(<a class="headerlink" href="#round" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>round(value,[digits])
+</pre></div>
+</div>
+<p>Rounds to a number of decimal places.
+<strong>Parameters</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">value</span></code>: Number</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">digits</span></code>: (optional) Decimal places (default 9)</p></li>
+</ul>
+</section>
+<section id="min">
+<h3>min(<a class="headerlink" href="#min" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>min(a,b)
+</pre></div>
+</div>
+<p>The smaller of two values.
+<strong>Parameters</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">a</span></code>: First value</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">b</span></code>: Second value</p></li>
+</ul>
+</section>
+<section id="max">
+<h3>max(<a class="headerlink" href="#max" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>max(a,b)
+</pre></div>
+</div>
+<p>The larger of two values.
+<strong>Parameters</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">a</span></code>: First value</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">b</span></code>: Second value</p></li>
+</ul>
+</section>
+<section id="randint">
+<h3>randInt(<a class="headerlink" href="#randint" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>randInt(lower,upper,[count])
+</pre></div>
+</div>
+<p>A random whole number between two limits, inclusive.
+<strong>Parameters</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">lower</span></code>: Lowest</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">upper</span></code>: Highest</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">count</span></code>: (optional) How many numbers</p></li>
+</ul>
+</section>
+<section id="sum">
+<h3>sum(<a class="headerlink" href="#sum" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sum(list,[start],[end])
+</pre></div>
+</div>
+<p>Adds up the items of a list.
+<strong>Parameters</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">list</span></code>: List</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">start</span></code>: (optional) First item</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">end</span></code>: (optional) Last item</p></li>
+</ul>
+</section>
+<section id="mean">
+<h3>mean(<a class="headerlink" href="#mean" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>mean(list)
+</pre></div>
+</div>
+<p>Average of a list.
+<strong>Parameters</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">list</span></code>: List</p></li>
+</ul>
+</section>
+<section id="length">
+<h3>length(<a class="headerlink" href="#length" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>length(string)
+</pre></div>
+</div>
+<p>Number of characters in a string.
+<strong>Parameters</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">string</span></code>: String</p></li>
+</ul>
+</section>
+<section id="sub">
+<h3>sub(<a class="headerlink" href="#sub" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sub(string,start,length)
+</pre></div>
+</div>
+<p>Part of a string.
+<strong>Parameters</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">string</span></code>: String</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">start</span></code>: First character (1 is the first)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">length</span></code>: Characters to take</p></li>
+</ul>
+</section>
+<section id="instring">
+<h3>inString(<a class="headerlink" href="#instring" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>inString(string,find,[start])
+</pre></div>
+</div>
+<p>Position of a substring, or 0 if absent.
+<strong>Parameters</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">string</span></code>: String to search</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">find</span></code>: Substring</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">start</span></code>: (optional) Where to begin</p></li>
+</ul>
+</section>
+<section id="expr">
+<h3>expr(<a class="headerlink" href="#expr" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>expr(string)
+</pre></div>
+</div>
+<p>Evaluates a string as an expression.
+<strong>Parameters</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">string</span></code>: Expression text</p></li>
+</ul>
+</section>
+<section id="dim">
+<h3>dim(<a class="headerlink" href="#dim" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>dim(list)
+</pre></div>
+</div>
+<p>Size of a list or matrix.
+<strong>Parameters</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">list</span></code>: List or matrix</p></li>
+</ul>
+</section>
+<section id="fill">
+<h3>Fill(<a class="headerlink" href="#fill" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Fill(value,list)
+</pre></div>
+</div>
+<p>Sets every item of a list to one value.
+<strong>Parameters</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">value</span></code>: Value</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">list</span></code>: List</p></li>
+</ul>
+</section>
+<section id="augment">
+<h3>augment(<a class="headerlink" href="#augment" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>augment(a,b)
+</pre></div>
+</div>
+<p>Joins two lists or matrices.
+<strong>Parameters</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">a</span></code>: First</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">b</span></code>: Second</p></li>
+</ul>
+</section>
+</section>
+<section id="control">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Control</a><a class="headerlink" href="#control" title="Link to this heading"></a></h2>
+<section id="is">
+<h3>IS&gt;(<a class="headerlink" href="#is" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>IS&gt;(variable,value)
+</pre></div>
+</div>
+<p>Adds 1 to the variable, then skips the next line if the result is greater than the value.
+DS&lt;(
+~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DS&lt;(variable,value)
+</pre></div>
+</div>
+<p>Subtracts 1 from the variable, then skips the next line if the result is less than the value.
+Wait
+~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Wait seconds
+</pre></div>
+</div>
+<p>Pauses for the given number of seconds (decimals allowed). CE only, OS 5.5 and later.
+prgm
+~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>prgmNAME
+</pre></div>
+</div>
+<p>Runs another program, then continues here when it returns.
+Screen and input
+—————-</p>
+</section>
+<section id="ans">
+<h3>Ans<a class="headerlink" href="#ans" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Ans
+</pre></div>
+</div>
+<p>The result of the last expression evaluated. Faster than a variable and needs no storing.
+Get(
+~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Get(variable)
+</pre></div>
+</div>
+<p>Reads a variable from a connected CBL or CBR data logger.
+Send(
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Send(variable)
+</pre></div>
+</div>
+<p>Sends a variable to a connected CBL or CBR data logger.
+GetCalc(
+~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>GetCalc(variable[,port])
+</pre></div>
+</div>
+<p>Copies a variable from a calculator connected by cable.
+DispTable
+~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DispTable
+</pre></div>
+</div>
+<p>Shows the table screen.
+ClrTable
+~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ClrTable
+</pre></div>
+</div>
+<p>Clears the table screen.
+Drawing
+——-</p>
+</section>
+<section id="pt-off">
+<h3>Pt-Off(<a class="headerlink" href="#pt-off" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Pt-Off(x,y[,mark])
+</pre></div>
+</div>
+<p>Erases a point in graph coordinates. Mark: 1 dot, 2 box, 3 cross.
+Pt-Change(
+~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Pt-Change(x,y)
+</pre></div>
+</div>
+<p>Toggles a point in graph coordinates.
+Pxl-Change(
+~~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Pxl-Change(row,column)
+</pre></div>
+</div>
+<p>Toggles a pixel.
+pxl-Test(
+~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>pxl-Test(row,column)
+</pre></div>
+</div>
+<p>1 if the pixel is on, 0 if it is off.
+Horizontal
+~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Horizontal y
+</pre></div>
+</div>
+<p>Draws a horizontal line across the graph at y.
+Vertical
+~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Vertical x
+</pre></div>
+</div>
+<p>Draws a vertical line across the graph at x.
+Tangent(
+~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Tangent(expression,x)
+</pre></div>
+</div>
+<p>Draws the tangent line to an expression at x.
+DrawF
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DrawF expression
+</pre></div>
+</div>
+<p>Draws a function of X on the graph without storing it in Y=.
+DrawInv
+~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DrawInv expression
+</pre></div>
+</div>
+<p>Draws the inverse of a function of X.
+Shade(
+~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Shade(lower,upper[,xleft,xright,pattern,resolution])
+</pre></div>
+</div>
+<p>Shades the area between two functions of X.
+StorePic
+~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>StorePic n
+</pre></div>
+</div>
+<p>Saves the graph screen to picture n (0–9).
+RecallPic
+~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>RecallPic n
+</pre></div>
+</div>
+<p>Draws picture n over the graph screen.
+StoreGDB
+~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>StoreGDB n
+</pre></div>
+</div>
+<p>Saves the graph settings and functions to graph database n (0–9).
+RecallGDB
+~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>RecallGDB n
+</pre></div>
+</div>
+<p>Restores graph database n.
+Color
+—–</p>
+</section>
+<section id="textcolor">
+<h3>TextColor(<a class="headerlink" href="#textcolor" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>TextColor(color)
+</pre></div>
+</div>
+<p>Sets the color of Text( on the graph screen. Colors are 10–24 or names like BLUE. CE only.
+GraphColor(
+~~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>GraphColor(function#,color)
+</pre></div>
+</div>
+<p>Sets the color of a Y= function. CE only.
+BackgroundOn
+~~~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>BackgroundOn color
+</pre></div>
+</div>
+<p>Fills the graph background with a color or an image (Image1–Image0). CE only.
+BorderColor
+~~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>BorderColor n
+</pre></div>
+</div>
+<p>Sets the color of the border around the graph (1–4). CE only.
+GridLine
+~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>GridLine
+</pre></div>
+</div>
+<p>Draws the graph grid as lines. CE only.
+GridDot
+~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>GridDot
+</pre></div>
+</div>
+<p>Draws the graph grid as dots. CE only.
+Math
+—-</p>
+</section>
+<section id="sin">
+<h3>sin(<a class="headerlink" href="#sin" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sin(angle)
+</pre></div>
+</div>
+<p>Sine of an angle, in the current angle mode.
+cos(
+~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>cos(angle)
+</pre></div>
+</div>
+<p>Cosine of an angle, in the current angle mode.
+tan(
+~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>tan(angle)
+</pre></div>
+</div>
+<p>Tangent of an angle, in the current angle mode.
+asin(
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sin⁻¹(value)
+</pre></div>
+</div>
+<p>Inverse sine (arcsine).
+acos(
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>cos⁻¹(value)
+</pre></div>
+</div>
+<p>Inverse cosine (arccosine).
+atan(
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>tan⁻¹(value)
+</pre></div>
+</div>
+<p>Inverse tangent (arctangent).
+sinh(
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sinh(value)
+</pre></div>
+</div>
+<p>Hyperbolic sine.
+cosh(
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>cosh(value)
+</pre></div>
+</div>
+<p>Hyperbolic cosine.
+tanh(
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>tanh(value)
+</pre></div>
+</div>
+<p>Hyperbolic tangent.
+asinh(
+~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sinh⁻¹(value)
+</pre></div>
+</div>
+<p>Inverse hyperbolic sine.
+acosh(
+~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>cosh⁻¹(value)
+</pre></div>
+</div>
+<p>Inverse hyperbolic cosine.
+atanh(
+~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>tanh⁻¹(value)
+</pre></div>
+</div>
+<p>Inverse hyperbolic tangent.
+sqrt(
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>√(value)
+</pre></div>
+</div>
+<p>Square root.
+cuberoot(
+~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>³√(value)
+</pre></div>
+</div>
+<p>Cube root.
+ln(
+~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ln(value)
+</pre></div>
+</div>
+<p>Natural logarithm (base e).
+log(
+~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>log(value)
+</pre></div>
+</div>
+<p>Logarithm base 10.
+logBASE(
+~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>logBASE(value,base)
+</pre></div>
+</div>
+<p>Logarithm in any base.
+gcd(
+~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>gcd(a,b)
+</pre></div>
+</div>
+<p>Greatest common divisor of two whole numbers.
+lcm(
+~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>lcm(a,b)
+</pre></div>
+</div>
+<p>Least common multiple of two whole numbers.
+remainder(
+~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>remainder(dividend,divisor)
+</pre></div>
+</div>
+<p>Remainder of a division. Works on lists too.
+not(
+~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>not(value)
+</pre></div>
+</div>
+<p>1 if the value is 0, otherwise 0.
+real(
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>real(value)
+</pre></div>
+</div>
+<p>Real part of a complex number.
+imag(
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>imag(value)
+</pre></div>
+</div>
+<p>Imaginary part of a complex number.
+conj(
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>conj(value)
+</pre></div>
+</div>
+<p>Complex conjugate.
+angle(
+~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>angle(value)
+</pre></div>
+</div>
+<p>Polar angle of a complex number.
+nDeriv(
+~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>nDeriv(expression,variable,value[,h])
+</pre></div>
+</div>
+<p>Numeric derivative of an expression at a value.
+fnInt(
+~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>fnInt(expression,variable,lower,upper)
+</pre></div>
+</div>
+<p>Numeric integral of an expression between two limits.
+fMin(
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>fMin(expression,variable,lower,upper)
+</pre></div>
+</div>
+<p>The value of the variable where the expression is smallest in the range.
+fMax(
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>fMax(expression,variable,lower,upper)
+</pre></div>
+</div>
+<p>The value of the variable where the expression is largest in the range.
+solve(
+~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>solve(expression,variable,guess[,{lower,upper}])
+</pre></div>
+</div>
+<p>Finds where the expression equals 0, starting from a guess.
+Sigma(
+~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Σ(expression,variable,start,end)
+</pre></div>
+</div>
+<p>Adds the expression for each whole value of the variable from start to end.
+piecewise(
+~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>piecewise(value1,condition1[,value2,condition2…])
+</pre></div>
+</div>
+<p>The value of the first true condition. CE only, OS 5.3 and later.
+P&gt;Rx(
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>P▶Rx(r,θ)
+</pre></div>
+</div>
+<p>X coordinate of a polar point.
+P&gt;Ry(
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>P▶Ry(r,θ)
+</pre></div>
+</div>
+<p>Y coordinate of a polar point.
+R&gt;Pr(
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>R▶Pr(x,y)
+</pre></div>
+</div>
+<p>Distance r of a rectangular point from the origin.
+R&gt;Ptheta(
+~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>R▶Pθ(x,y)
+</pre></div>
+</div>
+<p>Angle θ of a rectangular point.
+Probability
+———–</p>
+</section>
+<section id="rand">
+<h3>rand<a class="headerlink" href="#rand" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>rand[(count)]
+</pre></div>
+</div>
+<p>A random number between 0 and 1, or a list of them. Store a number to rand to seed it.
+randBin(
+~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>randBin(trials,p[,count])
+</pre></div>
+</div>
+<p>A random number of successes from a binomial distribution.
+randNorm(
+~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>randNorm(mean,σ[,count])
+</pre></div>
+</div>
+<p>A random number from a normal distribution.
+randIntNoRep(
+~~~~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>randIntNoRep(lower,upper[,count])
+</pre></div>
+</div>
+<p>The whole numbers from lower to upper in random order, with no repeats.
+randM(
+~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>randM(rows,columns)
+</pre></div>
+</div>
+<p>A matrix of random whole numbers from −9 to 9.
+normalpdf(
+~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>normalpdf(x[,mean,σ])
+</pre></div>
+</div>
+<p>Normal probability density at x.
+normalcdf(
+~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>normalcdf(lower,upper[,mean,σ])
+</pre></div>
+</div>
+<p>Normal probability between two bounds.
+invNorm(
+~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>invNorm(area[,mean,σ])
+</pre></div>
+</div>
+<p>The value with the given area to its left under a normal curve.
+invT(
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>invT(area,df)
+</pre></div>
+</div>
+<p>The value with the given area to its left under a t curve.
+tpdf(
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>tpdf(x,df)
+</pre></div>
+</div>
+<p>Student t probability density at x.
+tcdf(
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>tcdf(lower,upper,df)
+</pre></div>
+</div>
+<p>Student t probability between two bounds.
+Fpdf(
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Fpdf(x,numerator df,denominator df)
+</pre></div>
+</div>
+<p>F distribution probability density at x.
+Fcdf(
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Fcdf(lower,upper,numerator df,denominator df)
+</pre></div>
+</div>
+<p>F distribution probability between two bounds.
+binompdf(
+~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>binompdf(trials,p[,x])
+</pre></div>
+</div>
+<p>Probability of exactly x successes in a binomial distribution.
+binomcdf(
+~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>binomcdf(trials,p[,x])
+</pre></div>
+</div>
+<p>Probability of x or fewer successes in a binomial distribution.
+invBinom(
+~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>invBinom(area,trials,p)
+</pre></div>
+</div>
+<p>Smallest number of successes with at least the given cumulative probability.
+poissonpdf(
+~~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>poissonpdf(μ,x)
+</pre></div>
+</div>
+<p>Probability of exactly x events in a Poisson distribution.
+poissoncdf(
+~~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>poissoncdf(μ,x)
+</pre></div>
+</div>
+<p>Probability of x or fewer events in a Poisson distribution.
+geometpdf(
+~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>geometpdf(p,x)
+</pre></div>
+</div>
+<p>Probability that the first success is on trial x.
+geometcdf(
+~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>geometcdf(p,x)
+</pre></div>
+</div>
+<p>Probability that the first success is on or before trial x.
+ShadeNorm(
+~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ShadeNorm(lower,upper[,mean,σ])
+</pre></div>
+</div>
+<p>Draws a normal curve and shades the area between two bounds.
+Shade_t(
+~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Shade_t(lower,upper,df)
+</pre></div>
+</div>
+<p>Draws a t curve and shades the area between two bounds.
+ShadeF(
+~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ShadeF(lower,upper,numerator df,denominator df)
+</pre></div>
+</div>
+<p>Draws an F curve and shades the area between two bounds.
+Lists and matrices
+——————</p>
+</section>
+<section id="seq">
+<h3>seq(<a class="headerlink" href="#seq" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>seq(expression,variable,start,end[,step])
+</pre></div>
+</div>
+<p>A list of the expression’s values as the variable counts from start to end.
+cumSum(
+~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>cumSum(list)
+</pre></div>
+</div>
+<p>Running totals of a list or of a matrix’s columns.
+DeltaList(
+~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ΔList(list)
+</pre></div>
+</div>
+<p>Differences between consecutive items of a list.
+prod(
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>prod(list[,start,end])
+</pre></div>
+</div>
+<p>Multiplies the items of a list together.
+median(
+~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>median(list[,frequencies])
+</pre></div>
+</div>
+<p>Middle value of a list.
+stdDev(
+~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>stdDev(list[,frequencies])
+</pre></div>
+</div>
+<p>Sample standard deviation of a list.
+variance(
+~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>variance(list[,frequencies])
+</pre></div>
+</div>
+<p>Sample variance of a list.
+SortA(
+~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>SortA(list[,list…])
+</pre></div>
+</div>
+<p>Sorts a list in ascending order. Further lists are reordered to match.
+SortD(
+~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>SortD(list[,list…])
+</pre></div>
+</div>
+<p>Sorts a list in descending order. Further lists are reordered to match.
+ClrList
+~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ClrList list[,list…]
+</pre></div>
+</div>
+<p>Empties lists, setting their size to 0.
+ClrAllLists
+~~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ClrAllLists
+</pre></div>
+</div>
+<p>Empties every list in memory.
+SetUpEditor
+~~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>SetUpEditor [list,…]
+</pre></div>
+</div>
+<p>Sets which lists the list editor shows. With no lists, restores L1–L6.
+Select(
+~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Select(xlist,ylist)
+</pre></div>
+</div>
+<p>Lets the user pick points on a scatter plot and keeps only those in the two lists.
+List&gt;matr(
+~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>List▶matr(list,…,matrix)
+</pre></div>
+</div>
+<p>Builds a matrix whose columns are the lists.
+Matr&gt;list(
+~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Matr▶list(matrix,list,…)
+</pre></div>
+</div>
+<p>Copies the columns of a matrix into lists.
+det(
+~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>det(matrix)
+</pre></div>
+</div>
+<p>Determinant of a square matrix.
+identity(
+~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>identity(size)
+</pre></div>
+</div>
+<p>An identity matrix of the given size.
+ref(
+~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ref(matrix)
+</pre></div>
+</div>
+<p>Row-echelon form of a matrix.
+rref(
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>rref(matrix)
+</pre></div>
+</div>
+<p>Reduced row-echelon form of a matrix.
+rowSwap(
+~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>rowSwap(matrix,rowA,rowB)
+</pre></div>
+</div>
+<p>A copy of the matrix with two rows swapped.
+row+(
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>row+(matrix,rowA,rowB)
+</pre></div>
+</div>
+<p>A copy of the matrix with row A added to row B.
+Strings
+——-</p>
+</section>
+<section id="tostring">
+<h3>toString(<a class="headerlink" href="#tostring" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>toString(value[,format])
+</pre></div>
+</div>
+<p>Turns a number or expression into a string. CE only, OS 5.2 and later.
+eval(
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>eval(expression)
+</pre></div>
+</div>
+<p>Evaluates an expression, giving its value. Use with toString( to convert numbers. CE only.
+Equ&gt;String(
+~~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Equ▶String(Y-var,Str-var)
+</pre></div>
+</div>
+<p>Copies an equation (such as Y1) into a string.
+String&gt;Equ(
+~~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>String▶Equ(string,Y-var)
+</pre></div>
+</div>
+<p>Stores a string as an equation (such as Y1).
+Statistics
+———-</p>
+</section>
+<section id="var-stats">
+<h3>1-Var Stats<a class="headerlink" href="#var-stats" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1-Var Stats [list,frequencies]
+</pre></div>
+</div>
+<p>Mean, standard deviation, quartiles and more for one list. Results go to the statistics variables.
+2-Var Stats
+~~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>2-Var Stats [xlist,ylist,frequencies]
+</pre></div>
+</div>
+<p>Statistics for paired lists, including sums and correlation.
+Med-Med
+~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Med-Med [xlist,ylist,frequencies,regEQ]
+</pre></div>
+</div>
+<p>Median-median line fit.
+LinReg(ax+b)
+~~~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>LinReg(ax+b) [xlist,ylist,frequencies,regEQ]
+</pre></div>
+</div>
+<p>Linear regression in the form y=ax+b.
+LinReg(a+bx)
+~~~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>LinReg(a+bx) [xlist,ylist,frequencies,regEQ]
+</pre></div>
+</div>
+<p>Linear regression in the form y=a+bx.
+QuadReg
+~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>QuadReg [xlist,ylist,frequencies,regEQ]
+</pre></div>
+</div>
+<p>Quadratic regression (y=ax²+bx+c).
+CubicReg
+~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>CubicReg [xlist,ylist,frequencies,regEQ]
+</pre></div>
+</div>
+<p>Cubic regression.
+QuartReg
+~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>QuartReg [xlist,ylist,frequencies,regEQ]
+</pre></div>
+</div>
+<p>Quartic regression.
+LnReg
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>LnReg [xlist,ylist,frequencies,regEQ]
+</pre></div>
+</div>
+<p>Logarithmic regression (y=a+b·ln x).
+ExpReg
+~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ExpReg [xlist,ylist,frequencies,regEQ]
+</pre></div>
+</div>
+<p>Exponential regression (y=a·bˣ).
+PwrReg
+~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>PwrReg [xlist,ylist,frequencies,regEQ]
+</pre></div>
+</div>
+<p>Power regression (y=a·xᵇ).
+Logistic
+~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Logistic [xlist,ylist,frequencies,regEQ]
+</pre></div>
+</div>
+<p>Logistic regression.
+SinReg
+~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>SinReg [iterations,xlist,ylist,period,regEQ]
+</pre></div>
+</div>
+<p>Sinusoidal regression.
+Manual-Fit
+~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Manual-Fit [Y-var]
+</pre></div>
+</div>
+<p>Lets the user fit a line to a scatter plot by hand.
+Plot1(
+~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Plot1(type,xlist,ylist[,mark,color])
+</pre></div>
+</div>
+<p>Sets up stat plot 1 and turns it on.
+Plot2(
+~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Plot2(type,xlist,ylist[,mark,color])
+</pre></div>
+</div>
+<p>Sets up stat plot 2 and turns it on.
+Plot3(
+~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Plot3(type,xlist,ylist[,mark,color])
+</pre></div>
+</div>
+<p>Sets up stat plot 3 and turns it on.
+PlotsOn
+~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>PlotsOn [1,2,3]
+</pre></div>
+</div>
+<p>Turns stat plots on: all of them, or the numbers given.
+PlotsOff
+~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>PlotsOff [1,2,3]
+</pre></div>
+</div>
+<p>Turns stat plots off: all of them, or the numbers given.
+Statistical tests
+—————–</p>
+</section>
+<section id="z-test">
+<h3>Z-Test(<a class="headerlink" href="#z-test" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Z-Test(μ0,σ,list[,frequencies,alternative,draw])
+</pre></div>
+</div>
+<p>Hypothesis test for a mean with a known σ.
+T-Test
+~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>T-Test μ0,list[,frequencies,alternative,draw]
+</pre></div>
+</div>
+<p>Hypothesis test for a mean with an unknown σ.
+2-SampZTest(
+~~~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>2-SampZTest(σ1,σ2,list1,list2[,…])
+</pre></div>
+</div>
+<p>Compares two means with known σ.
+2-SampTTest
+~~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>2-SampTTest list1,list2[,…]
+</pre></div>
+</div>
+<p>Compares two means with unknown σ.
+1-PropZTest(
+~~~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1-PropZTest(p0,successes,n[,alternative,draw])
+</pre></div>
+</div>
+<p>Hypothesis test for one proportion.
+2-PropZTest(
+~~~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>2-PropZTest(x1,n1,x2,n2[,alternative,draw])
+</pre></div>
+</div>
+<p>Compares two proportions.
+ZInterval
+~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ZInterval σ,list[,frequencies,level]
+</pre></div>
+</div>
+<p>Confidence interval for a mean with a known σ.
+TInterval
+~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>TInterval list[,frequencies,level]
+</pre></div>
+</div>
+<p>Confidence interval for a mean with an unknown σ.
+2-SampZInt(
+~~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>2-SampZInt(σ1,σ2,list1,list2[,…])
+</pre></div>
+</div>
+<p>Confidence interval for the difference of two means, known σ.
+2-SampTInt
+~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>2-SampTInt list1,list2[,…]
+</pre></div>
+</div>
+<p>Confidence interval for the difference of two means, unknown σ.
+1-PropZInt(
+~~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1-PropZInt(successes,n[,level])
+</pre></div>
+</div>
+<p>Confidence interval for one proportion.
+2-PropZInt(
+~~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>2-PropZInt(x1,n1,x2,n2[,level])
+</pre></div>
+</div>
+<p>Confidence interval for the difference of two proportions.
+2-SampFTest
+~~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>2-SampFTest list1,list2[,…]
+</pre></div>
+</div>
+<p>Compares the variances of two samples.
+LinRegTTest
+~~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>LinRegTTest [xlist,ylist,frequencies,alternative,regEQ]
+</pre></div>
+</div>
+<p>Tests the slope of a linear regression.
+LinRegTInt
+~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>LinRegTInt [xlist,ylist,frequencies,level,regEQ]
+</pre></div>
+</div>
+<p>Confidence interval for the slope of a linear regression. CE and 84 Plus OS 2.30+.
+ANOVA(
+~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ANOVA(list1,list2[,…])
+</pre></div>
+</div>
+<p>One-way analysis of variance across several lists.
+Graph settings
+————–</p>
+</section>
+<section id="fnon">
+<h3>FnOn<a class="headerlink" href="#fnon" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>FnOn [function#,…]
+</pre></div>
+</div>
+<p>Turns Y= functions on: all of them, or the numbers given.
+FnOff
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>FnOff [function#,…]
+</pre></div>
+</div>
+<p>Turns Y= functions off: all of them, or the numbers given.
+GraphStyle(
+~~~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>GraphStyle(function#,style)
+</pre></div>
+</div>
+<p>Sets how a Y= function is drawn (1 line, 2 thick, 3 shade above, 4 below, 5 path, 6 animate, 7 dotted).
+AxesOn
+~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>AxesOn [color]
+</pre></div>
+</div>
+<p>Shows the graph axes.
+AxesOff
+~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>AxesOff
+</pre></div>
+</div>
+<p>Hides the graph axes.
+GridOff
+~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>GridOff
+</pre></div>
+</div>
+<p>Hides the graph grid.
+LabelOn
+~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>LabelOn
+</pre></div>
+</div>
+<p>Shows axis labels.
+LabelOff
+~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>LabelOff
+</pre></div>
+</div>
+<p>Hides axis labels.
+ExprOn
+~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ExprOn
+</pre></div>
+</div>
+<p>Shows the function when tracing.
+ExprOff
+~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ExprOff
+</pre></div>
+</div>
+<p>Hides the function when tracing.
+ZStandard
+~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ZStandard
+</pre></div>
+</div>
+<p>Resets the window to −10…10 on both axes.
+ZSquare
+~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ZSquare
+</pre></div>
+</div>
+<p>Adjusts the window so pixels are square and circles look round.
+ZDecimal
+~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ZDecimal
+</pre></div>
+</div>
+<p>Sets the window so each pixel is 0.1 wide.
+ZTrig
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ZTrig
+</pre></div>
+</div>
+<p>Sets a window suited to trigonometric functions.
+ZoomFit
+~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ZoomFit
+</pre></div>
+</div>
+<p>Adjusts Ymin and Ymax to fit the functions being graphed.
+Modes
+—–</p>
+</section>
+<section id="normal">
+<h3>Normal<a class="headerlink" href="#normal" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Normal
+</pre></div>
+</div>
+<p>Shows numbers in normal notation.
+Sci
+~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Sci
+</pre></div>
+</div>
+<p>Shows numbers in scientific notation.
+Eng
+~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Eng
+</pre></div>
+</div>
+<p>Shows numbers in engineering notation.
+Float
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Float
+</pre></div>
+</div>
+<p>Shows as many decimal places as needed.
+Fix
+~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Fix digits
+</pre></div>
+</div>
+<p>Shows a fixed number of decimal places (0–9).
+Radian
+~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Radian
+</pre></div>
+</div>
+<p>Uses radians for angles.
+Degree
+~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Degree
+</pre></div>
+</div>
+<p>Uses degrees for angles.
+Func
+~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Func
+</pre></div>
+</div>
+<p>Graphs functions of X (Y=).
+Param
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Param
+</pre></div>
+</div>
+<p>Graphs parametric equations.
+Polar
+~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Polar
+</pre></div>
+</div>
+<p>Graphs polar equations.
+Seq
+~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Seq
+</pre></div>
+</div>
+<p>Graphs sequences.
+Full
+~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Full
+</pre></div>
+</div>
+<p>Uses the full screen (no split).
+Clock
+—–</p>
+</section>
+<section id="starttmr">
+<h3>startTmr<a class="headerlink" href="#starttmr" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>startTmr
+</pre></div>
+</div>
+<p>The current clock time in seconds, to use with checkTmr(.
+checkTmr(
+~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>checkTmr(start)
+</pre></div>
+</div>
+<p>Seconds passed since a startTmr value.
+getTime
+~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>getTime
+</pre></div>
+</div>
+<p>The time as a list {hour,minute,second}.
+getDate
+~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>getDate
+</pre></div>
+</div>
+<p>The date as a list {year,month,day}.
+getTmStr(
+~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>getTmStr(format)
+</pre></div>
+</div>
+<p>The time as a string: 12 or 24 hour.
+getDtStr(
+~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>getDtStr(format)
+</pre></div>
+</div>
+<p>The date as a string: 1 M/D/Y, 2 D/M/Y, 3 Y/M/D.
+setTime(
+~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>setTime(hour,minute,second)
+</pre></div>
+</div>
+<p>Sets the clock time (24-hour).
+setDate(
+~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>setDate(year,month,day)
+</pre></div>
+</div>
+<p>Sets the clock date.
+setTmFmt(
+~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>setTmFmt(format)
+</pre></div>
+</div>
+<p>Sets how the time is shown: 12 or 24.
+setDtFmt(
+~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>setDtFmt(format)
+</pre></div>
+</div>
+<p>Sets how the date is shown: 1 M/D/Y, 2 D/M/Y, 3 Y/M/D.
+timeCnv(
+~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>timeCnv(seconds)
+</pre></div>
+</div>
+<p>Splits a number of seconds into {days,hours,minutes,seconds}.
+dayOfWk(
+~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>dayOfWk(year,month,day)
+</pre></div>
+</div>
+<p>Day of the week, from 1 (Sunday) to 7 (Saturday).
+Finance
+——-</p>
+</section>
+<section id="npv">
+<h3>npv(<a class="headerlink" href="#npv" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>npv(rate,CF0,CFList[,CFFreq])
+</pre></div>
+</div>
+<p>Net present value of a series of cash flows.
+irr(
+~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>irr(CF0,CFList[,CFFreq])
+</pre></div>
+</div>
+<p>Internal rate of return of a series of cash flows.
+bal(
+~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>bal(npmt[,roundValue])
+</pre></div>
+</div>
+<p>Loan balance after a number of payments, using the TVM variables.
+SigmaPrn(
+~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ΣPrn(pmt1,pmt2[,roundValue])
+</pre></div>
+</div>
+<p>Principal paid between two payments, using the TVM variables.
+SigmaInt(
+~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ΣInt(pmt1,pmt2[,roundValue])
+</pre></div>
+</div>
+<p>Interest paid between two payments, using the TVM variables.
+dbd(
+~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>dbd(date1,date2)
+</pre></div>
+</div>
+<p>Days between two dates written as MM.DDYY or DDMM.YY.
+Memory and programs
+——————-</p>
+</section>
+<section id="archive">
+<h3>Archive<a class="headerlink" href="#archive" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Archive variable
+</pre></div>
+</div>
+<p>Moves a variable to archive (flash) memory, where it survives RAM resets.
+UnArchive
+~~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>UnArchive variable
+</pre></div>
+</div>
+<p>Moves a variable back to RAM so it can be used.
+Asm(
+~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Asm(prgmNAME)
+</pre></div>
+</div>
+<p>Runs an assembly program. Not needed on the CE, where assembly programs run directly.
+AsmComp(
+~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>AsmComp(prgmSOURCE,prgmTARGET)
+</pre></div>
+</div>
+<p>Compiles a hex assembly program to binary. TI-84 Plus only.
+OpenLib(
+~~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>OpenLib(library)
+</pre></div>
+</div>
+<p>Opens a Flash application library for ExecLib.
+ExecLib
+~~~~~~~</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ExecLib
+</pre></div>
+</div>
+<p>Runs a routine from the library opened with OpenLib(.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="c.html" class="btn btn-neutral float-left" title="C functions" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="python.html" class="btn btn-neutral float-right" title="Python (py2ez80)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright TIde contributors, GPL-3.0-or-later.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
