@@ -144,6 +144,8 @@ The panel under the editor has three tabs: Output, Terminal and Console. The sta
 
 **Terminal** (``Ctrl+` ``) runs command lines in the system shell, starting in the open folder: type one and press Enter. `cd` moves it, `cls` or `clear` (or `Ctrl+L`) clears it, and the arrow keys bring back earlier lines. While a command runs, what you type goes to its input, and **■ Stop** (or `Ctrl+C`) ends it and anything it started. Drag the panel's top edge to resize it; **×** closes it.
 
+Builds (▶ Build and the commands a project runs) get the same PATH and variables your terminal has: TIde asks your own shell (`$SHELL`, any shell) for its environment, as an interactive login shell, once every half minute, and TIde's own toolchain folders go in front. `scripts/verify-shell.sh` checks that a shell can do this (`scripts/verify-shell.sh --all` for every shell in `/etc/shells`, `--find fasmg` to see whether a program is on the PATH it gives). A shell that can't answer leaves builds with TIde's own environment.
+
 ## Project file
 
 Opening a folder whose `.tide/tide.json` doesn't say which calculator it's for or what it's written in asks, page by page: the calculator and the language its files point to (with the rest a click away, in case they're wrong), then its prerun and postrun steps. A folder without a `tide.json` gets a whole one for its kind. **Settings → Project** sets when TIde asks (always, only when the files point more than one way, or never), and **Set up this folder…** there opens it again.

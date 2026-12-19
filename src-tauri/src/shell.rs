@@ -81,36 +81,58 @@ fn login_env() -> Option<Vec<(String, String)>> {
     env
 }
 
-/// Runs `shell` as an interactive login shell that prints its environment (after a marker, as startup files may print
-/// things of their own), and parses it. Its own noise on stderr ("no job control") is dropped.
+/// The ways a shell is asked for its environment, best first: as the terminal starts it (interactive and login), then with
+/// fewer options for shells that don't take them all; with `env -0` (NUL-separated, so a value may hold a newline), then
+/// plain `env`. Any shell is tried; the first to answer is used (scripts/verify-shell.sh checks a shell the same way).
+#[cfg(not(windows))]
+const LOGIN_ENV_OPTIONS: &[&[&str]] = &[&["-l", "-i"], &["-l"], &["-i"], &[]];
+#[cfg(not(windows))]
+const LOGIN_ENV_LINES: &[&str] = &["printf '__TIDE_ENV__'; env -0", "printf '__TIDE_ENV__'; env"];
+
+/// Asks `shell` for its environment (after a marker, as startup files may print things of their own), and parses it.
+/// Its own noise on stderr ("no job control") is dropped. None when it doesn't answer in any of the ways above.
 #[cfg(not(windows))]
 fn read_login_env(shell: &str) -> Option<Vec<(String, String)>> {
-    use std::io::Read;
-    use std::process::Stdio;
-    // Any shell the user has set: one that doesn't take these options just prints no marker, and builds get TIde's own
-    // environment, as without this. (timeOS's tosh, say, isn't a shell with a name to list.)
     if !std::path::Path::new(shell).is_file() {
         return None;
     }
+    // One deadline for all the attempts, so a shell that doesn't answer (or waits for input) holds nothing up for long.
+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(8);
+    for options in LOGIN_ENV_OPTIONS {
+        for line in LOGIN_ENV_LINES {
+            let printed = run_before(shell, options, line, deadline)?;
+            if let Some(vars) = parse_env(&printed) {
+                return Some(vars);
+            }
+        }
+    }
+    None
+}
+
+/// Runs `shell options -c line` with no input, and returns what it printed; None when it can't be started or the
+/// deadline passes first (the shell is then ended).
+#[cfg(not(windows))]
+fn run_before(shell: &str, options: &[&str], line: &str, deadline: std::time::Instant) -> Option<String> {
+    use std::io::Read;
+    use std::process::Stdio;
     let mut child = Command::new(shell)
-        .args(["-l", "-i", "-c", "printf '__TIDE_ENV__'; env -0 2>/dev/null || env"])
+        .args(options)
+        .args(["-c", line])
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::null())
         .spawn()
         .ok()?;
     let mut stdout = child.stdout.take()?;
-    // A startup file that waits for input mustn't hold a build up: it's given a few seconds.
     let reader = std::thread::spawn(move || {
         let mut out = Vec::new();
         let _ = stdout.read_to_end(&mut out);
         out
     });
-    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
     loop {
         match child.try_wait() {
             Ok(Some(_)) => break,
-            Ok(None) if std::time::Instant::now() < deadline => std::thread::sleep(std::time::Duration::from_millis(20)),
+            Ok(None) if std::time::Instant::now() < deadline => std::thread::sleep(std::time::Duration::from_millis(15)),
             _ => {
                 let _ = child.kill();
                 let _ = child.wait();
@@ -118,7 +140,7 @@ fn read_login_env(shell: &str) -> Option<Vec<(String, String)>> {
             }
         }
     }
-    parse_env(&String::from_utf8_lossy(&reader.join().ok()?))
+    Some(String::from_utf8_lossy(&reader.join().ok()?).into_owned())
 }
 
 /// The variables in what `read_login_env` printed: NAME=value separated by NUL (or, from an `env` without -0, by newlines).
@@ -353,6 +375,21 @@ mod tests {
         assert!(read_login_env("/bin/true").is_none());
         assert!(read_login_env("/no/such/shell").is_none());
         assert!(read_login_env(dir.to_str().unwrap()).is_none());
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[cfg(not(windows))]
+    #[test]
+    fn a_shell_that_takes_only_dash_c_still_answers() {
+        // A shell with none of -l or -i (one a project made itself): it's asked again with fewer options.
+        let dir = std::env::temp_dir().join(format!("tide-minshell-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let shell = dir.join("minsh");
+        std::fs::write(&shell, "#!/bin/sh\n[ \"$1\" = \"-c\" ] || exit 2\nexec /bin/sh -c \"$2\"\n").unwrap();
+        std::os::unix::fs::PermissionsExt::set_mode(&mut std::fs::metadata(&shell).unwrap().permissions(), 0o755);
+        std::fs::set_permissions(&shell, std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
+        let vars = read_login_env(shell.to_str().unwrap()).expect("answers with -c alone");
+        assert!(vars.iter().any(|(n, _)| n == "PATH"));
         std::fs::remove_dir_all(dir).unwrap();
     }
 
