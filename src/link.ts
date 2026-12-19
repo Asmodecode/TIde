@@ -47,7 +47,10 @@ function call<T>(lib: TILibs, name: string, ret: string | null, types: string[],
 export function linkSupport(): string | null {
   if (DESKTOP_APP) installUsbShim();
   if (!(navigator as { usb?: unknown }).usb) return "This browser has no WebUSB. Use Chrome or Edge, or the desktop app.";
-  if (!crossOriginIsolated) return "The page isn't cross-origin isolated, which the calculator link needs. Reload it.";
+  // What it needs is SharedArrayBuffer, for its WebAssembly threads. A browser gives that to a cross-origin isolated page;
+  // the desktop app on Linux has it without that (WebKitGTK never isolates the app's own scheme; see lib.rs).
+  if (typeof SharedArrayBuffer === "undefined")
+    return DESKTOP_APP ? "This system's web view has no shared memory, which the calculator link needs." : "The page isn't cross-origin isolated, which the calculator link needs. Reload it.";
   return null;
 }
 

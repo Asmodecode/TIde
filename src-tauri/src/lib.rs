@@ -207,6 +207,13 @@ pub fn askpass_client() -> Option<i32> {
 
 #[cfg(desktop)]
 pub fn run() {
+    // The calculator link's library runs on WebAssembly threads, which need SharedArrayBuffer. WebKitGTK only gives it to
+    // a cross-origin isolated page, and never isolates the app's own tauri:// pages, whatever headers they're sent with;
+    // this JavaScriptCore option turns it on. Set before anything else runs, so no other thread is reading the environment.
+    #[cfg(target_os = "linux")]
+    unsafe {
+        std::env::set_var("JSC_useSharedArrayBuffer", "1");
+    }
     // On Wayland the window's app ID is GTK's program name (the binary, "tide"), and the desktop
     // finds the window's icon by a .desktop file of that exact name. The bundles install TIde.desktop.
     #[cfg(target_os = "linux")]
