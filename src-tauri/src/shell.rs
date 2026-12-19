@@ -49,11 +49,40 @@ fn shell_command(line: &str) -> Command {
     {
         use std::os::unix::process::CommandExt;
         // Android's shell is /system/bin/sh (toybox's commands: cp, mkdir, rm, ...).
-        let mut c = Command::new(if cfg!(target_os = "android") { "/system/bin/sh" } else { "/bin/sh" });
-        c.arg("-c").arg(line);
+        let (program, args) = unix_shell(std::env::var("SHELL").ok().as_deref());
+        let mut c = Command::new(program);
+        if args.is_empty() {
+            c.arg("-c").arg(line);
+        } else {
+            // The login shell sets up the environment its startup files make, then hands over to sh with TIde's own
+            // folders and variables put back on top of it (add_env's TIDE_PRE), as a profile may reset PATH. The line
+            // travels in the environment, not through the login shell's own quoting (fish's differs from sh's).
+            c.args(args).arg("-c").arg(r#"exec /bin/sh -c 'eval "$TIDE_PRE"; eval "$TIDE_LINE"'"#).env("TIDE_LINE", line);
+        }
         c.process_group(0); // so Stop ends everything the line started
         c
     }
+}
+
+/// The shell a build line runs in, and the options before `-c`: the user's own shell as a login shell, so what their
+/// startup files set (PATH and the toolchains in it, variables) is there, as in TIde's terminal. A shell not known to take
+/// these options, a missing one, and Android get the plain `sh`.
+#[cfg(not(windows))]
+fn unix_shell(user_shell: Option<&str>) -> (String, Vec<&'static str>) {
+    let plain = || (if cfg!(target_os = "android") { "/system/bin/sh" } else { "/bin/sh" }.to_string(), Vec::new());
+    if cfg!(target_os = "android") {
+        return plain();
+    }
+    let Some(shell) = user_shell.filter(|s| std::path::Path::new(s).is_file()) else { return plain() };
+    let name = std::path::Path::new(shell).file_name().and_then(|n| n.to_str()).unwrap_or("");
+    let args = match name {
+        // zsh reads PATH exports in .zshrc, which only an interactive shell does (quietly, without a terminal).
+        "zsh" => vec!["-l", "-i"],
+        // bash's login files usually source .bashrc; -i here would print "no job control" into the build output.
+        "bash" | "fish" | "dash" | "ksh" | "sh" => vec!["-l"],
+        _ => return plain(),
+    };
+    (shell.to_string(), args)
 }
 
 /// Splits off a trailing, unfinished UTF-8 sequence, so a character cut between two reads isn't garbled.
@@ -115,8 +144,13 @@ pub(crate) fn add_env(cmd: &mut Command, env: Option<HashMap<String, String>>) {
             tool_vars.extend(vars.into_iter().filter(|v| !v.value.is_empty()));
         }
     }
+    let mut pre = String::new();
     if !env.contains_key("PATH") {
         let bins = toolchain_bins(extra.as_deref(), env.get("CEDEV").map(String::as_str), env.get("NDLESS_HOME").map(String::as_str), tool_bins);
+        if !bins.is_empty() {
+            let dirs: Vec<String> = bins.iter().map(|b| sh_quote(&b.to_string_lossy())).collect();
+            pre.push_str(&format!("PATH={}:\"$PATH\"; export PATH; ", dirs.join(":")));
+        }
         if let (false, Some(path)) = (bins.is_empty(), std::env::var_os("PATH")) {
             let all = bins.into_iter().chain(std::env::split_paths(&path));
             if let Ok(joined) = std::env::join_paths(all) {
@@ -135,8 +169,16 @@ pub(crate) fn add_env(cmd: &mut Command, env: Option<HashMap<String, String>>) {
             _ => var.value.clone().into(),
         };
         cmd.env(var.name, value);
+        let quoted = sh_quote(&var.value);
+        pre.push_str(&if var.list { format!("{n}={quoted}${{{n}:+:${n}}}; export {n}; ", n = var.name) } else { format!("{}={quoted}; export {}; ", var.name, var.name) });
     }
+    cmd.env("TIDE_PRE", pre);
     cmd.envs(env);
+}
+
+/// `text` as one single-quoted word of sh.
+fn sh_quote(text: &str) -> String {
+    format!("'{}'", text.replace('\'', r"'\''"))
 }
 
 /// The folders `add_env` puts first on PATH, in order: TIDE_PATH's, then the CE toolchain's, then the Ndless SDK's,
@@ -231,6 +273,22 @@ pub fn shell_stop(shells: State<Shells>, id: u32) -> Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[cfg(not(windows))]
+    #[test]
+    fn a_build_runs_in_the_users_login_shell() {
+        // A real shell: the user's own, as a login shell.
+        let (program, args) = unix_shell(Some("/bin/sh"));
+        assert_eq!((program.as_str(), args), ("/bin/sh", vec!["-l"]));
+        // Not set, missing, or one not known to take -l: the plain sh, as before.
+        assert_eq!(unix_shell(None), ("/bin/sh".to_string(), vec![]));
+        assert_eq!(unix_shell(Some("/no/such/shell")), ("/bin/sh".to_string(), vec![]));
+        let weird = std::env::current_exe().unwrap(); // exists, but isn't a shell this knows
+        assert_eq!(unix_shell(weird.to_str()), ("/bin/sh".to_string(), vec![]));
+        // The line really goes through it: PATH from a login profile reaches the command.
+        let out = shell_command("echo $0 ok").output().unwrap();
+        assert!(String::from_utf8_lossy(&out.stdout).contains("ok"));
+    }
 
     #[test]
     fn splits_utf8_only_at_character_boundaries() {
