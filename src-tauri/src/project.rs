@@ -152,6 +152,7 @@ pub struct MakeResult {
 pub fn run_make(dir: String) -> Result<MakeResult, String> {
     let mut command = Command::new("make");
     command.current_dir(&dir);
+    crate::shell::add_env(&mut command, None); // the user's own environment, as their shell has it
     #[cfg(windows)]
     {
         use std::os::windows::process::CommandExt;

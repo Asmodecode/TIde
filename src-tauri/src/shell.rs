@@ -48,41 +48,92 @@ fn shell_command(line: &str) -> Command {
     #[cfg(not(windows))]
     {
         use std::os::unix::process::CommandExt;
-        // Android's shell is /system/bin/sh (toybox's commands: cp, mkdir, rm, ...).
-        let (program, args) = unix_shell(std::env::var("SHELL").ok().as_deref());
-        let mut c = Command::new(program);
-        if args.is_empty() {
-            c.arg("-c").arg(line);
-        } else {
-            // The login shell sets up the environment its startup files make, then hands over to sh with TIde's own
-            // folders and variables put back on top of it (add_env's TIDE_PRE), as a profile may reset PATH. The line
-            // travels in the environment, not through the login shell's own quoting (fish's differs from sh's).
-            c.args(args).arg("-c").arg(r#"exec /bin/sh -c 'eval "$TIDE_PRE"; eval "$TIDE_LINE"'"#).env("TIDE_LINE", line);
-        }
+        // Android's shell is /system/bin/sh (toybox's commands: cp, mkdir, rm, ...). The user's own environment (what
+        // their shell's startup files set) is added by add_env.
+        let mut c = Command::new(if cfg!(target_os = "android") { "/system/bin/sh" } else { "/bin/sh" });
+        c.arg("-c").arg(line);
         c.process_group(0); // so Stop ends everything the line started
         c
     }
 }
 
-/// The shell a build line runs in, and the options before `-c`: the user's own shell as a login shell, so what their
-/// startup files set (PATH and the toolchains in it, variables) is there, as in TIde's terminal. A shell not known to take
-/// these options, a missing one, and Android get the plain `sh`.
+/// What the user's own shell would have in its environment, read once from it as an interactive login shell, the way
+/// their terminal starts it: PATH and the variables their startup files set (an interactive shell reads more of them than
+/// a login one does: /etc/bash.bashrc, ~/.bashrc, .zshrc). Kept for half a minute, so a build doesn't start a shell each
+/// time, and a change to the startup files shows soon. None when there's no such shell to ask (Windows, Android, a shell
+/// that isn't known to take these options): builds then get TIde's own environment.
 #[cfg(not(windows))]
-fn unix_shell(user_shell: Option<&str>) -> (String, Vec<&'static str>) {
-    let plain = || (if cfg!(target_os = "android") { "/system/bin/sh" } else { "/bin/sh" }.to_string(), Vec::new());
+fn login_env() -> Option<Vec<(String, String)>> {
+    use std::sync::Mutex;
+    use std::time::{Duration, Instant};
+    static CACHE: Mutex<Option<(Instant, Option<Vec<(String, String)>>)>> = Mutex::new(None);
     if cfg!(target_os = "android") {
-        return plain();
+        return None;
     }
-    let Some(shell) = user_shell.filter(|s| std::path::Path::new(s).is_file()) else { return plain() };
-    let name = std::path::Path::new(shell).file_name().and_then(|n| n.to_str()).unwrap_or("");
-    let args = match name {
-        // zsh reads PATH exports in .zshrc, which only an interactive shell does (quietly, without a terminal).
-        "zsh" => vec!["-l", "-i"],
-        // bash's login files usually source .bashrc; -i here would print "no job control" into the build output.
-        "bash" | "fish" | "dash" | "ksh" | "sh" => vec!["-l"],
-        _ => return plain(),
-    };
-    (shell.to_string(), args)
+    let mut cache = CACHE.lock().ok()?;
+    if let Some((at, env)) = cache.as_ref() {
+        if at.elapsed() < Duration::from_secs(30) {
+            return env.clone();
+        }
+    }
+    let env = std::env::var("SHELL").ok().and_then(|shell| read_login_env(&shell));
+    *cache = Some((Instant::now(), env.clone()));
+    env
+}
+
+/// Runs `shell` as an interactive login shell that prints its environment (after a marker, as startup files may print
+/// things of their own), and parses it. Its own noise on stderr ("no job control") is dropped.
+#[cfg(not(windows))]
+fn read_login_env(shell: &str) -> Option<Vec<(String, String)>> {
+    use std::io::Read;
+    use std::process::Stdio;
+    let name = std::path::Path::new(shell).file_name()?.to_str()?;
+    if !["bash", "zsh", "fish", "dash", "ksh", "sh"].contains(&name) || !std::path::Path::new(shell).is_file() {
+        return None;
+    }
+    let mut child = Command::new(shell)
+        .args(["-l", "-i", "-c", "printf '__TIDE_ENV__'; env -0 2>/dev/null || env"])
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::null())
+        .spawn()
+        .ok()?;
+    let mut stdout = child.stdout.take()?;
+    // A startup file that waits for input mustn't hold a build up: it's given a few seconds.
+    let reader = std::thread::spawn(move || {
+        let mut out = Vec::new();
+        let _ = stdout.read_to_end(&mut out);
+        out
+    });
+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
+    loop {
+        match child.try_wait() {
+            Ok(Some(_)) => break,
+            Ok(None) if std::time::Instant::now() < deadline => std::thread::sleep(std::time::Duration::from_millis(20)),
+            _ => {
+                let _ = child.kill();
+                let _ = child.wait();
+                return None;
+            }
+        }
+    }
+    parse_env(&String::from_utf8_lossy(&reader.join().ok()?))
+}
+
+/// The variables in what `read_login_env` printed: NAME=value separated by NUL (or, from an `env` without -0, by newlines).
+#[cfg(not(windows))]
+fn parse_env(printed: &str) -> Option<Vec<(String, String)>> {
+    let body = printed.rsplit_once("__TIDE_ENV__")?.1;
+    let sep = if body.contains('\0') { '\0' } else { '\n' };
+    let vars: Vec<(String, String)> = body
+        .split(sep)
+        .filter_map(|entry| entry.split_once('='))
+        .filter(|(name, _)| !name.is_empty() && name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_'))
+        // Per-shell state, not the user's environment.
+        .filter(|(name, _)| !["_", "PWD", "OLDPWD", "SHLVL", "TERM_PROGRAM"].contains(name))
+        .map(|(name, value)| (name.to_string(), value.to_string()))
+        .collect();
+    vars.iter().any(|(name, _)| name == "PATH").then_some(vars)
 }
 
 /// Splits off a trailing, unfinished UTF-8 sequence, so a character cut between two reads isn't garbled.
@@ -130,6 +181,15 @@ fn pump(app: AppHandle, id: u32, mut from: impl Read + Send + 'static, err: bool
 ///   makefiles find nspire-gcc, nspire-ld, genzehn and make-prg.
 /// Only folders that exist go on PATH.
 pub(crate) fn add_env(cmd: &mut Command, env: Option<HashMap<String, String>>) {
+    // The user's own environment first (their shell's startup files), under everything TIde adds.
+    #[cfg(not(windows))]
+    let login: Vec<(String, String)> = login_env().unwrap_or_default();
+    #[cfg(windows)]
+    let login: Vec<(String, String)> = Vec::new();
+    let from_login = |name: &str| login.iter().find(|(n, _)| n == name).map(|(_, v)| std::ffi::OsString::from(v));
+    for (name, value) in &login {
+        cmd.env(name, value);
+    }
     let Some(mut env) = env else { return };
     let extra = env.remove("TIDE_PATH");
     // The extra toolchains (tools.rs): TIDE_TOOL_<NAME> is where each is, from its setting.
@@ -144,14 +204,9 @@ pub(crate) fn add_env(cmd: &mut Command, env: Option<HashMap<String, String>>) {
             tool_vars.extend(vars.into_iter().filter(|v| !v.value.is_empty()));
         }
     }
-    let mut pre = String::new();
     if !env.contains_key("PATH") {
         let bins = toolchain_bins(extra.as_deref(), env.get("CEDEV").map(String::as_str), env.get("NDLESS_HOME").map(String::as_str), tool_bins);
-        if !bins.is_empty() {
-            let dirs: Vec<String> = bins.iter().map(|b| sh_quote(&b.to_string_lossy())).collect();
-            pre.push_str(&format!("PATH={}:\"$PATH\"; export PATH; ", dirs.join(":")));
-        }
-        if let (false, Some(path)) = (bins.is_empty(), std::env::var_os("PATH")) {
+        if let (false, Some(path)) = (bins.is_empty(), from_login("PATH").or_else(|| std::env::var_os("PATH"))) {
             let all = bins.into_iter().chain(std::env::split_paths(&path));
             if let Ok(joined) = std::env::join_paths(all) {
                 cmd.env("PATH", joined);
@@ -164,21 +219,13 @@ pub(crate) fn add_env(cmd: &mut Command, env: Option<HashMap<String, String>>) {
             continue;
         }
         // A list keeps what's in the environment already, after the tool's folder.
-        let value = match (var.list, std::env::var_os(var.name)) {
+        let value = match (var.list, from_login(var.name).or_else(|| std::env::var_os(var.name))) {
             (true, Some(old)) if !old.is_empty() => std::env::join_paths(std::iter::once(PathBuf::from(&var.value)).chain(std::env::split_paths(&old))).unwrap_or_else(|_| var.value.clone().into()),
             _ => var.value.clone().into(),
         };
         cmd.env(var.name, value);
-        let quoted = sh_quote(&var.value);
-        pre.push_str(&if var.list { format!("{n}={quoted}${{{n}:+:${n}}}; export {n}; ", n = var.name) } else { format!("{}={quoted}; export {}; ", var.name, var.name) });
     }
-    cmd.env("TIDE_PRE", pre);
     cmd.envs(env);
-}
-
-/// `text` as one single-quoted word of sh.
-fn sh_quote(text: &str) -> String {
-    format!("'{}'", text.replace('\'', r"'\''"))
 }
 
 /// The folders `add_env` puts first on PATH, in order: TIDE_PATH's, then the CE toolchain's, then the Ndless SDK's,
@@ -276,18 +323,38 @@ mod tests {
 
     #[cfg(not(windows))]
     #[test]
-    fn a_build_runs_in_the_users_login_shell() {
-        // A real shell: the user's own, as a login shell.
-        let (program, args) = unix_shell(Some("/bin/sh"));
-        assert_eq!((program.as_str(), args), ("/bin/sh", vec!["-l"]));
-        // Not set, missing, or one not known to take -l: the plain sh, as before.
-        assert_eq!(unix_shell(None), ("/bin/sh".to_string(), vec![]));
-        assert_eq!(unix_shell(Some("/no/such/shell")), ("/bin/sh".to_string(), vec![]));
-        let weird = std::env::current_exe().unwrap(); // exists, but isn't a shell this knows
-        assert_eq!(unix_shell(weird.to_str()), ("/bin/sh".to_string(), vec![]));
-        // The line really goes through it: PATH from a login profile reaches the command.
-        let out = shell_command("echo $0 ok").output().unwrap();
-        assert!(String::from_utf8_lossy(&out.stdout).contains("ok"));
+    fn the_login_environment_is_read_after_the_marker() {
+        // Startup files may print things of their own before it; only what follows the marker is the environment.
+        let printed = "Welcome!\n__TIDE_ENV__PATH=/a:/b\0HOME=/home/x\0_=/usr/bin/env\0SHLVL=3\0MULTI=one\ntwo\0";
+        let vars = parse_env(printed).unwrap();
+        assert!(vars.contains(&("PATH".to_string(), "/a:/b".to_string())));
+        assert!(vars.contains(&("MULTI".to_string(), "one\ntwo".to_string())));
+        assert!(!vars.iter().any(|(n, _)| n == "_" || n == "SHLVL"), "per-shell state is left out");
+        assert!(parse_env("__TIDE_ENV__HOME=/x\0").is_none(), "no PATH: not an environment");
+        assert!(parse_env("no marker").is_none());
+    }
+
+    #[cfg(not(windows))]
+    #[test]
+    fn a_build_sees_what_an_interactive_login_shell_sets() {
+        // A shell whose startup files put a folder on PATH only for interactive shells, as /etc/bash.bashrc does.
+        let Ok(bash) = std::process::Command::new("bash").arg("--version").output() else { return };
+        assert!(bash.status.success());
+        let home = std::env::temp_dir().join(format!("tide-login-{}", std::process::id()));
+        std::fs::create_dir_all(home.join("opt")).unwrap();
+        std::fs::write(home.join(".bashrc"), format!("export PATH=\"{}:$PATH\"\nexport FROM_RC=yes\n", home.join("opt").display())).unwrap();
+        std::fs::write(home.join(".bash_profile"), "[ -f ~/.bashrc ] && . ~/.bashrc\n").unwrap();
+        let out = std::process::Command::new("bash")
+            .env("HOME", &home)
+            .args(["-l", "-i", "-c", "printf '__TIDE_ENV__'; env -0"])
+            .stdin(std::process::Stdio::null())
+            .output()
+            .unwrap();
+        let vars = parse_env(&String::from_utf8_lossy(&out.stdout)).unwrap();
+        let path = vars.iter().find(|(n, _)| n == "PATH").unwrap().1.clone();
+        assert!(path.starts_with(&home.join("opt").display().to_string()), "{path}");
+        assert!(vars.contains(&("FROM_RC".to_string(), "yes".to_string())));
+        std::fs::remove_dir_all(home).unwrap();
     }
 
     #[test]
