@@ -31,7 +31,7 @@ import { openWindow, titleWindow, windowStart, type WindowStart } from "./window
 import "./select-popup"; // TIde's own option list for every <select>
 import { offerToolchain, type ToolchainOffer } from "./toolchain-setup";
 import { showToolchains, type ToolchainRow } from "./toolchains-view";
-import { TOOLS, TOOL_KINDS, isToolKind, operatingSystem, toolEnv, toolsNamedIn, type ToolKind } from "./tools";
+import { TOOLS, TOOL_KINDS, isToolKind, operatingSystem, projectToolchains, toolEnv, toolsNamedIn, type ToolKind } from "./tools";
 import { SEND_TYPES, TREE_DRAG, createCalc, unbundle } from "./calc";
 import {
   ENCODINGS,
@@ -1369,9 +1369,14 @@ onSettingsChange((s) => {
  */
 async function checkToolchain() {
   const kinds: ToolchainKind[] = [];
-  const main = await neededToolchain();
-  if (main) kinds.push(main);
-  kinds.push(...(await neededTools()));
+  if (config.toolchains) {
+    // tide.json names them: those, and nothing guessed.
+    kinds.push(...config.toolchains);
+  } else {
+    const main = await neededToolchain();
+    if (main) kinds.push(main);
+    kinds.push(...(await neededTools()));
+  }
   for (const kind of kinds) {
     if (!project) return;
     const root = project.root, key = `${root}\n${kind}`;
@@ -1498,7 +1503,7 @@ function toolchainOffer(kind: ToolchainKind, status: ToolchainStatus, name: stri
 }
 
 /** The Toolchains window: the CE toolchain and the extra ones, each with what can be done about it (desktop app). */
-function openToolchains() {
+async function openToolchains() {
   if (fs.web || fs.android) return setMessage("Toolchains are set up in the desktop app. The web version builds in the browser.");
   const openUrl = (url: string) => void import("@tauri-apps/plugin-opener").then((o) => o.openUrl(url));
   const use = (kind: ToolchainKind, what: string, check: string, setting: (typeof TOOLCHAIN_SETTING)[ToolchainKind]) => async () => {
@@ -1511,6 +1516,7 @@ function openToolchains() {
   };
   const rows: ToolchainRow[] = [
     {
+      kind: "ce",
       name: "CE C/C++ toolchain",
       summary: "CEdev: builds CE programs in C, C++ and eZ80 assembly.",
       status: async () => fs.toolchain.status("ce", await expandHome(settings().cedevHome)),
@@ -1529,6 +1535,7 @@ function openToolchains() {
       const tool = TOOLS[kind];
       const why = tool.unavailable(operatingSystem());
       return {
+        kind,
         name: tool.name,
         summary: tool.summary,
         status: async () => fs.toolchain.status(kind, await expandHome(settings()[tool.setting])),
@@ -1546,7 +1553,14 @@ function openToolchains() {
       };
     }),
   ];
-  void showToolchains(rows, openUrl).then(refreshSettingsPage);
+  // With a project that has a tide.json, its own toolchains first; "Show all" has the rest.
+  let only: { kinds: string[]; note: string } | undefined;
+  if (project && (await configExists())) {
+    const calculator = isTarget(config.calculator) ? config.calculator : getTarget();
+    const kinds = projectToolchains(config, calculator, await neededToolchain(), await neededTools());
+    only = { kinds, note: config.toolchains ? `The ones ${project.name}'s tide.json names.` : `The ones ${project.name} builds with, going by its tide.json.` };
+  }
+  void showToolchains(rows, openUrl, only).then(refreshSettingsPage);
 }
 
 /** Whether the open project builds for the Nspire: its tide.json, its target, or its Makefile's Ndless tools. */

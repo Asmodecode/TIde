@@ -1,5 +1,6 @@
 // The toolchains TIde can download besides the CE toolchain (tools.rs does the work): what each is for, what
 // its setting is called and what a folder of it has in it. The installer window and the offers use this.
+import type { ProjectConfig, ProjectToolchain } from "./config";
 import type { Settings } from "./settings";
 
 export type ToolKind = "fasmg" | "sdcc" | "z88dk" | "py2ez80" | "tivars";
@@ -92,4 +93,26 @@ export async function toolEnv(s: Settings, expand: (path: string) => Promise<str
     if (home) env[`TIDE_TOOL_${kind.toUpperCase()}`] = await expand(home);
   }
   return env;
+}
+
+/**
+ * The toolchains a project's tide.json calls for: the ones it names in "toolchains", or else what its language and
+ * calculator build with plus any its build line names (`named`). `main` is the one the project's build needs anyway.
+ */
+export function projectToolchains(config: ProjectConfig, calculator: "ce" | "plus" | "nspire", main: ProjectToolchain | null, named: ToolKind[]): ProjectToolchain[] {
+  if (config.toolchains) return config.toolchains;
+  const plus = calculator === "plus", ce = calculator === "ce";
+  const byLanguage: Partial<Record<NonNullable<ProjectConfig["language"]>, ProjectToolchain[]>> = {
+    c: ce ? ["ce"] : plus ? ["sdcc", "z88dk"] : ["ndless"],
+    cpp: ce ? ["ce"] : plus ? [] : ["ndless"],
+    ez80: ["ce", "fasmg"],
+    z80: ["z88dk"],
+    py2ez80: ["ce", "py2ez80"],
+    lua: ["luna"],
+    tipython: ["tivars"],
+  };
+  const kinds = new Set<ProjectToolchain>(config.language ? byLanguage[config.language] ?? [] : []);
+  if (main) kinds.add(main);
+  for (const kind of named) kinds.add(kind);
+  return [...kinds];
 }

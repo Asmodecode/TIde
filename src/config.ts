@@ -10,6 +10,10 @@ export const CONFIG_FILE = "tide.json";
 /** What a project's programs are written in. */
 export type ProjectLanguage = "tibasic" | "c" | "cpp" | "ez80" | "z80" | "tipython" | "py2ez80" | "lua";
 
+/** The toolchains tide.json's "toolchains" can name. */
+export const PROJECT_TOOLCHAINS = ["ce", "ndless", "luna", "fasmg", "sdcc", "z88dk", "py2ez80", "tivars"] as const;
+export type ProjectToolchain = (typeof PROJECT_TOOLCHAINS)[number];
+
 export interface ProjectConfig {
   calculator?: "ce" | "plus" | "nspire";
   language?: ProjectLanguage;
@@ -24,6 +28,8 @@ export interface ProjectConfig {
   /** Files Run sends, relative to the project. */
   send?: string[];
   libraries?: boolean | string[];
+  /** The toolchains this project builds with. Left out: TIde goes by the language, calculator and build line. */
+  toolchains?: ProjectToolchain[];
   runIn?: "calculator" | "cemu";
   /** The real calculator this project sends to, and how it's connected. */
   link?: { via?: "usb" | "serial"; port?: string; model?: string };
@@ -81,6 +87,13 @@ export const CONFIG_SCHEMA = {
   type: "object",
   additionalProperties: false,
   properties: {
+    toolchains: {
+      type: "array",
+      items: { enum: [...PROJECT_TOOLCHAINS] },
+      uniqueItems: true,
+      description:
+        'The toolchains this project builds with, such as ["fasmg"] or ["ce", "tivars"]: the Toolchains window lists these (with "Show all" for the rest), and TIde offers to install the ones that are missing. Leave it out and TIde goes by the language, the calculator and the build line. [] means none.',
+    },
     calculator: {
       enum: ["ce", "plus", "nspire"],
       description:
@@ -294,6 +307,8 @@ export function readConfig(text: string): ProjectConfig {
     throw new Error('"calculator" is "ce", "plus" or "nspire".');
   if (c.language !== undefined && !["tibasic", "c", "cpp", "ez80", "z80", "tipython", "py2ez80", "lua"].includes(c.language))
     throw new Error('"language" is "tibasic", "c", "cpp", "ez80", "z80", "tipython", "py2ez80" or "lua".');
+  if (c.toolchains !== undefined && !(Array.isArray(c.toolchains) && c.toolchains.every((t) => (PROJECT_TOOLCHAINS as readonly string[]).includes(t))))
+    throw new Error(`"toolchains" is a list of ${PROJECT_TOOLCHAINS.join(", ")}.`);
   for (const key of ["prerun", "postrun"] as const) {
     const v = c[key];
     if (
