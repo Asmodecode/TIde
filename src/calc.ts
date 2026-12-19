@@ -12,7 +12,7 @@ import { confirmBox } from "./ext-ui";
 import { identifyCeRom, identifyRom, type RomInfo } from "./rominfo";
 import { fs, type CalcFileList } from "./store";
 import { connect, type Connected, type USBDeviceLike } from "./link";
-import { DbusLink, detectModel, modelFamily, keyCode, rawKey } from "./dbus";
+import { DbusLink, detectModel, modelFamily, keyCode, rawKey, programsIn, startKeys } from "./dbus";
 import { describeDevice } from "./evo";
 import { chooseConnection } from "./connections";
 import { openSerialPort } from "./serial";
@@ -1817,6 +1817,7 @@ export function createCalc(opts: {
         `${what} works in the emulator. On a real calculator, use its keys.`,
       );
     };
+    const assembly = new Map<string, boolean>();
     return {
       kind: "usb",
       model: nameOf(l.model),
@@ -1831,20 +1832,32 @@ export function createCalc(opts: {
       },
       press: pressOverUsb,
       // Groups only go into archive memory, as on the emulator.
-      send: (file) =>
-        l.send(
+      send: async (file) => {
+        await l.send(
           file.name,
           /\.8xg$/i.test(file.name) ? archived(file.bytes) : file.bytes,
-        ),
+        );
+        // Which of the programs sent are assembly, to start them with Asm(.
+        if (/\.8x[pg]$/i.test(file.name))
+          try {
+            for (const [name, asm] of programsIn(file.bytes, file.name)) assembly.set(name, asm);
+          } catch {
+            /* sent all the same: it just can't be told what it is */
+          }
+      },
       reset: () => {},
       stop: () => {
         if (link === l) link = null;
         void l.close();
       },
       async launch(name) {
-        throw new Error(
-          `Start it on the calculator: prgm, then ${name.toUpperCase()}.`,
-        );
+        const target = name.toUpperCase();
+        if (familyOf(l.model) !== "ce" && familyOf(l.model) !== "plus")
+          throw new Error(`Start it on the calculator: prgm, then ${target}.`);
+        await sleep(200);
+        for (const code of startKeys(target, assembly.get(target) ?? false)) await l.sendKey(code);
+        // The calculator answers Enter when the program ends: for one that waits for keys, not yet.
+        await l.sendKey(keyCode("enter")!).catch(() => {});
       },
       async type(text) {
         for (const c of text) await pressOverUsb(c === " " ? "0x99" : c);
@@ -1866,7 +1879,7 @@ export function createCalc(opts: {
       serial && serialLink?.remote
         ? "Run sends the program and starts it on the calculator, pressing its keys over the cable; key.press, key.type and app.open in tide.json do too."
         : serial ? "Run sends the program; start it from the calculator's prgm menu."
-          : "Run sends the program; start it from the calculator's prgm menu. The keypad here, key.press and key.type press its keys over the cable.";
+          : "Run sends the program and, on the 83 and 84 family, starts it by pressing its keys; key.press and key.type in tide.json do too.";
     setup(
       `Connected to the ${engine.model} over ${serial ? `the serial cable (${serialName})` : "USB"}.\nSend files to it, or build and run. ${runs}\nKeep it on the home screen while files are sent.`,
       "disconnect",

@@ -210,6 +210,23 @@ const KEY_NAMES: Record<string, number> = {
 /** The keypad's keys that aren't keys to TI-OS (they change what the next key does), and on. */
 const NOT_A_KEY = new Set(["2nd", "second", "alpha", "on"]);
 
+/**
+ * The programs in a calculator file, by name, and whether each is assembly (compiled): its data starts with AsmPrgm
+ * (BB 6D) on the 83 and 84 Plus, or the CE's (EF 7B).
+ */
+export function programsIn(bytes: Uint8Array, fileName: string): Map<string, boolean> {
+  const found = new Map<string, boolean>();
+  for (const v of parseVarFile(bytes, fileName).vars)
+    if (v.type === 0x05 || v.type === 0x06) found.set(varName(v), isAsm(v) || (v.data[2] === 0xef && v.data[3] === 0x7b));
+  return found;
+}
+
+/** The keys that start a program on the 83 and 84 family, as libticalcs's execute does: all but the last Enter. */
+export function startKeys(name: string, asm: boolean): number[] {
+  const letters = [...name.toUpperCase()].map((c) => charKey(c)).filter(Boolean);
+  return [KEY.quit, KEY.clear, KEY.clear, ...(asm ? [KEY.asm] : []), KEY.exec, ...letters];
+}
+
 /** A key code written in hex, such as 0x05 (enter) or 0xFC01: sent to the calculator as it is. */
 export const rawKey = (name: string) => (/^0x[0-9a-f]{1,4}$/i.test(name.trim()) ? Number(name.trim()) : 0);
 
