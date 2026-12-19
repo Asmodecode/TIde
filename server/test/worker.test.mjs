@@ -166,3 +166,13 @@ test("the cli.mjs packed in new extensions makes a package the registry accepts"
   assert.equal((await describe(bytes, "ada", false)).id, "ada.mine");
   rmSync(dir, { recursive: true, force: true });
 });
+
+test("pre-release versions", async () => {
+  const { newer } = await import("../src/worker.ts");
+  assert.ok(newer("0.1.0", "0.1.0-beta"));
+  assert.ok(newer("0.1.0-beta", "0.1.0-alpha"));
+  assert.ok(newer("0.1.0-beta.2", "0.1.0-beta"));
+  assert.ok(newer("0.2.0-beta", "0.1.0"));
+  assert.ok(!newer("0.1.0-beta", "0.1.0"));
+  assert.ok(!newer("0.1.0-beta", "0.1.0-beta"));
+});

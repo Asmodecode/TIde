@@ -990,7 +990,7 @@ function newer(a = "0", b = "0") {
     pb = b.split(".").map((n) => parseInt(n, 10) || 0);
   for (let i = 0; i < Math.max(pa.length, pb.length); i++)
     if ((pa[i] ?? 0) !== (pb[i] ?? 0)) return (pa[i] ?? 0) > (pb[i] ?? 0);
-  return false;
+  return /-/.test(b) && !/-/.test(a); // 1.0.0 is newer than 1.0.0-beta
 }
 
 async function writeBundled(b: BundledExtension) {

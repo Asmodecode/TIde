@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { packTideex } from "../src/tideex.ts";
-import { describe } from "./src/worker.ts";
+import { describe, newer } from "./src/worker.ts";
 
 const here = fileURLToPath(new URL(".", import.meta.url));
 const registry = process.argv[3] ?? "https://tide-extensions.xsamuraicoder.workers.dev";
@@ -22,8 +22,6 @@ const put = (key, bytes) => {
 };
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
   e.name.startsWith(".") || e.isSymbolicLink() ? [] : e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]);
-const numbers = (v) => v.split(".").map(Number);
-const newer = (a, b) => { const x = numbers(a), y = numbers(b); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i]; return false; };
 
 const listed = (await (await fetch(`${registry}/index.json`)).json()).extensions;
 const root = join(here, "..", "extensions");

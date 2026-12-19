@@ -76,7 +76,7 @@ export async function describe(bytes: Uint8Array, publisher: string, admin: bool
   for (const key of ["name", "id", "version", "author", "description"])
     if (typeof m?.[key] !== "string" || !m[key].trim()) throw new Refused(400, `extension.json needs "${key}".`);
   if (!/^[a-z0-9][a-z0-9.-]{2,63}$/.test(m.id)) throw new Refused(400, '"id" is 3 to 64 lower case letters, digits, "-" and ".".');
-  if (!/^\d{1,6}\.\d{1,6}\.\d{1,6}$/.test(m.version)) throw new Refused(400, '"version" is three numbers, such as 1.0.0.');
+  if (!/^\d{1,6}\.\d{1,6}\.\d{1,6}(-(alpha|beta|rc)(\.\d{1,3})?)?$/.test(m.version)) throw new Refused(400, '"version" is three numbers, such as 1.0.0, or a pre-release of them, such as 0.1.0-beta.');
   if (m.name.length > 50 || m.author.length > 50 || m.description.length > 300) throw new Refused(400, "The name and author are at most 50 characters, the description 300.");
   if (m.id.startsWith("local.")) throw new Refused(400, 'Ids starting "local." are for extensions that stay on your computer.');
   if (!admin && (m.id.startsWith("tide.") || /^\s*tide\s*$/i.test(m.author))) throw new Refused(403, 'Ids starting "tide." and the author "TIde" are TIde\'s own.');
@@ -92,7 +92,13 @@ export async function describe(bytes: Uint8Array, publisher: string, admin: bool
   return { id: m.id, name: m.name, version: m.version, author: m.author, publisher, description: m.description, file: `${m.id}-${m.version}.TIdeex`, size: bytes.length, runsCode: !!m.main, adds, icon, platforms: m.platforms };
 }
 
-const newer = (a: string, b: string) => { const x = a.split(".").map(Number), y = b.split(".").map(Number); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i]; return false; };
+/** Whether version a is above b: by the numbers, then a finished version over its pre-release, then alpha, beta, rc. */
+export const newer = (a: string, b: string) => {
+  const parts = (v: string) => { const [, x, y, z, stage, n] = /^(\d+)\.(\d+)\.(\d+)(?:-([a-z]+)(?:\.(\d+))?)?$/.exec(v)!; return [+x, +y, +z, stage ? ["alpha", "beta", "rc"].indexOf(stage) : 3, +(n ?? 0)]; };
+  const x = parts(a), y = parts(b);
+  for (let i = 0; i < 5; i++) if (x[i] !== y[i]) return x[i] > y[i];
+  return false;
+};
 
 async function readIndex(bucket: Bucket): Promise<Entry[]> {
   const object = await bucket.get("public/index.json");
