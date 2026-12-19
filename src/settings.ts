@@ -17,6 +17,12 @@ export interface Settings {
   cedevHome: string;
   /** NDLESS_HOME for building Ndless (TI-Nspire) projects; its bin folders are put on PATH for make. */
   ndlessHome: string;
+  /** The extra toolchains' folders (tools.ts): where each is, or empty if it's on PATH. */
+  fasmgHome: string;
+  sdccHome: string;
+  z88dkHome: string;
+  py2ez80Home: string;
+  tivarsHome: string;
   /** More folders put first on PATH for builds, scripts and steps, one per line. */
   toolchainPath: string;
   /** How to run Luna (packs .lua/.py into .tns); a path if it isn't on PATH. */
@@ -47,6 +53,11 @@ const DEFAULTS: Settings = {
   sendClibs: true,
   cedevHome: "",
   ndlessHome: "",
+  fasmgHome: "",
+  sdccHome: "",
+  z88dkHome: "",
+  py2ez80Home: "",
+  tivarsHome: "",
   toolchainPath: "",
   luna: "luna",
   checkUpdates: true,

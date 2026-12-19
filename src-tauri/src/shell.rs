@@ -7,6 +7,8 @@
 use serde::Serialize;
 use std::collections::HashMap;
 use std::io::{Read, Write};
+#[cfg(desktop)]
+use std::path::PathBuf;
 use std::process::{Child, ChildStdin, Command, Stdio};
 use std::sync::{Arc, Mutex};
 use tauri::{AppHandle, Emitter, State};
@@ -101,8 +103,20 @@ fn pump(app: AppHandle, id: u32, mut from: impl Read + Send + 'static, err: bool
 pub(crate) fn add_env(cmd: &mut Command, env: Option<HashMap<String, String>>) {
     let Some(mut env) = env else { return };
     let extra = env.remove("TIDE_PATH");
+    // The extra toolchains (tools.rs): TIDE_TOOL_<NAME> is where each is, from its setting.
+    let mut tool_bins: Vec<std::path::PathBuf> = Vec::new();
+    #[cfg(desktop)]
+    let mut tool_vars = Vec::new();
+    #[cfg(desktop)]
+    for kind in crate::tools::KINDS {
+        if let Some(home) = env.remove(&format!("TIDE_TOOL_{}", kind.to_uppercase())) {
+            let (bins, vars) = crate::tools::layout(kind, &home);
+            tool_bins.extend(bins);
+            tool_vars.extend(vars.into_iter().filter(|v| !v.value.is_empty()));
+        }
+    }
     if !env.contains_key("PATH") {
-        let bins = toolchain_bins(extra.as_deref(), env.get("CEDEV").map(String::as_str), env.get("NDLESS_HOME").map(String::as_str));
+        let bins = toolchain_bins(extra.as_deref(), env.get("CEDEV").map(String::as_str), env.get("NDLESS_HOME").map(String::as_str), tool_bins);
         if let (false, Some(path)) = (bins.is_empty(), std::env::var_os("PATH")) {
             let all = bins.into_iter().chain(std::env::split_paths(&path));
             if let Ok(joined) = std::env::join_paths(all) {
@@ -110,11 +124,24 @@ pub(crate) fn add_env(cmd: &mut Command, env: Option<HashMap<String, String>>) {
             }
         }
     }
+    #[cfg(desktop)]
+    for var in tool_vars {
+        if env.contains_key(var.name) {
+            continue;
+        }
+        // A list keeps what's in the environment already, after the tool's folder.
+        let value = match (var.list, std::env::var_os(var.name)) {
+            (true, Some(old)) if !old.is_empty() => std::env::join_paths(std::iter::once(PathBuf::from(&var.value)).chain(std::env::split_paths(&old))).unwrap_or_else(|_| var.value.clone().into()),
+            _ => var.value.clone().into(),
+        };
+        cmd.env(var.name, value);
+    }
     cmd.envs(env);
 }
 
-/// The folders `add_env` puts first on PATH, in order: TIDE_PATH's, then the CE toolchain's, then the Ndless SDK's.
-fn toolchain_bins(extra: Option<&str>, cedev: Option<&str>, ndless: Option<&str>) -> Vec<std::path::PathBuf> {
+/// The folders `add_env` puts first on PATH, in order: TIDE_PATH's, then the CE toolchain's, then the Ndless SDK's,
+/// then the extra toolchains'.
+fn toolchain_bins(extra: Option<&str>, cedev: Option<&str>, ndless: Option<&str>, tools: Vec<std::path::PathBuf>) -> Vec<std::path::PathBuf> {
     use std::path::{Path, PathBuf};
     let mut dirs: Vec<PathBuf> = extra
         .map(|list| list.lines().map(str::trim).filter(|l| !l.is_empty()).map(PathBuf::from).collect())
@@ -125,6 +152,7 @@ fn toolchain_bins(extra: Option<&str>, cedev: Option<&str>, ndless: Option<&str>
     if let Some(home) = ndless.filter(|h| !h.trim().is_empty()) {
         dirs.extend(["bin", "ndless-sdk/bin"].iter().map(|sub| Path::new(home.trim()).join(sub)));
     }
+    dirs.extend(tools);
     dirs.retain(|p| p.is_dir());
     dirs.dedup();
     dirs
@@ -228,6 +256,23 @@ mod tests {
         assert!(text.contains("first") && text.contains("from-tide"), "{text}");
     }
 
+    #[cfg(all(desktop, not(windows)))]
+    #[test]
+    fn an_extra_toolchain_is_on_path_with_its_variables() {
+        let base = std::env::temp_dir().join(format!("tide-tool-env-{}", std::process::id()));
+        std::fs::create_dir_all(base.join("fasmg/bin")).unwrap();
+        std::fs::create_dir_all(base.join("fasmg/include")).unwrap();
+        let mut cmd = shell_command("echo \"$PATH\" && echo \"$INCLUDE\"");
+        let mut env = HashMap::new();
+        env.insert("TIDE_TOOL_FASMG".to_string(), base.join("fasmg").to_string_lossy().into_owned());
+        add_env(&mut cmd, Some(env));
+        let out = String::from_utf8_lossy(&cmd.output().unwrap().stdout).into_owned();
+        let mut lines = out.lines();
+        assert!(lines.next().unwrap().starts_with(&format!("{}:", base.join("fasmg/bin").display())), "{out}");
+        assert!(lines.next().unwrap().starts_with(&base.join("fasmg/include").to_string_lossy().into_owned()), "{out}");
+        std::fs::remove_dir_all(base).unwrap();
+    }
+
     #[test]
     fn the_shell_runs_pipes_and_and() {
         #[cfg(windows)]
@@ -250,9 +295,9 @@ mod tests {
             std::fs::create_dir_all(dir).unwrap();
         }
         let list = format!("{}\n{}\n", extra.display(), base.join("missing").display());
-        let bins = toolchain_bins(Some(&list), cedev.to_str(), ndless.to_str());
+        let bins = toolchain_bins(Some(&list), cedev.to_str(), ndless.to_str(), Vec::new());
         assert_eq!(bins, vec![extra, cedev.join("bin"), ndless.join("ndless-sdk/bin")]);
-        assert!(toolchain_bins(None, Some("  "), None).is_empty());
+        assert!(toolchain_bins(None, Some("  "), None, Vec::new()).is_empty());
         std::fs::remove_dir_all(base).unwrap();
     }
 }

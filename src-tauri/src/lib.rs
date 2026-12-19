@@ -31,6 +31,8 @@ mod shell;
 #[cfg(any(desktop, target_os = "android"))]
 mod toolchain;
 #[cfg(desktop)]
+mod tools;
+#[cfg(desktop)]
 mod update;
 #[cfg(any(desktop, target_os = "android"))]
 mod watch;
@@ -283,6 +285,7 @@ pub fn run() {
             toolchain::toolchain_status,
             toolchain::toolchain_install_ce,
             toolchain::toolchain_set_path,
+            tools::tool_install,
             emulator::emulator_install,
             emulator::emulator_stage,
             emulator::emulator_run,

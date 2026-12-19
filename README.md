@@ -278,6 +278,7 @@ cargo test --lib
 
 ### Also
 
+- The extra toolchains TIde downloads (Settings menu → Toolchains): [fasmg](https://flatassembler.net/) by Tomasz Grysztar with [fasmg-ez80](https://github.com/jacobly0/fasmg-ez80) (jacobly0), [SDCC](https://sdcc.sourceforge.net/), [z88dk](https://github.com/z88dk/z88dk), [py2ez80](https://github.com/Voblit/py2ez80) and [tivars](https://github.com/TI-Toolkit/tivars_lib_py) by TI-Toolkit.
 - The serial link follows the [TI Link Protocol Guide](https://merthsoft.com/linkguide/).
 - TIde works with [Ndless](https://github.com/ndless-nspire/Ndless), [Luna](https://github.com/ndless-nspire/Luna) and [py2ez80](https://github.com/Voblit/py2ez80), which you install yourself.
 

@@ -14,20 +14,20 @@ const CEDEV_VERSION: &str = "v15.0";
 #[derive(Serialize)]
 pub struct ToolchainStatus {
     /** Whether the toolchain is there: its folder in Settings, or on PATH. */
-    found: bool,
+    pub(crate) found: bool,
     /** Where it is: the toolchain's folder, or Luna's program. */
-    path: Option<String>,
+    pub(crate) path: Option<String>,
     /** Whether make is there too, for the toolchains whose builds run it. */
-    make: bool,
+    pub(crate) make: bool,
 }
 
 /// A program's file name on this system: "make.exe" on Windows.
-fn exe(name: &str) -> String {
+pub(crate) fn exe(name: &str) -> String {
     if cfg!(windows) { format!("{name}.exe") } else { name.to_string() }
 }
 
 /// A program in one of `dirs`, then on PATH.
-fn which(name: &str, dirs: &[PathBuf]) -> Option<PathBuf> {
+pub(crate) fn which(name: &str, dirs: &[PathBuf]) -> Option<PathBuf> {
     let file = exe(name);
     let path = std::env::var_os("PATH");
     dirs.iter()
@@ -78,11 +78,13 @@ pub fn toolchain_status(kind: String, home: Option<String>) -> Result<ToolchainS
             };
             ToolchainStatus { found: found.is_some(), path: found.map(display), make: true }
         }
+        #[cfg(desktop)]
+        other if crate::tools::is_tool(other) => crate::tools::status(other, home)?,
         other => return Err(format!("TIde doesn't know the toolchain \"{other}\".")),
     })
 }
 
-fn display(path: PathBuf) -> String {
+pub(crate) fn display(path: PathBuf) -> String {
     path.to_string_lossy().into_owned()
 }
 
@@ -107,7 +109,7 @@ fn cedev_asset() -> Result<&'static str, String> {
 }
 
 /// Quiet child processes: no console window flashes up on Windows.
-fn command(program: &str) -> Command {
+pub(crate) fn command(program: &str) -> Command {
     #[allow(unused_mut)]
     let mut cmd = Command::new(program);
     #[cfg(windows)]
@@ -118,7 +120,7 @@ fn command(program: &str) -> Command {
     cmd
 }
 
-fn run(cmd: &mut Command, what: &str) -> Result<(), String> {
+pub(crate) fn run(cmd: &mut Command, what: &str) -> Result<(), String> {
     let out = cmd.output().map_err(|e| format!("Could not run {what}: {e}"))?;
     if out.status.success() {
         return Ok(());
@@ -212,7 +214,7 @@ pub fn toolchain_install_ce(app: tauri::AppHandle) -> Result<String, String> {
     let _ = fs::remove_dir_all(&work);
     // So make, convbin and cedev-config work in any terminal too, not only in TIde's builds. The
     // toolchain is installed either way, so a PATH TIde couldn't change isn't an error.
-    let _ = set_user_path("ce", &toolchain_bin_dirs("ce", &display(target.clone())));
+    let _ = set_user_path("ce", &toolchain_bin_dirs("ce", &display(target.clone())), &[]);
     Ok(display(target))
 }
 
@@ -223,6 +225,11 @@ fn path_names(kind: &str) -> Result<(&'static str, &'static str), String> {
         "ce" => Ok(("# Added by TIde: the CE toolchain's programs", "ce-toolchain")),
         "ndless" => Ok(("# Added by TIde: the Ndless SDK's programs", "ndless-sdk")),
         "luna" => Ok(("# Added by TIde: Luna", "luna")),
+        "fasmg" => Ok(("# Added by TIde: fasmg and the ez80 includes", "fasmg")),
+        "sdcc" => Ok(("# Added by TIde: SDCC", "sdcc")),
+        "z88dk" => Ok(("# Added by TIde: z88dk", "z88dk")),
+        "py2ez80" => Ok(("# Added by TIde: py2ez80", "py2ez80")),
+        "tivars" => Ok(("# Added by TIde: tivars", "tivars")),
         _ => Err(format!("TIde has no toolchain called {kind}")),
     }
 }
@@ -256,8 +263,30 @@ pub fn toolchain_set_path(kind: String, home: Option<String>) -> Result<(), Stri
         return Ok(());
     }
     #[cfg(not(target_os = "android"))]
-    set_user_path(&kind, &toolchain_bin_dirs(&kind, home.as_deref().unwrap_or("")))
+    {
+        let home = home.as_deref().unwrap_or("");
+        #[cfg(desktop)]
+        if crate::tools::is_tool(&kind) {
+            let (dirs, vars) = crate::tools::layout(&kind, home);
+            return set_user_path(&kind, &dirs, &vars);
+        }
+        set_user_path(&kind, &toolchain_bin_dirs(&kind, home), &[])
+    }
 }
+
+#[cfg(not(desktop))]
+mod tools_stub {
+    /// What a tool needs set: only the desktop app installs the extra toolchains.
+    pub struct Var {
+        pub name: &'static str,
+        pub value: String,
+        pub list: bool,
+    }
+}
+#[cfg(desktop)]
+use crate::tools::Var;
+#[cfg(not(desktop))]
+use tools_stub::Var;
 
 /// Sets a toolchain's folders on the user's PATH (none: takes its entry off), for programs and
 /// terminals started from now on (not ones already open). Windows: the user's Path in the registry.
@@ -265,12 +294,10 @@ pub fn toolchain_set_path(kind: String, home: Option<String>) -> Result<(), Stri
 /// ~/.bash_login or ~/.zprofile when bash or zsh read those instead), fish's conf.d, and on Linux
 /// systemd's environment.d, which desktop sessions read. Each toolchain's block replaces its last.
 #[cfg(not(windows))]
-fn set_user_path(kind: &str, dirs: &[PathBuf]) -> Result<(), String> {
+fn set_user_path(kind: &str, dirs: &[PathBuf], vars: &[Var]) -> Result<(), String> {
     let (mark, name) = path_names(kind)?;
     let home = PathBuf::from(std::env::var_os("HOME").ok_or("HOME isn't set")?);
-    let quoted: Vec<String> = dirs.iter().map(|d| d.to_string_lossy().replace('\\', "\\\\").replace('"', "\\\"")).collect();
-    let joined = quoted.join(":");
-    let block = if dirs.is_empty() { String::new() } else { format!("{mark}\nexport PATH=\"{joined}:$PATH\"\n{mark} end\n") };
+    let block = sh_block(mark, dirs, vars);
     let mut files = vec![home.join(".profile")];
     for file in [".bash_profile", ".bash_login"] {
         if home.join(file).is_file() {
@@ -289,20 +316,66 @@ fn set_user_path(kind: &str, dirs: &[PathBuf]) -> Result<(), String> {
         }
     }
     let config = std::env::var_os("XDG_CONFIG_HOME").map(PathBuf::from).unwrap_or_else(|| home.join(".config"));
+    let set: Vec<&Var> = vars.iter().filter(|v| !v.value.is_empty()).collect();
+    let nothing = dirs.is_empty() && set.is_empty();
     if config.join("fish").is_dir() {
-        let fish = quoted.iter().map(|d| format!("\"{d}\"")).collect::<Vec<_>>().join(" ");
-        own_file(&config.join("fish/conf.d").join(format!("tide-{name}.fish")), dirs, format!("{mark}\nfish_add_path --global {fish}\n"))?;
+        let mut text = format!("{mark}\n");
+        if !dirs.is_empty() {
+            let fish = dirs.iter().map(|d| format!("\"{}\"", sh_quote(&d.to_string_lossy()))).collect::<Vec<_>>().join(" ");
+            text += &format!("fish_add_path --global {fish}\n");
+        }
+        for v in &set {
+            let path = if v.list { "--path " } else { "" };
+            let rest = if v.list { format!(" ${}", v.name) } else { String::new() };
+            text += &format!("set -gx {path}{} \"{}\"{rest}\n", v.name, sh_quote(&v.value));
+        }
+        own_file(&config.join("fish/conf.d").join(format!("tide-{name}.fish")), nothing, text)?;
     }
     if cfg!(target_os = "linux") {
-        own_file(&config.join("environment.d").join(format!("60-tide-{name}.conf")), dirs, format!("{mark}\nPATH=\"{joined}:${{PATH}}\"\n"))?;
+        let mut text = format!("{mark}\n");
+        if !dirs.is_empty() {
+            let joined = dirs.iter().map(|d| sh_quote(&d.to_string_lossy())).collect::<Vec<_>>().join(":");
+            text += &format!("PATH=\"{joined}:${{PATH}}\"\n");
+        }
+        for v in &set {
+            let value = sh_quote(&v.value);
+            text += &if v.list { format!("{0}=\"{value}${{{0}:+:${{{0}}}}}\"\n", v.name) } else { format!("{}=\"{value}\"\n", v.name) };
+        }
+        own_file(&config.join("environment.d").join(format!("60-tide-{name}.conf")), nothing, text)?;
     }
     Ok(())
 }
 
-/// A file that's TIde's alone: written with `text`, or removed when there are no folders.
+/// A value for inside double quotes in a shell startup file.
 #[cfg(not(windows))]
-fn own_file(file: &Path, dirs: &[PathBuf], text: String) -> Result<(), String> {
-    if dirs.is_empty() {
+fn sh_quote(value: &str) -> String {
+    value.replace('\\', "\\\\").replace('"', "\\\"").replace('$', "\\$").replace('`', "\\`")
+}
+
+/// A toolchain's block for a shell's startup file: its folders on PATH and its variables (a list's
+/// folder goes first in what's there). Empty when it has neither.
+#[cfg(not(windows))]
+fn sh_block(mark: &str, dirs: &[PathBuf], vars: &[Var]) -> String {
+    let set: Vec<&Var> = vars.iter().filter(|v| !v.value.is_empty()).collect();
+    if dirs.is_empty() && set.is_empty() {
+        return String::new();
+    }
+    let mut block = format!("{mark}\n");
+    if !dirs.is_empty() {
+        let joined = dirs.iter().map(|d| sh_quote(&d.to_string_lossy())).collect::<Vec<_>>().join(":");
+        block += &format!("export PATH=\"{joined}:$PATH\"\n");
+    }
+    for v in set {
+        let value = sh_quote(&v.value);
+        block += &if v.list { format!("export {0}=\"{value}${{{0}:+:${0}}}\"\n", v.name) } else { format!("export {}=\"{value}\"\n", v.name) };
+    }
+    block + &format!("{mark} end\n")
+}
+
+/// A file that's TIde's alone: written with `text`, or removed when `nothing` is to be in it.
+#[cfg(not(windows))]
+fn own_file(file: &Path, nothing: bool, text: String) -> Result<(), String> {
+    if nothing {
         return match fs::remove_file(file) {
             Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(format!("{}: {e}", file.display())),
             _ => Ok(()),
@@ -338,7 +411,7 @@ fn with_block(text: &str, mark: &str, block: &str) -> String {
 /// one, and a folder that was on Path before TIde is never taken off. Path stays an expandable
 /// string, so entries like %USERPROFILE%\... still work; then Windows is told it changed.
 #[cfg(windows)]
-fn set_user_path(kind: &str, dirs: &[PathBuf]) -> Result<(), String> {
+fn set_user_path(kind: &str, dirs: &[PathBuf], vars: &[Var]) -> Result<(), String> {
     const SCRIPT: &str = r#"
 $name = $env:TIDE_PATH_NAME
 $new = @($env:TIDE_PATH_DIRS -split ';' | Where-Object { $_ -ne '' })
@@ -354,6 +427,23 @@ foreach ($dir in $new) {
 }
 $key.SetValue('Path', ($parts -join ';'), [Microsoft.Win32.RegistryValueKind]::ExpandString)
 if ($mine.Count) { $key.SetValue($name, ($mine -join ';')) } else { $key.DeleteValue($name, $false) }
+# The toolchain's variables: name|list|value, one a line (an empty value takes it away). A list keeps what
+# was there, with the folder TIde added last time taken out; a value is replaced.
+foreach ($line in @($env:TIDE_PATH_VARS -split "`n" | Where-Object { $_ -ne '' })) {
+    $n, $list, $value = $line -split '\|', 3
+    $mark = "$name`_$n"
+    $mine = [string]$key.GetValue($mark, '')
+    $now = [string]$key.GetValue($n, '', [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames)
+    $rest = @($now -split ';' | Where-Object { $_ -ne '' -and $_ -ne $mine })
+    if ($value -ne '') {
+        if ($list -eq '1') { $key.SetValue($n, ((@($value) + $rest) -join ';'), [Microsoft.Win32.RegistryValueKind]::ExpandString) }
+        else { $key.SetValue($n, $value) }
+        $key.SetValue($mark, $value)
+    } else {
+        if ($rest.Count) { $key.SetValue($n, ($rest -join ';'), [Microsoft.Win32.RegistryValueKind]::ExpandString) } else { $key.DeleteValue($n, $false) }
+        $key.DeleteValue($mark, $false)
+    }
+}
 [Environment]::SetEnvironmentVariable('TIDE_PATH_CHANGED', $null, 'User')
 "#;
     let (_, name) = path_names(kind)?;
@@ -362,7 +452,8 @@ if ($mine.Count) { $key.SetValue($name, ($mine -join ';')) } else { $key.DeleteV
         command("powershell")
             .args(["-NoProfile", "-NonInteractive", "-Command", SCRIPT])
             .env("TIDE_PATH_NAME", format!("TIDE_PATH_{}", name.to_uppercase().replace('-', "_")))
-            .env("TIDE_PATH_DIRS", dirs.join(";")),
+            .env("TIDE_PATH_DIRS", dirs.join(";"))
+            .env("TIDE_PATH_VARS", vars.iter().map(|v| format!("{}|{}|{}", v.name, if v.list { 1 } else { 0 }, v.value)).collect::<Vec<_>>().join("\n")),
         "Adding the toolchain to your Path",
     )
 }
@@ -401,6 +492,24 @@ mod tests {
         assert_eq!(removed, "alias ll='ls -l'\nexport EDITOR=vi\n");
         assert_eq!(with_block("x\n", ce, ""), "x\n");
         assert_eq!(with_block("", ce, &block(ce, "/a/bin")), block(ce, "/a/bin"));
+    }
+
+    #[cfg(all(desktop, not(windows)))]
+    #[test]
+    fn a_tools_block_has_its_folders_and_variables() {
+        let (mark, _) = path_names("fasmg").unwrap();
+        let vars = [
+            Var { name: "INCLUDE", value: "/t/fasmg/include".into(), list: true },
+            Var { name: "SDCC_HOME", value: "/t/a b/\"$x\"".into(), list: false },
+        ];
+        let block = sh_block(mark, &[PathBuf::from("/t/fasmg/bin")], &vars);
+        assert_eq!(
+            block,
+            format!("{mark}\nexport PATH=\"/t/fasmg/bin:$PATH\"\nexport INCLUDE=\"/t/fasmg/include${{INCLUDE:+:$INCLUDE}}\"\nexport SDCC_HOME=\"/t/a b/\\\"\\$x\\\"\"\n{mark} end\n")
+        );
+        // Taking it away: no folders, and variables without values.
+        let none = [Var { name: "INCLUDE", value: String::new(), list: true }];
+        assert_eq!(sh_block(mark, &[], &none), "");
     }
 
     #[test]

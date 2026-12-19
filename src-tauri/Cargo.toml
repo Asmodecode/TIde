@@ -34,6 +34,8 @@ tauri-plugin-process = "2"
 tauri-plugin-deep-link = "2"
 tauri-plugin-single-instance = { version = "2", features = ["deep-link"] }
 trash = "5"
+# The extra toolchains (tools.rs): their .zip downloads.
+zip = { version = "2", default-features = false, features = ["deflate"] }
 notify = "8"
 nusb = "0.2.9"
 portable-pty = "0.9.0"

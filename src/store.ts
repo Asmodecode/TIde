@@ -1,3 +1,4 @@
+import type { ToolKind } from "./tools";
 import { invoke } from "@tauri-apps/api/core";
 import { BROWSER, webCalc, webFs } from "./webfs";
 import { ANDROID_APP, DESKTOP_APP } from "./platform";
@@ -207,11 +208,13 @@ export interface Fs {
     installCe(): Promise<string>;
     /** Puts the toolchain's programs on the user's PATH, from its setting (empty: takes them off). */
     setPath(kind: ToolchainKind, home: string): Promise<void>;
+    /** Downloads one of the extra toolchains (tools.ts) into TIde's data folder; resolves with its folder. */
+    installTool(kind: ToolKind): Promise<string>;
   };
 }
 
 /** "ce": the CE C/C++ toolchain (CEdev). "ndless": the Ndless SDK, for the TI-Nspire. "luna": Luna, which packs .tns scripts. */
-export type ToolchainKind = "ce" | "ndless" | "luna";
+export type ToolchainKind = "ce" | "ndless" | "luna" | ToolKind;
 export interface ToolchainStatus {
   found: boolean;
   /** The toolchain's folder, or Luna's program. */
@@ -407,6 +410,7 @@ const baseFs: Fs = isTauri
         status: (kind, home) => invoke<ToolchainStatus>("toolchain_status", { kind, home: home || null }),
         installCe: () => invoke<string>("toolchain_install_ce"),
         setPath: (kind, home) => invoke<void>("toolchain_set_path", { kind, home: home || null }),
+        installTool: (kind) => invoke<string>("tool_install", { kind }),
       },
       emulator: {
         status: () => invoke<string | null>("emulator_status"),
@@ -455,6 +459,7 @@ const baseFs: Fs = isTauri
         status: async () => ({ found: true, path: null, make: true }),
         installCe: desktopOnly,
         setPath: async () => {},
+        installTool: desktopOnly,
       },
       emulator: {
         status: async () => null,

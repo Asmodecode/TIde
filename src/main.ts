@@ -30,6 +30,8 @@ import { isMac, keys, mod } from "./keys";
 import { openWindow, titleWindow, windowStart, type WindowStart } from "./windows";
 import "./select-popup"; // TIde's own option list for every <select>
 import { offerToolchain, type ToolchainOffer } from "./toolchain-setup";
+import { showToolchains, type ToolchainRow } from "./toolchains-view";
+import { TOOLS, TOOL_KINDS, isToolKind, operatingSystem, toolEnv, toolsNamedIn, type ToolKind } from "./tools";
 import { SEND_TYPES, TREE_DRAG, createCalc, unbundle } from "./calc";
 import {
   ENCODINGS,
@@ -1317,8 +1319,23 @@ async function neededToolchain(): Promise<ToolchainKind | null> {
   return calculator === "ce" && builds && compiled ? "ce" : null;
 }
 
+/** The extra toolchains (tools.ts) the project's build line or Makefile runs, and py2ez80 for a py2ez80 project. */
+async function neededTools(): Promise<ToolKind[]> {
+  if (fs.web || !project) return [];
+  let text = config.build ?? "";
+  for (const name of ["Makefile", "makefile", "GNUmakefile"]) {
+    text += `\n${await fs.readFile(joinPath(project.root, name)).catch(() => "")}`;
+  }
+  const kinds = toolsNamedIn(text);
+  if (config.language === "py2ez80" && !kinds.includes("py2ez80")) kinds.push("py2ez80");
+  return kinds;
+}
+
 /** The setting that says where a toolchain is. */
-const TOOLCHAIN_SETTING = { ce: "cedevHome", ndless: "ndlessHome", luna: "luna" } as const;
+const TOOLCHAIN_SETTING = {
+  ce: "cedevHome", ndless: "ndlessHome", luna: "luna",
+  fasmg: "fasmgHome", sdcc: "sdccHome", z88dk: "z88dkHome", py2ez80: "py2ez80Home", tivars: "tivarsHome",
+} as const;
 
 /**
  * Keeps each toolchain on the user's PATH, so its programs work in any terminal: when its setting
@@ -1351,23 +1368,28 @@ onSettingsChange((s) => {
  * Resolves when the window closes, or at once when nothing's missing.
  */
 async function checkToolchain() {
-  const kind = await neededToolchain();
-  if (!kind || !project) return;
-  const root = project.root, key = `${root}\n${kind}`;
-  if (toolchainAsked.has(key) || toolchainSkipped().includes(key)) return;
-  const home = await expandHome(settings()[TOOLCHAIN_SETTING[kind]]);
-  const status = await fs.toolchain.status(kind, home).catch(() => null);
-  if (!status || (status.found && status.make) || project?.root !== root) return;
-  toolchainAsked.add(key);
-  const answer = await offerToolchain(toolchainOffer(kind, status, project.name));
-  if (answer === "never") {
-    try {
-      localStorage.setItem(TOOLCHAIN_SKIP_PREF, JSON.stringify([...new Set([...toolchainSkipped(), key])].slice(-200)));
-    } catch {
-      /* storage unavailable */
+  const kinds: ToolchainKind[] = [];
+  const main = await neededToolchain();
+  if (main) kinds.push(main);
+  kinds.push(...(await neededTools()));
+  for (const kind of kinds) {
+    if (!project) return;
+    const root = project.root, key = `${root}\n${kind}`;
+    if (toolchainAsked.has(key) || toolchainSkipped().includes(key)) continue;
+    const home = await expandHome(settings()[TOOLCHAIN_SETTING[kind]]);
+    const status = await fs.toolchain.status(kind, home).catch(() => null);
+    if (!status || (status.found && status.make) || project?.root !== root) continue;
+    toolchainAsked.add(key);
+    const answer = await offerToolchain(toolchainOffer(kind, status, project.name));
+    if (answer === "never") {
+      try {
+        localStorage.setItem(TOOLCHAIN_SKIP_PREF, JSON.stringify([...new Set([...toolchainSkipped(), key])].slice(-200)));
+      } catch {
+        /* storage unavailable */
+      }
+    } else if (answer === "installed" || answer === "used") {
+      refreshSettingsPage();
     }
-  } else if (answer === "installed" || answer === "used") {
-    refreshSettingsPage();
   }
 }
 
@@ -1419,6 +1441,31 @@ function toolchainOffer(kind: ToolchainKind, status: ToolchainStatus, name: stri
       openUrl,
     };
   }
+  if (isToolKind(kind)) {
+    const tool = TOOLS[kind];
+    const why = tool.unavailable(operatingSystem());
+    return {
+      title: `Install ${tool.name}?`,
+      body: `${name}'s build uses ${tool.name}, which TIde can't find. ${tool.summary}${why ? "" : ` TIde can download it (${tool.size}) into its data folder and use it for every project.`}`,
+      note: why ?? undefined,
+      install: why
+        ? undefined
+        : {
+            label: "Download and install",
+            busy: `Downloading… (${tool.size})`,
+            run: async () => {
+              const path = await fs.toolchain.installTool(kind);
+              setSetting(tool.setting, path);
+              setMessage(`Installed ${tool.name}`);
+              return `Installed in ${path}. Settings → Toolchains has it.`;
+            },
+          },
+      use: { label: "Use one I have…", run: useFolder(tool.name, tool.has) },
+      guide: tool.guide,
+      remember,
+      openUrl,
+    };
+  }
   if (kind === "ndless") {
     return {
       title: "Set up the Ndless SDK?",
@@ -1450,6 +1497,58 @@ function toolchainOffer(kind: ToolchainKind, status: ToolchainStatus, name: stri
   };
 }
 
+/** The Toolchains window: the CE toolchain and the extra ones, each with what can be done about it (desktop app). */
+function openToolchains() {
+  if (fs.web || fs.android) return setMessage("Toolchains are set up in the desktop app. The web version builds in the browser.");
+  const openUrl = (url: string) => void import("@tauri-apps/plugin-opener").then((o) => o.openUrl(url));
+  const use = (kind: ToolchainKind, what: string, check: string, setting: (typeof TOOLCHAIN_SETTING)[ToolchainKind]) => async () => {
+    const folder = await fs.pickFolder();
+    if (!folder) return false;
+    if (!(await fs.toolchain.status(kind, folder)).found) throw new Error(`${folder} isn't ${what}: it has no ${check}. Pick the folder it's installed in.`);
+    setSetting(setting, folder);
+    refreshSettingsPage();
+    return true;
+  };
+  const rows: ToolchainRow[] = [
+    {
+      name: "CE C/C++ toolchain",
+      summary: "CEdev: builds CE programs in C, C++ and eZ80 assembly.",
+      status: async () => fs.toolchain.status("ce", await expandHome(settings().cedevHome)),
+      install: {
+        size: "about 50 MB",
+        run: async () => {
+          const path = await fs.toolchain.installCe();
+          setSetting("cedevHome", path);
+          return `Installed in ${path}.`;
+        },
+      },
+      use: use("ce", "the CE toolchain", "meta/makefile.mk", "cedevHome"),
+      guide: { label: "About the toolchain", url: "https://ce-programming.github.io/toolchain/static/getting-started.html" },
+    },
+    ...TOOL_KINDS.map((kind): ToolchainRow => {
+      const tool = TOOLS[kind];
+      const why = tool.unavailable(operatingSystem());
+      return {
+        name: tool.name,
+        summary: tool.summary,
+        status: async () => fs.toolchain.status(kind, await expandHome(settings()[tool.setting])),
+        install: why ? undefined : {
+          size: tool.size,
+          run: async () => {
+            const path = await fs.toolchain.installTool(kind);
+            setSetting(tool.setting, path);
+            return `Installed in ${path}.`;
+          },
+        },
+        unavailable: why,
+        use: use(kind, tool.name, tool.has, tool.setting),
+        guide: tool.guide,
+      };
+    }),
+  ];
+  void showToolchains(rows, openUrl).then(refreshSettingsPage);
+}
+
 /** Whether the open project builds for the Nspire: its tide.json, its target, or its Makefile's Ndless tools. */
 const nspireProject = async () =>
   config.calculator === "nspire" || (!!project && getTarget() === "nspire") || (await makefileIsNdless());
@@ -1467,6 +1566,7 @@ async function toolchainEnv(): Promise<Record<string, string> | undefined> {
   } else if (s.cedevHome.trim()) env.CEDEV = await expandHome(s.cedevHome);
   const extra = await Promise.all(pathList(s.toolchainPath).map(expandHome));
   if (extra.length) env.TIDE_PATH = extra.join("\n");
+  Object.assign(env, await toolEnv(s, expandHome));
   return Object.keys(env).length ? env : undefined;
 }
 /** The folders in the "More folders on PATH" setting: separated by ; or new lines. */
@@ -1838,6 +1938,23 @@ function settingRows(): Row[] {
         placeholder: "path to the Ndless SDK",
       },
     },
+    ...TOOL_KINDS.map((kind) => ({
+      section: "Toolchains",
+      label: `${TOOLS[kind].name} folder`,
+      description: `${TOOLS[kind].summary} Its folder has ${TOOLS[kind].has}; the programs go on PATH for builds and in terminals. Empty if it's already on PATH. The Toolchains window (Settings menu) downloads it.`,
+      control: {
+        kind: "text" as const,
+        get: () => s[TOOLS[kind].setting],
+        set: (v: string) => setSetting(TOOLS[kind].setting, v),
+        placeholder: "set by Download and install",
+      },
+    })),
+    ...(fs.web || fs.android ? [] : [{
+      section: "Toolchains",
+      label: "Install toolchains",
+      description: "Download the CE toolchain, fasmg, SDCC, z88dk, py2ez80 or tivars, or point TIde to ones you have.",
+      control: { kind: "button" as const, label: "Toolchains…", run: () => openToolchains() },
+    }]),
     {
       section: "Toolchains",
       label: "Luna command",
@@ -5386,6 +5503,7 @@ function fileMenu(): MenuItem[] {
       run: () => void openProjectFile(),
     },
     { label: "Settings", shortcut: "Ctrl+,", run: openSettings },
+    ...(fs.web || fs.android ? [] : [{ label: "Toolchains…", run: openToolchains }]),
     // The Android app builds with the web version's toolchain unless this is on (see store.ts).
     ...(ANDROID_APP
       ? [{

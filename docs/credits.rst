@@ -39,6 +39,10 @@ Built into TIde
 Also
 ----
 
+- The extra toolchains TIde downloads (Settings menu → Toolchains): `fasmg <https://flatassembler.net/>`_ by
+  Tomasz Grysztar with `fasmg-ez80 <https://github.com/jacobly0/fasmg-ez80>`_ (jacobly0), `SDCC <https://sdcc.sourceforge.net/>`_,
+  `z88dk <https://github.com/z88dk/z88dk>`_, `py2ez80 <https://github.com/Voblit/py2ez80>`_ and
+  `tivars <https://github.com/TI-Toolkit/tivars_lib_py>`_ by TI-Toolkit.
 - The serial link follows the `TI Link Protocol Guide <https://merthsoft.com/linkguide/>`_.
 - TIde works with `Ndless <https://github.com/ndless-nspire/Ndless>`_,
   `Luna <https://github.com/ndless-nspire/Luna>`_ and `py2ez80 <https://github.com/Voblit/py2ez80>`_,
