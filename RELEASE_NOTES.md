@@ -1,3 +1,3 @@
-## TIde 2.9.1
+## TIde 2.9.2
 
-- **Builds find your tools:** ▶ Build now has the same PATH and variables your terminal has, including what your shell's startup files add only for interactive shells (a program such as fasmg that the terminal finds but the Build button didn't). TIde's own toolchains still come first.
+- **Builds work with any shell:** ▶ Build gets the same PATH and variables your terminal has, whatever shell you use (including ones TIde doesn't know by name, like tosh), so a program your terminal finds, such as fasmg, is found by the Build button too.
