@@ -60,8 +60,8 @@ fn shell_command(line: &str) -> Command {
 /// What the user's own shell would have in its environment, read once from it as an interactive login shell, the way
 /// their terminal starts it: PATH and the variables their startup files set (an interactive shell reads more of them than
 /// a login one does: /etc/bash.bashrc, ~/.bashrc, .zshrc). Kept for half a minute, so a build doesn't start a shell each
-/// time, and a change to the startup files shows soon. None when there's no such shell to ask (Windows, Android, a shell
-/// that isn't known to take these options): builds then get TIde's own environment.
+/// time, and a change to the startup files shows soon. None when there's no such shell to ask (Windows, Android, none set,
+/// or one that doesn't answer): builds then get TIde's own environment.
 #[cfg(not(windows))]
 fn login_env() -> Option<Vec<(String, String)>> {
     use std::sync::Mutex;
@@ -87,8 +87,9 @@ fn login_env() -> Option<Vec<(String, String)>> {
 fn read_login_env(shell: &str) -> Option<Vec<(String, String)>> {
     use std::io::Read;
     use std::process::Stdio;
-    let name = std::path::Path::new(shell).file_name()?.to_str()?;
-    if !["bash", "zsh", "fish", "dash", "ksh", "sh"].contains(&name) || !std::path::Path::new(shell).is_file() {
+    // Any shell the user has set: one that doesn't take these options just prints no marker, and builds get TIde's own
+    // environment, as without this. (timeOS's tosh, say, isn't a shell with a name to list.)
+    if !std::path::Path::new(shell).is_file() {
         return None;
     }
     let mut child = Command::new(shell)
@@ -332,6 +333,27 @@ mod tests {
         assert!(!vars.iter().any(|(n, _)| n == "_" || n == "SHLVL"), "per-shell state is left out");
         assert!(parse_env("__TIDE_ENV__HOME=/x\0").is_none(), "no PATH: not an environment");
         assert!(parse_env("no marker").is_none());
+    }
+
+    #[cfg(not(windows))]
+    #[test]
+    fn a_shell_with_any_name_is_asked_and_one_that_cannot_answer_is_left_alone() {
+        let dir = std::env::temp_dir().join(format!("tide-shellname-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        // A bash by another name, as tosh is to a program that only knows the usual names.
+        let bash = std::process::Command::new("sh").args(["-c", "command -v bash"]).output().unwrap();
+        let bash = String::from_utf8_lossy(&bash.stdout).trim().to_string();
+        if !bash.is_empty() {
+            let odd = dir.join("tosh");
+            std::os::unix::fs::symlink(&bash, &odd).unwrap();
+            let vars = read_login_env(odd.to_str().unwrap()).expect("answers under any name");
+            assert!(vars.iter().any(|(n, _)| n == "PATH"));
+        }
+        // One that isn't a shell (it ignores -c and prints nothing useful), a missing one, and a folder.
+        assert!(read_login_env("/bin/true").is_none());
+        assert!(read_login_env("/no/such/shell").is_none());
+        assert!(read_login_env(dir.to_str().unwrap()).is_none());
+        std::fs::remove_dir_all(dir).unwrap();
     }
 
     #[cfg(not(windows))]
