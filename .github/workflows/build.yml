@@ -294,11 +294,16 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      # The runner image already has the Android SDK ($ANDROID_HOME) with its licenses accepted.
-      - name: Install the Android NDK
+      # The runner image already has the Android SDK ($ANDROID_HOME) with its licenses accepted, and
+      # usually an NDK 27: the download is only for when it doesn't.
+      - name: Find or install the Android NDK
         run: |
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-34" "build-tools;34.0.0" "ndk;27.0.12077973"
-          echo "NDK_HOME=$ANDROID_HOME/ndk/27.0.12077973" >> "$GITHUB_ENV"
+          ndk="${ANDROID_NDK_HOME:-}"
+          if ! grep -qs '^Pkg.Revision *= *27\.' "$ndk/source.properties"; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-34" "build-tools;34.0.0" "ndk;27.0.12077973"
+            ndk="$ANDROID_HOME/ndk/27.0.12077973"
+          fi
+          echo "NDK_HOME=$ndk" >> "$GITHUB_ENV"
 
       - uses: dtolnay/rust-toolchain@stable
         with:

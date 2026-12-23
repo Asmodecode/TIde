@@ -64,8 +64,10 @@ tar = "0.4"
 
 # Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
 [profile.release]
-codegen-units = 1
-lto = true
+# Thin LTO over several codegen units: full LTO with one unit is much slower to compile,
+# and every build compiles this. The binary comes out a little bigger.
+codegen-units = 16
+lto = "thin"
 opt-level = 3
 panic = "abort"
 strip = true
