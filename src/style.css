@@ -644,25 +644,130 @@ body {
     position: absolute;
     inset: 0;
 }
-.empty {
+.empty,
+.welcome-tab {
     position: absolute;
     inset: 0;
-    display: grid;
-    place-content: center;
-    gap: 6px;
-    text-align: center;
+    display: flex;
+    overflow: auto;
     background: var(--paper);
+    container-type: inline-size;
 }
 .empty[hidden] {
     display: none;
 }
-.empty img {
-    justify-self: center;
-    opacity: 0.9;
+/* The welcome page (welcome.ts). Auto margins center it, and still let a short window scroll to its top. */
+.welcome {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 48px;
+    align-content: start;
+    width: 100%;
+    max-width: 760px;
+    height: max-content;
+    margin: auto;
+    padding: 32px 24px;
+    box-sizing: border-box;
 }
-.empty strong {
-    font-size: 18px;
-    letter-spacing: 0.02em;
+.welcome-head {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.welcome-head img {
+    width: 56px;
+    height: 56px;
+}
+.welcome-head h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 300;
+}
+.welcome-head p {
+    margin: 2px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+}
+.welcome-column {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+.welcome h2 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 600;
+}
+.welcome section {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.welcome button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 30px;
+    padding: 3px 8px;
+    font: inherit;
+    text-align: left;
+    color: var(--key);
+    background: none;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.welcome button:hover {
+    background: var(--key-wash);
+}
+.welcome svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.welcome-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.welcome-action kbd {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--muted);
+}
+.welcome-detail {
+    flex: 1;
+    min-width: 0;
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+@container (max-width: 560px) {
+    .welcome {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+        padding: 20px 16px;
+    }
+    .welcome button {
+        min-height: 44px;
+        font-size: 14px;
+    }
+    .welcome kbd {
+        display: none;
+    }
+}
+/* A phone's editing keys, under the editor (main.ts, syncPhoneTools). */
+.keybar {
+    display: none;
 }
 
 /* Status bar, across the whole window */
@@ -3503,6 +3608,14 @@ select:is([aria-expanded="true"]) {
     .menubar-item { font-size: 14px; }
     .menubar .menu-toggle { min-width: 44px; min-height: 44px; color: var(--ink); }
     .menubar .menubar-title { flex: 1; justify-content: flex-start; font: 600 14px var(--ui); color: var(--ink); padding: 0 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .menubar .phone-run { min-width: 44px; min-height: 44px; color: var(--ok); }
+    .menubar .phone-run[hidden] { display: none; }
+    .menubar .phone-run svg { fill: currentColor; }
+    .keybar { display: flex; flex: none; gap: 4px; padding: 4px 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; background: var(--panel); border-top: 1px solid var(--rule); }
+    .keybar::-webkit-scrollbar { display: none; }
+    .keybar[hidden] { display: none; }
+    .keybar button { flex: 0 0 40px; min-height: 40px; font: 16px var(--mono); color: var(--ink); background: var(--body); border: 1px solid var(--rule); border-radius: 8px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+    .keybar button:active { background: var(--key-wash); }
     .menubar .phone-only svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     .phone-menu { margin: 0; width: min(88vw, 380px); max-width: none; height: 100dvh; max-height: none; padding: 0; border: 0; border-right: 1px solid var(--rule); border-radius: 0; background: var(--panel); color: var(--ink); display: none; flex-direction: column; }
     .phone-menu[open] { display: flex; }
@@ -3581,9 +3694,6 @@ select:is([aria-expanded="true"]) {
     .docs-calcs { padding-bottom: 6px; }
 }
 
-/* TIde's own dropdown lists (ext-ui.ts): the select shows the value but takes no taps, so the system's picker never opens. */
-html.html-dropdowns select:not([multiple]) { pointer-events: none; }
-
 /* Buttons the web version and the phone apps leave out (main.ts): their own display rules would show them anyway. */
 #act-scm[hidden],
 #status-terminal[hidden] {
@@ -3625,4 +3735,10 @@ html.html-dropdowns select:not([multiple]) { pointer-events: none; }
 }
 .toolchain-buttons .spacer {
     flex: 1;
+}
+
+/* Touch: the select takes no taps, so the system's picker never opens (select-popup.ts), and the rows fit a finger. */
+@media (pointer: coarse) {
+    select:not([multiple]) { pointer-events: none; }
+    .select-popup .select-option { min-height: 44px; align-items: center; font-size: 14px; }
 }

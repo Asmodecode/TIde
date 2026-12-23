@@ -3,7 +3,8 @@
 // list instead. The select stays the real control: picking sets its value and fires input and
 // change, as the native list does, so the code that reads selects doesn't know the difference.
 // Focus stays on the select; arrows move, Enter or Space picks, Escape or clicking elsewhere closes,
-// and typing jumps to an option starting with those letters.
+// and typing jumps to an option starting with those letters. // On a touch screen the select takes no taps at all (style.css): a browser opens its own picker whatever
+// a handler cancels, so the tap lands on what's around it, and nothing here gives the select focus.
 
 let popup: HTMLElement | null = null;
 let owner: HTMLSelectElement | null = null;
@@ -12,6 +13,7 @@ let activeAt = -1;
 let typed = "";
 let typedAt = 0;
 
+const touch = window.matchMedia("(pointer: coarse)");
 const usable = (s: HTMLSelectElement) => !s.multiple && s.size <= 1 && !s.disabled;
 
 function close(refocus = true) {
@@ -19,7 +21,7 @@ function close(refocus = true) {
   popup = null;
   owner?.removeAttribute("aria-expanded");
   owner?.removeAttribute("aria-activedescendant");
-  if (refocus) owner?.focus({ preventScroll: true });
+  if (refocus && !touch.matches) owner?.focus({ preventScroll: true });
   owner = null;
   rows = [];
   activeAt = -1;
@@ -126,6 +128,7 @@ function typeahead(key: string) {
 }
 
 document.addEventListener("mousedown", (e) => {
+  if (touch.matches) return; // taps: the click handler below
   const select = (e.target as Element | null)?.closest?.("select");
   if (!(select instanceof HTMLSelectElement) || e.button !== 0 || !usable(select)) return;
   e.preventDefault(); // no native list
@@ -169,9 +172,34 @@ document.addEventListener("keydown", (e) => {
   }
 }, true);
 
+/** The select a tap was meant for: the one under the finger inside what was hit, or the one its label names. */
+function tapped(e: MouseEvent): HTMLSelectElement | undefined {
+  const target = e.target as Element | null;
+  const under = [...(target?.querySelectorAll?.("select") ?? [])].find((s) => {
+    const r = s.getBoundingClientRect();
+    return r.width > 0 && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+  });
+  const named = target?.closest?.("label")?.control;
+  return under ?? (named instanceof HTMLSelectElement ? named : undefined);
+}
+
+/** The select whose list this tap's own start just closed: the tap doesn't open it again. */
+let closedByTap: HTMLSelectElement | null = null;
+document.addEventListener("click", (e) => {
+  if (!touch.matches || popup?.contains(e.target as Node)) return;
+  const select = tapped(e);
+  if (!select || !usable(select)) return;
+  e.preventDefault(); // a label would otherwise pass the tap, and focus, on to the select
+  if (select !== closedByTap) open(select);
+}, true);
+
 // Close on any click elsewhere, scroll outside the list, resize, or when TIde loses focus.
 window.addEventListener("pointerdown", (e) => {
-  if (popup && !popup.contains(e.target as Node) && e.target !== owner) close(false);
+  closedByTap = null;
+  if (popup && !popup.contains(e.target as Node) && e.target !== owner) {
+    closedByTap = touch.matches && owner && tapped(e) === owner ? owner : null;
+    close(false);
+  }
 }, true);
 document.addEventListener("scroll", (e) => { if (popup && !popup.contains(e.target as Node)) close(false); }, true);
 window.addEventListener("resize", () => close(false));

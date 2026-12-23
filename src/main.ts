@@ -20,6 +20,7 @@ import { TI_PYTHON_CATALOG } from "./tipython-support";
 import { ASM_CATALOG, ASM_LANG } from "./asm-support";
 import { getVersion as appVersion } from "@tauri-apps/api/app";
 import { ANDROID_APP, PHONE_APP, PHONE_QUERY } from "./platform";
+import { addRecentFolder, forgetRecentFolder, recentFolders, renderWelcome, type WelcomeData } from "./welcome";
 import * as extUi from "./ext-ui";
 import { webFs } from "./webfs";
 import { downloadExtension, fetchIndex } from "./extension-index";
@@ -28,7 +29,7 @@ import { lineChanges } from "./git-lines";
 import { menuIsOpen, showMenu, type MenuItem } from "./menu";
 import { isMac, keys, mod } from "./keys";
 import { openWindow, titleWindow, windowStart, type WindowStart } from "./windows";
-import "./select-popup"; // TIde's own option list for every <select>
+import "./select-popup"; // TIde's own option list for every <select>, with a mouse
 import { offerToolchain, type ToolchainOffer } from "./toolchain-setup";
 import { showToolchains, type ToolchainRow } from "./toolchains-view";
 import { TOOLS, TOOL_KINDS, isToolKind, operatingSystem, projectToolchains, toolEnv, toolsNamedIn, type ToolKind } from "./tools";
@@ -646,6 +647,88 @@ function showActive() {
   if (view && els.viewHost.firstElementChild !== view.el)
     els.viewHost.replaceChildren(view.el);
   applyEditorMode();
+}
+
+// ── The welcome page (welcome.ts): under the tabs when none is open, and as a tab from Help ──
+function welcomeData(): WelcomeData {
+  const touch = window.matchMedia("(pointer: coarse)").matches;
+  const key = (shortcut: string) => (touch ? undefined : keys(shortcut));
+  return {
+    start: [
+      { label: "New program", icon: "program", shortcut: key("Ctrl+N"), run: () => { showPane("files"); els.find.focus(); } },
+      ...(fs.available ? [{ label: "Open folder", icon: "folder" as const, shortcut: key("Ctrl+Shift+O"), run: () => void openFolder() }] : []),
+      { label: "Open calculator", icon: "calculator", run: () => $("act-calc").click() },
+    ],
+    learn: [
+      { label: "Docs", icon: "docs", shortcut: key("Ctrl+Shift+J"), run: () => openDocs() },
+      { label: "Extensions", icon: "extensions", shortcut: key("Ctrl+Shift+X"), run: () => showPane("ext") },
+      { label: "Settings", icon: "settings", shortcut: key("Ctrl+,"), run: openSettings },
+      { label: "TIde on GitHub", icon: "link", run: () => openLink(REPO) },
+    ],
+    folders: (fs.available ? recentFolders() : []).map((path) => ({
+      name: baseName(path),
+      detail: path,
+      run: () => void loadProject(path).catch((err) => {
+        forgetRecentFolder(path);
+        setMessage(`Could not open ${baseName(path)}: ${err}`);
+        refresh();
+      }),
+    })),
+    programs: names.slice(0, 5).map((name) => ({ name, detail: "TI-BASIC program", run: () => void openProgram(name) })),
+  };
+}
+let welcomeShown = "";
+/** Draws the page, again only when what it lists changed, so a button keeps its focus. */
+function showWelcome(root: HTMLElement) {
+  const data = welcomeData();
+  const now = JSON.stringify(data);
+  if (root === els.empty && now === welcomeShown) return;
+  if (root === els.empty) welcomeShown = now;
+  renderWelcome(root, data);
+}
+function openWelcome() {
+  const page = h("div", { className: "welcome-tab" });
+  showWelcome(page);
+  openView({ id: "welcome", label: "Welcome", el: page });
+}
+
+// ── Phones: Run in the title bar, and a row of keys a phone's keyboard hides or lacks ──
+const keybar = $("keybar");
+let keybarFor = "";
+function syncPhoneTools() {
+  const run = document.getElementById("phone-run");
+  if (run) run.hidden = els.run.hidden;
+  const doc = activeDoc();
+  keybar.hidden = !doc;
+  if (!doc) return;
+  const basic = doc.language === "tibasic";
+  const kind = basic ? "basic" : "code";
+  if (kind === keybarFor) return;
+  keybarFor = kind;
+  const command = (label: string, title: string, id: string) => ({ label, title, run: () => editor.trigger("keybar", id, null) });
+  const type = (text: string) => ({ label: text, title: `Type ${text}`, run: () => editor.trigger("keyboard", "type", { text }) });
+  const all = [
+    command("⇥", "Indent", "tab"),
+    command("↶", "Undo", "undo"),
+    command("↷", "Redo", "redo"),
+    command("←", "Cursor left", "cursorLeft"),
+    command("→", "Cursor right", "cursorRight"),
+    ...(basic ? ["→", '"', "(", ")", ",", ":", "{", "}"] : ['"', "(", ")", "{", "}", ";", "=", "#"]).map(type),
+  ];
+  // TI-BASIC's store arrow looks like the cursor key: give the cursor keys other shapes.
+  if (basic) {
+    all[3].label = "◀";
+    all[4].label = "▶";
+  }
+  keybar.replaceChildren(
+    ...all.map(({ label, title, run }) => {
+      const key = h("button", { type: "button", title, ariaLabel: title }, label);
+      // Keeps the focus in the editor, so the phone's keyboard stays up.
+      key.addEventListener("pointerdown", (e) => e.preventDefault());
+      key.addEventListener("click", run);
+      return key;
+    }),
+  );
 }
 
 /** Opens (or brings back) a view tab. */
@@ -3253,6 +3336,7 @@ async function useFolder(root: string, reveal = false, read?: Entry[]) {
   } catch {
     /* storage unavailable */
   }
+  addRecentFolder(root);
   saveWorkspacePref();
   await loadConfig(entries.some((e) => e.isDir && e.name === CONFIG_DIR));
   // What tide.json leaves out (its calculator, its language), the setup popup asks, or the files show.
@@ -4257,6 +4341,7 @@ function applyEditorMode() {
     script = nspireScript();
   els.exportBtn.hidden = !make && !asm && !script && (!basic || !activeDoc());
   els.run.hidden = !fs.available || els.exportBtn.hidden;
+  syncPhoneTools();
   els.exportBtn.textContent = asm ? "Assemble .8xp" : buildLabel();
   els.exportBtn.title = keys(asm
     ? "Assembles this file with spasm-ng into an .8xp next to it (Ctrl+E). F5 also sends it to the calculator."
@@ -4375,6 +4460,7 @@ function renderStatus() {
 
 function refresh() {
   els.empty.hidden = active !== null;
+  if (active === null) showWelcome(els.empty);
   renderList();
   renderTabs();
   renderStatus();
@@ -5692,6 +5778,7 @@ async function checkJit(manual = false) {
 
 function helpMenu(): MenuItem[] {
   return [
+    { label: "Welcome", run: openWelcome },
     { label: "Docs for this language", shortcut: "Ctrl+Shift+J", run: () => openDocs() },
     { label: "Writing extensions", run: () => openLink("https://xsamuraicoder.github.io/TIde/docs/") },
     "-",
@@ -5744,7 +5831,13 @@ function setUpMenubar() {
   menuBtn.addEventListener("click", () => openPhoneMenu(menuBtn, menus));
   const title = h("span", { className: "phone-only menubar-title" }, "TIde");
   title.id = "menubar-title";
+  const run = h("button", { type: "button", className: "menubar-item phone-only phone-run", title: "Run", ariaLabel: "Run" });
+  run.id = "phone-run";
+  run.hidden = els.run.hidden;
+  run.innerHTML = icon('<path d="M8 5l11 7-11 7z"/>');
+  run.addEventListener("click", () => void runInEmulator());
   bar.prepend(menuBtn, title, ...buttons);
+  bar.append(run);
   function show(i: number) {
     const r = buttons[i].getBoundingClientRect();
     if (openAt !== -1) buttons[openAt].setAttribute("aria-expanded", "false");
@@ -5934,8 +6027,8 @@ store
   .catch((err) => setMessage(`Could not load programs: ${err}`));
 applyEditorMode();
 showPane("files");
+if (phone.matches) closeSide(); // a phone starts on the welcome page or the file, not the side bar over it
 renderTree();
-extUi.useHtmlDropdowns();
 if (PHONE_APP) setTimeout(() => void checkJit(), 4000); // once things have settled, so the test isn't slowed by start-up
 
 // Desktop builds check their update channel for an update; the status bar shows the version and

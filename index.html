@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8" />
         <!-- Phones lay the page out at its real width (not a 980px desktop one); viewport-fit lets it use the whole screen around a notch. -->
-        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
         <title>TIde online: an IDE for TI calculators in your browser</title>
         <link rel="canonical" href="https://xsamuraicoder.github.io/TIde/web/" />
         <!-- What search engines and link previews say about TIde, and where its source is. -->
@@ -433,20 +433,9 @@
                             Drop to send to the calculator
                         </div>
                     </div>
-                    <div class="empty" id="empty">
-                        <img
-                            src="/app-icon.svg"
-                            alt=""
-                            width="96"
-                            height="96"
-                        />
-                        <strong>TIde</strong>
-                        <span class="hint"
-                            >Open a program from the Explorer, or type a name
-                            and press Enter.</span
-                        >
-                    </div>
+                    <div class="empty" id="empty"></div>
                 </div>
+                <div class="keybar" id="keybar" role="toolbar" aria-label="Editing keys" hidden></div>
                 <div class="panel" id="panel" hidden>
                     <div
                         class="panel-resize"
