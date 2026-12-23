@@ -42,12 +42,24 @@ function pwa(base: string): Plugin {
   };
 }
 
+/**
+ * Monaco imports its own vendored copy of DOMPurify, which `npm audit` can't see and which lags
+ * behind the security fixes. Resolve that import to the npm package (package.json) instead.
+ */
+const dompurify: Plugin = {
+  name: "tide-dompurify",
+  enforce: "pre",
+  resolveId(id, importer) {
+    if (id === "./dompurify/dompurify.js" && importer?.includes("monaco-editor")) return this.resolve("dompurify", importer);
+  },
+};
+
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => ({
   // The web version is served from GitHub Pages: the stable one at /TIde/web/, the nightly at
   // /TIde/nightly/ (the build workflow sets TIDE_WEB_BASE for it); the desktop app from the root.
   base: mode === "web" ? (process.env.TIDE_WEB_BASE || "/TIde/web/") : "/",
-  plugins: mode === "web" ? [pwa(process.env.TIDE_WEB_BASE || "/TIde/web/")] : [],
+  plugins: [dompurify, ...(mode === "web" ? [pwa(process.env.TIDE_WEB_BASE || "/TIde/web/")] : [])],
   build: mode === "web" ? { outDir: "dist-web" } : {},
   // Vite options tailored for Tauri development and only applied in `tauri dev` or `tauri build`
   //
@@ -58,6 +70,7 @@ export default defineConfig(({ mode }) => ({
   // re-bundles, and reloads, and Monaco is served as hundreds of separate files.
   optimizeDeps: {
     include: ["monaco-editor", "@tauri-apps/plugin-dialog"],
+    rolldownOptions: { plugins: [dompurify] },
   },
 
   // 2. tauri expects a fixed port, fail if that port is not available
