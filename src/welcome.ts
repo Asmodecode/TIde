@@ -90,12 +90,10 @@ export function renderWelcome(root: HTMLElement, data: WelcomeData) {
       "div",
       "welcome",
       head,
-      el("div", "welcome-column", section("Start", ...data.start.map(actionButton)), section("Learn", ...data.learn.map(actionButton))),
-      el(
-        "div",
-        "welcome-column",
-        section("Recent", ...(recent.length ? recent.map(recentButton) : [el("p", "hint", "Folders and programs you open show up here.")])),
-      ),
+      el("div", "welcome-start", ...data.start.map(actionButton)),
+      // Nothing opened yet: no empty heading.
+      ...(recent.length ? [section("Recent", ...recent.map(recentButton))] : []),
+      el("nav", "welcome-links", ...data.learn.map(actionButton)),
     ),
   );
 }

@@ -6026,6 +6026,7 @@ store
   })
   .catch((err) => setMessage(`Could not load programs: ${err}`));
 applyEditorMode();
+if (PHONE_APP) document.documentElement.classList.add("phone-app"); // curved screen corners (style.css)
 showPane("files");
 if (phone.matches) closeSide(); // a phone starts on the welcome page or the file, not the side bar over it
 renderTree();
